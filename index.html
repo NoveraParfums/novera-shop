@@ -397,6 +397,8 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .st-flow+.dash-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .mail-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:12px 14px;min-height:48px;background:none;border:1px solid var(--gold-dim);color:var(--gold);font:inherit;font-size:15px;cursor:pointer;text-align:left}
 .mail-btn svg{width:18px;height:18px;flex:0 0 auto}.mail-btn .ch{margin-left:auto;transition:transform .2s}.mail-btn.on .ch{transform:rotate(180deg)}.mail-btn.on{border-color:var(--gold)}
+.nr-tag{font-size:13px;color:var(--muted);margin:2px 0 6px}.nr-tag b{color:var(--gold);font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.mail-warn{margin:0 0 10px;font-size:13px;color:#ef8a7f}
 .mail-p{border:1px solid var(--gold-dim);border-top:0;padding:12px 14px 14px;background:var(--surface2)}
 .mail-tags{margin:0 0 10px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mail-tags span{border:1px solid var(--line);color:var(--fg);padding:3px 8px;border-radius:10px}
 .mail-f{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -406,6 +408,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .mail-t{display:block;width:100%;margin-top:12px;padding:12px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:400 14px/1.5 var(--body);resize:vertical;box-sizing:border-box}
 .mail-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mail-act button{flex:1 1 140px}
 .mail-reset{margin-top:8px;color:var(--muted)}
+.mail-logo{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px;background:#fff;border:1px solid var(--line)}.mail-logo img{width:70px;height:auto;flex:0 0 auto}.mail-logo small{color:#555;font-size:12.5px;line-height:1.35}
 .adj-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 14px;min-height:48px;background:none;border:1px solid var(--gold-dim);color:var(--gold);font:inherit;font-size:15px;cursor:pointer;text-align:left}
 .adj-btn em{font-style:normal;font-size:13px;color:var(--fg);background:rgba(201,169,110,.18);padding:2px 8px;border-radius:10px}
 .adj-btn svg{width:18px;height:18px;margin-left:auto;flex:none;transition:transform .2s}.adj-btn.on svg{transform:rotate(180deg)}
@@ -893,7 +896,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="eyebrow">Nur für dich sichtbar</div>
   <h2 id="dash-t">Offene Bestellungen</h2>
   <p class="hint" id="dash-sum"></p>
-  <div class="dash-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="input" id="dash-q" type="search" placeholder="Kunde suchen: Name, E-Mail, Ort, Telefon …" autocomplete="off"></div>
+  <div class="dash-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="input" id="dash-q" type="search" placeholder="Suchen: Rechnungsnr., Name, E-Mail, Ort …" autocomplete="off"></div>
   <button class="ed-btn dash-imp-open" type="button" id="dash-imp-open">+ Kopierte Bestellung einfügen</button>
   <div class="dash-imp" id="dash-imp" hidden>
     <p class="hint">Füge hier eine Bestellung ein, die dir ein Kunde per WhatsApp oder E-Mail geschickt hat. Sie erscheint dann wie jede andere Bestellung im Dashboard.</p>
@@ -1974,7 +1977,7 @@ async function myOrdLoad(){const box=$("mo-list");box.innerHTML='<p class="dash-
  const loc=LOCALE[lang]||"de-CH";
  box.innerHTML=list.map(o=>{const st=stOf(o),[lab,note]=MY_ST[st];const d=new Date(o.ts||0);
   const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:""}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}</li>`}).join("");
-  return `<div class="dash-o mo-o"><h4><span>${esc(d.toLocaleDateString(loc))}</span><span class="mo-st st-${st}">${esc(lab)}</span></h4><div class="mo-note">${esc(note)}</div><ul>${items}</ul>${o.disc?`<div>Rabatt: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div class="tot">Gesamt: <span class="gold" data-noi18n>${esc(String(o.total||"").replace(" + Lieferung"," + "+trS("Lieferung")))}</span></div></div>`}).join("")}
+  return `<div class="dash-o mo-o"><h4><span>${esc(d.toLocaleDateString(loc))}${o.nr?` · <span data-noi18n>${esc(o.nr)}</span>`:""}</span><span class="mo-st st-${st}">${esc(lab)}</span></h4><div class="mo-note">${esc(note)}</div><ul>${items}</ul>${o.disc?`<div>Rabatt: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div class="tot">Gesamt: <span class="gold" data-noi18n>${esc(String(o.total||"").replace(" + Lieferung"," + "+trS("Lieferung")))}</span></div></div>`}).join("")}
 $("m-myord").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");openLayer($("myord"));menuRet=true;myOrdLoad()},true);
 $("m-report").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");rpUpd();openLayer($("report"),$("rp-text"));menuRet=true},true);
 $("rp-text").addEventListener("input",()=>{$("rp-err").hidden=true;rpUpd()});$("rp-name").addEventListener("input",rpUpd);
@@ -2017,12 +2020,12 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
  const view=ST_T[ORD.view]?ORD.view:"open";$("dash-t").textContent=ST_T[view];
  const n=cnt[view];$("dash-sum").textContent=n?`${n} Bestellung${n>1?"en":""}`+ST_S[view]:"";
  const box=$("dash-list");if(!n){box.innerHTML=`<p class="dash-empty">${ST_E[view]}</p>`;return}
- const dq=norm(($("dash-q").value||"").trim());const dHit=o=>!dq||norm([o.first,o.last,o.first+" "+o.last,o.mail,o.phone,o.street,o.extra,o.zip,o.city,o.zip+" "+o.city,o.country,o.msg,...(o.items||[]).map(i=>i.name)].join(" | ")).includes(dq);
+ const dq=norm(($("dash-q").value||"").trim());const dHit=o=>!dq||norm([o.nr,(o.nr||"").replace(/-/g,""),o.first,o.last,o.first+" "+o.last,o.mail,o.phone,o.street,o.extra,o.zip,o.city,o.zip+" "+o.city,o.country,o.msg,...(o.items||[]).map(i=>i.name)].join(" | ")).includes(dq);
  const shown=all.map((o,k)=>[o,k]).filter(([o])=>stOf(o)===view).filter(([o])=>dHit(o));if(dq)$("dash-sum").textContent=`${shown.length} von ${n} gefunden.`;if(dq&&!shown.length){box.innerHTML='<p class="dash-empty">Keine Bestellung passt zu deiner Suche.</p>';return}
  box.innerHTML=shown.map(([o,k])=>{if(ORD.edit&&ORD.edit.key===edKey(o))return edCard();const d=new Date(o.ts||0);const when=d.toLocaleDateString("de-CH")+", "+d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});
   const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:`<span class="rc none">ohne Ref.</span>`}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}, <span class="pr">${esc(fmtC(+i.price||0,o.cur))}</span></li>`}).join("");
   const ship=o.shipCost==null?"Preis folgt":money(+o.shipCost,o.shipCur);const nItems=(o.items||[]).reduce((n,i)=>n+(+i.qty||0),0);
-  return `<div class="dash-o${o.done?" done":""}"><h4><span>${esc(o.first)} ${esc(o.last)}${o.source==="kopiert"?'<span class="src-mark">per Nachricht</span>':""}</span><small>${esc(when)}</small></h4>
+  return `<div class="dash-o${o.done?" done":""}"><h4><span>${esc(o.first)} ${esc(o.last)}${o.source==="kopiert"?'<span class="src-mark">per Nachricht</span>':""}</span><small>${esc(when)}</small></h4>${o.nr?`<div class="nr-tag">Rechnungsnr. <b data-noi18n>${esc(o.nr)}</b></div>`:""}
   ${o.edited?`<div class="meta ed-mark">Geändert am ${esc(new Date(o.edited).toLocaleString("de-CH",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}))}</div>`:""}<div class="meta">${esc(o.mail)}${o.phone?" · "+esc(o.phone):""}${o.lang&&o.lang!=="de"?" · Sprache: "+esc(({fr:"Französisch",it:"Italienisch",en:"Englisch"})[o.lang]||o.lang):""}</div>
   <div>${esc(o.street)}${o.extra?"<br>"+esc(o.extra):""}<br>${esc(o.zip)} ${esc(o.city)}, ${esc(o.country)}</div>
   <ul>${items}</ul><div>${nItems>1?"Parfüms":"Parfüm"}: <span class="pr">${esc(fmtC(+o.goods||0,o.cur))}</span></div>${o.disc?`<div>Rabatt ${esc(pctTxt(o.disc))}: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div>${shipLine(o,ship)}</div><div class="tot">Gesamt: <span class="gold">${esc(o.total||"")}</span></div>
@@ -2040,7 +2043,7 @@ function confMail(o){const c=o.cur||"CHF",F=v=>fmtC(v,c),L=[],lz=(typeof LEGAL_I
  const d=new Date(o.ts||Date.now()).toLocaleDateString("de-CH",{day:"numeric",month:"long",year:"numeric"});
  const ov=o.shipOv||(o.noShip?"none":""),kind=ov||(o.ship==="Per Post"?"post":/Pers/.test(o.ship||"")?"personal":"post");
  const shipCost=ov?shipOvCost(o):(o.shipCost==null?null:+o.shipCost),shipName=ov?(SHIP_OV[ov]||[""])[0]:(o.ship||"Lieferung");
- L.push(`Hallo ${(o.first||"").trim()||"zusammen"}`,"","Vielen Dank für deine Bestellung bei Novera Parfums! Wir haben sie erhalten und freuen uns sehr.","",`Deine Bestellung vom ${d}`,"");
+ L.push(`Hallo ${(o.first||"").trim()||"zusammen"}`,"","Vielen Dank für deine Bestellung bei Novera Parfums! Wir haben sie erhalten und freuen uns sehr.","",`Deine Bestellung vom ${d}`);if(o.nr)L.push(`Rechnungsnummer: ${o.nr}`);L.push("");
  (o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}: ${F((+i.price||0)*(+i.qty||0))}`));
  if(+o.discAmt)L.push(`Rabatt${o.disc?" "+pctTxt(o.disc):""}: − ${F(+o.discAmt)}`);
  if(kind!=="none")L.push(`${({post:"Versand per Post",personal:"Persönliche Lieferung",underway:"Übergabe unterwegs",friend:"Übergabe unterwegs"})[kind]||shipName}: ${shipCost==null?"Preis folgt":shipCost===0?"gratis":F(shipCost)}`);
@@ -2055,15 +2058,19 @@ function confMail(o){const c=o.cur||"CHF",F=v=>fmtC(v,c),L=[],lz=(typeof LEGAL_I
  else if(kind==="underway"||kind==="friend")L.push(pre+" Wenn sie da sind, melden wir uns, und wir machen ab, wann und wo wir sie dir geben.");
  else L.push(pre+" Wenn sie da sind, melden wir uns bei dir.");
  if(o.country==="Deutschland")L.push("","Als Kundin oder Kunde in Deutschland hast du ein Widerrufsrecht von 14 Tagen. Alle Infos findest du auf noveraparfums.com unter «Widerrufsrecht».");
- L.push("","Fragen? Antworte einfach auf diese Mail oder schreib uns auf WhatsApp: +41 77 451 45 97.","","Wir wünschen dir schon jetzt viel Freude mit deinem neuen Duft!","","Herzliche Grüsse","Dein Novera Parfums Team","","noveraparfums.com");
- return {to:o.mail||"",subj:"Deine Bestellung bei Novera Parfums ist angekommen",body:L.join("\n")}}
+ L.push("","Fragen? Antworte einfach auf diese E-Mail.","","Vielen Dank &","freundliche Grüsse","Novera Parfums");
+ return {to:o.mail||"",subj:"Bestellung Novera Parfums"+(o.nr?" – Nr. "+o.nr:""),body:L.join("\n")}}
+const MAIL_LOGO=(/^https?:/.test(location.origin)&&!/localhost|127\.0\.0\.1/.test(location.host)?location.origin:"https://noveraparfums.com")+"/assets/logo-full.png";
+function mailHtml(t){return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${esc(t).replace(/\n/g,"<br>")}<br><br><img src="${MAIL_LOGO}" alt="Novera Parfums" width="140" style="display:block;width:140px;height:auto;border:0"></div>`}
+function copyRich(t){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){return navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([mailHtml(t)],{type:"text/html"}),"text/plain":new Blob([t],{type:"text/plain"})})]).then(()=>true,()=>copyPlain(t))}}catch(e){}return copyPlain(t)}
 function mailTags(o){const ov=o.shipOv||(o.noShip?"none":""),k=ov||(o.ship==="Per Post"?"post":"personal");
  return [o.pay==="paypal"?"PayPal":o.pay==="twint"?"TWINT":"Zahlung offen",({post:"Post",personal:"Persönlich",underway:"Unterwegs",friend:"Unterwegs",none:"Ohne Lieferung"})[k],o.country==="Deutschland"?"Deutschland · Euro":""].filter(Boolean)}
 function mailPanel(o,k){const m=confMail(o),key=edKey(o),body=ORD.mailEdit[key]??m.body;
- return `<div class="mail-p"><p class="mail-tags">Vorlage passend zu: ${mailTags(o).map(t=>`<span>${esc(t)}</span>`).join("")}</p>
+ return `<div class="mail-p">${o.nr?"":`<p class="mail-warn">Noch keine Rechnungsnummer. Sie kommt automatisch, sobald die Seite neu geladen wird.</p>`}<p class="mail-tags">Vorlage passend zu: ${mailTags(o).map(t=>`<span>${esc(t)}</span>`).join("")}</p>
  <div class="mail-f"><small>An</small><b>${esc(m.to)||"– keine E-Mail –"}</b>${m.to?`<button type="button" data-mcp="to" data-mk="${k}">Kopieren</button>`:""}</div>
  <div class="mail-f"><small>Betreff</small><b>${esc(m.subj)}</b><button type="button" data-mcp="subj" data-mk="${k}">Kopieren</button></div>
  <textarea class="mail-t" data-mtx="${k}" rows="14" aria-label="Text der E-Mail">${esc(body)}</textarea>
+ <div class="mail-logo"><img src="assets/logo-full.png" alt="Novera Parfums" width="90"><small>Das Logo kommt beim «Text kopieren» unten mit. Beim Öffnen in der Mail-App fehlt es.</small></div>
  <div class="mail-act"><button class="st-btn" type="button" data-mcp="body" data-mk="${k}">Text kopieren</button>${m.to?`<button class="st-back" type="button" data-mopen="${k}">In Mail-App öffnen</button>`:""}</div>
  ${ORD.mailEdit[key]!=null?`<button class="mail-reset" type="button" data-mreset="${k}">Änderungen verwerfen</button>`:""}</div>`}
 function copyPlain(t){return new Promise(res=>{const fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();res(ok)};
@@ -2072,7 +2079,7 @@ $("dash-list").addEventListener("input",e=>{const t=e.target.closest("[data-mtx]
 $("dash-list").addEventListener("click",async e=>{
  const tg=e.target.closest("[data-mail]");if(tg){const key=edKey(ORD.list[+tg.dataset.mail]);ORD.mailOpen.has(key)?ORD.mailOpen.delete(key):ORD.mailOpen.add(key);renderDash();return}
  const cp=e.target.closest("[data-mcp]");if(cp){const o=ORD.list[+cp.dataset.mk],m=confMail(o),w=cp.dataset.mcp,key=edKey(o);
-  const t=w==="to"?m.to:w==="subj"?m.subj:(ORD.mailEdit[key]??m.body);const ok=await copyPlain(t);
+  const t=w==="to"?m.to:w==="subj"?m.subj:(ORD.mailEdit[key]??m.body);const ok=await (w==="body"?copyRich(t):copyPlain(t));
   const old=cp.textContent;cp.textContent=ok?"✓ Kopiert":"Bitte von Hand markieren";cp.classList.add("done");setTimeout(()=>{cp.textContent=old;cp.classList.remove("done")},1800);
   toast(ok?({to:"Adresse kopiert",subj:"Betreff kopiert",body:"E-Mail-Text kopiert"})[w]:"Kopieren ging nicht");return}
  const op=e.target.closest("[data-mopen]");if(op){const o=ORD.list[+op.dataset.mopen],m=confMail(o),b=(ORD.mailEdit[edKey(o)]??m.body).replace(/\n/g,"\r\n");

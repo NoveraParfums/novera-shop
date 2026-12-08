@@ -5,6 +5,19 @@ const OWN=/^orders\/[A-Za-z0-9_-]{20,64}$/;           // Kunden: nur eigene Best
 const ANY=/^[A-Za-z0-9_-]{1,40}\/[A-Za-z0-9_-]{1,64}$/;
 function isAdmin(req,env){const k=req.headers.get("x-admin-key")||"";const a=env.ADMIN_KEY||"";
   if(!a||k.length!==a.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^k.charCodeAt(i);return d===0}
+/* Rechnungsnummern: fortlaufend pro Jahr, vom Server vergeben (atomarer Zaehler in D1) -> nie doppelt */
+let metaReady=false;
+async function nextNr(env,ts){if(!metaReady){await env.DB.prepare("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,n INTEGER NOT NULL)").run();metaReady=true}
+  const y=new Date(ts||Date.now()).getUTCFullYear();
+  const r=await env.DB.prepare("INSERT INTO meta(k,n) VALUES(?1,1) ON CONFLICT(k) DO UPDATE SET n=n+1 RETURNING n").bind("nr-"+y).first();
+  return "NP-"+y+"-"+String(r.n).padStart(4,"0")}
+const NR_RE=/^NP-\d{4}-\d{4,}$/;
+/* Nummern aus der gespeicherten Datei uebernehmen (per Zeitstempel), fehlende neu vergeben. Vom Browser gesendete Nummern zaehlen nie. */
+async function numberList(env,list,stored){const byTs=new Map();(stored||[]).forEach(o=>{if(o&&o.nr&&NR_RE.test(o.nr))byTs.set(String(o.ts),o.nr)});
+  const used=new Set();let changed=false;
+  for(const o of list){if(!o||typeof o!=="object")continue;const keep=byTs.get(String(o.ts));
+    if(keep&&!used.has(keep)){if(o.nr!==keep)changed=true;o.nr=keep}else{o.nr=await nextNr(env,o.ts);changed=true}used.add(o.nr)}
+  return changed}
 async function api(req,env,url){
   if(!env.DB)return J({error:"db_missing"},500);
   const p=url.pathname,path=url.searchParams.get("path")||"",admin=isAdmin(req,env);
@@ -12,7 +25,12 @@ async function api(req,env,url){
   if(p==="/api/list"){if(!admin)return J({error:"forbidden"},403);
     const pre=(url.searchParams.get("prefix")||"orders")+"/";
     const r=await env.DB.prepare("SELECT path,data,updated FROM docs WHERE path LIKE ?1 ORDER BY updated DESC").bind(pre+"%").all();
-    return J({docs:(r.results||[]).map(x=>({id:x.path.slice(pre.length),data:JSON.parse(x.data),updated:x.updated}))})}
+    const docs=(r.results||[]).map(x=>({path:x.path,id:x.path.slice(pre.length),data:JSON.parse(x.data),updated:x.updated}));
+    /* Aeltere Bestellungen ohne Nummer: einmalig nummerieren, nach Bestellzeit sortiert */
+    if(pre==="orders/"){const miss=[];docs.forEach(d=>(d.data&&Array.isArray(d.data.list)?d.data.list:[]).forEach(o=>{if(o&&!(o.nr&&NR_RE.test(o.nr)))miss.push({d,o})}));
+      if(miss.length){miss.sort((a,b)=>(a.o.ts||0)-(b.o.ts||0));const ch=new Set();for(const m of miss){m.o.nr=await nextNr(env,m.o.ts);ch.add(m.d)}
+        for(const d of ch)await env.DB.prepare("UPDATE docs SET data=?2 WHERE path=?1").bind(d.path,JSON.stringify(d.data)).run()}}
+    return J({docs:docs.map(({id,data,updated})=>({id,data,updated}))})}
   if(p==="/api/doc"){
     if(!ANY.test(path))return J({error:"bad_path"},400);
     if(!admin&&!OWN.test(path))return J({error:"forbidden"},403);
@@ -21,8 +39,10 @@ async function api(req,env,url){
     if(req.method==="PUT"){const t=await req.text();if(t.length>200000)return J({error:"too_large"},413);
       let o;try{o=JSON.parse(t)}catch(e){return J({error:"bad_json"},400)}
       if(!o||typeof o!=="object"||!Array.isArray(o.list)||o.list.length>200)return J({error:"bad_data"},400);
+      if(path.startsWith("orders/")){const old=await env.DB.prepare("SELECT data FROM docs WHERE path=?1").bind(path).first();
+        let prev=[];try{prev=old?(JSON.parse(old.data).list||[]):[]}catch(e){}await numberList(env,o.list,prev)}
       await env.DB.prepare("INSERT INTO docs(path,data,updated) VALUES(?1,?2,?3) ON CONFLICT(path) DO UPDATE SET data=excluded.data,updated=excluded.updated").bind(path,JSON.stringify(o),Date.now()).run();
-      return J({ok:true})}
+      return J({ok:true,nrs:path.startsWith("orders/")?o.list.map(x=>x&&x.nr||""):undefined})}
     if(req.method==="DELETE"){if(!admin)return J({error:"forbidden"},403);
       await env.DB.prepare("DELETE FROM docs WHERE path=?1").bind(path).run();return J({ok:true})}
     return J({error:"method"},405)}
