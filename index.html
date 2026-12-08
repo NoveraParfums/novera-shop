@@ -419,7 +419,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .inc-row.big{font-size:17px}.inc-row.big span:first-child{color:var(--fg)}
 .inc-row.profit{border-top:1px solid var(--gold-dim);margin-top:6px;padding-top:10px;font-size:18px}.inc-row.profit span{color:var(--gold)!important;font-weight:600}
 .inc-row .pr{color:var(--gold);text-shadow:0 0 10px rgba(201,169,110,.55)}
-.inc-row .gold,.inc-tbl .gold{font-weight:700;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inc-row .gold,.inc-tbl .gold,.inc-hero .gold,.inc-list .gold{font-weight:700;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .inc-sep{height:6px}
 .inc-row>:last-child{white-space:nowrap;text-align:right}
 .inc-tbl th,.inc-tbl td{padding:8px 7px!important;font-size:13.5px}
@@ -433,6 +433,35 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .inc-note{margin-top:14px;font-size:13px}
 .inc-total{border-color:var(--gold)}
 .inc-kurs{margin:8px 0 0;font-size:12.5px;color:var(--muted)}.adj-sum small{color:var(--muted)}
+.inc-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 16px;padding-bottom:2px;scrollbar-width:none}.inc-chips::-webkit-scrollbar{display:none}
+.inc-chips button{border:1px solid var(--line);background:none;color:var(--muted);font:500 12.5px/1.15 var(--body);padding:9px 4px;border-radius:18px;cursor:pointer}
+.inc-chips button[aria-selected="true"]{border-color:var(--gold);color:var(--on-gold);background:var(--gold)}
+.inc-hero{border:1px solid var(--gold);background:var(--surface2);padding:18px 18px 14px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.inc-hero>small{display:block;color:var(--muted);font-size:13px;letter-spacing:.04em}
+.inc-hero>b{display:block;font-size:40px;line-height:1.1;margin:6px 0 4px}
+.inc-trend{display:inline-block;font-size:12.5px;padding:3px 8px;border-radius:10px}.inc-trend.up{color:#7fd18b;background:rgba(127,209,139,.1)}.inc-trend.down{color:#ef8a7f;background:rgba(239,138,127,.1)}
+.inc-hero-sub{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:15px}.inc-hero-sub span{color:var(--muted)}
+.inc-kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.inc-kpis3 div{border:1px solid var(--line);background:var(--surface2);padding:12px 10px}.inc-kpis3 b{display:block;font-size:22px;font-weight:700}.inc-kpis3 small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.25}
+.inc-open{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed var(--gold-dim);padding:12px 14px;color:var(--fg);text-decoration:none;font-size:14px;margin-bottom:6px}.inc-open span{color:var(--muted)}.inc-open b{font-weight:600;white-space:nowrap}.inc-open b::after{content:" ›";color:var(--gold)}
+.inc-chart{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px;border-bottom:1px solid var(--line);padding-top:4px}
+.inc-bar{display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+.inc-bar em{font-style:normal;font-size:11.5px;color:var(--gold);height:16px;font-variant-numeric:tabular-nums}
+.inc-col{position:relative;flex:1;width:70%;max-width:34px}
+.inc-col i{position:absolute;bottom:0;left:0;right:0;border-radius:3px 3px 0 0}.inc-col .rev{background:rgba(196,152,108,.22)}.inc-col .pro{background:linear-gradient(#e2b04a,#b8862b)}
+.inc-bar span{font-size:12px;color:var(--muted);padding:6px 0 0;transform:translateY(100%);height:0}
+.inc-bar.cur span{color:var(--fg);font-weight:600}
+.inc-leg{margin:28px 0 0;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.inc-leg i{display:inline-block;width:10px;height:10px;border-radius:2px}.inc-leg .pro{background:#d6a54a}.inc-leg .rev{background:rgba(196,152,108,.35);margin-left:10px}
+.inc-top{list-style:none;margin:0;padding:0}
+.inc-top li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);margin-bottom:6px;font-size:14.5px;overflow:hidden}
+.inc-top li i{position:absolute;inset:0 auto 0 0;background:rgba(196,152,108,.12);z-index:0}.inc-top li span,.inc-top li b{position:relative;z-index:1}.inc-top li b{color:var(--gold);font-variant-numeric:tabular-nums}
+.inc-det{margin:18px 0 0}.inc-det summary{cursor:pointer;color:var(--gold);font-size:14.5px;padding:10px 0;list-style:none}.inc-det summary::-webkit-details-marker{display:none}.inc-det summary::after{content:" ›";display:inline-block;transition:transform .2s}.inc-det[open] summary::after{transform:rotate(90deg)}
+.inc-cur{margin:4px 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.inc-cur~.inc-cur{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.inc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.inc-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.inc-list .l{min-width:0}.inc-list .l b{display:block;font-weight:500;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inc-list small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}.inc-list .r{text-align:right;white-space:nowrap}.inc-list .r b{font-size:15.5px}
+.inc-list .ok{color:#7fd18b}.inc-list .wait{color:var(--gold)}
 .st-btn{flex:1 1 220px;min-height:46px;border:0;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 50%,#e2b04a 100%);color:#2a1d05;font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0 14px}
 .st-back{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px}
 .st-date{color:var(--gold)!important;margin-top:6px;margin-bottom:0!important}
@@ -2000,37 +2029,58 @@ function ordMoney(o){const g=+o.goods||0,da=+o.discAmt||0,ov=shipOvCost(o);
  const isEt=i=>/^TCOV/i.test(String(i.code||""))||/^Etui/i.test(i.name||"");
  const parf=(o.items||[]).reduce((s,i)=>s+(isEt(i)?0:(+i.qty||0)),0),etuis=(o.items||[]).reduce((s,i)=>s+(isEt(i)?(+i.qty||0):0),0);
  return {cur:o.cur||"CHF",g,da,shipIn,post,fee:shipIn-post,cost,rev:g-da+shipIn,profit:g-da-cost+(shipIn-post),parf,etuis}}
-function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnahmen";
- const paid=ORD.list.filter(o=>o.ordered||o.done).map(o=>({o,m:ordMoney(o),t:o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
- $("dash-sum").textContent="Zählt, sobald eine Bestellung bei «Bereits bestellt» oder «Abgeschlossen» ist – dann ist sie bezahlt.";
- if(!paid.length){box.innerHTML='<p class="dash-empty">Noch keine Einnahmen. Sobald du eine Bestellung auf «Bestellt» setzt, erscheint sie hier.</p>';return}
- const R=CONFIG.eurChf,toCHF=(v,c)=>c==="EUR"?v*R:v;
- const sum=list=>list.reduce((a,{m})=>{for(const k of ["g","da","shipIn","post","fee","cost","rev","profit","parf","etuis"])a[k]=(a[k]||0)+m[k];a.revC=(a.revC||0)+toCHF(m.rev,m.cur);a.profitC=(a.profitC||0)+toCHF(m.profit,m.cur);a.n++;return a},{n:0});
- const hasEUR=paid.some(x=>x.m.cur==="EUR"),hasCHF=paid.some(x=>x.m.cur!=="EUR"),all=sum(paid),FC=v=>esc(fmtC(r05(v,"CHF"),"CHF"));
- const kpi=(l,v)=>`<div class="inc-k"><small>${l}</small><b>${v}</b></div>`;
- let h=`<div class="inc-kpis">${kpi("Bestellungen",all.n)}${kpi("Parfüms verkauft",all.parf)}${all.etuis?kpi("Etuis verkauft",all.etuis):""}</div>`;
- h+=`<div class="inc-box inc-total"><div class="inc-row big"><span>Einnahmen gesamt${hasEUR?" in Franken":""}</span><b class="pr">${FC(all.revC)}</b></div>
-  <div class="inc-row profit"><span>Dein Gewinn gesamt${hasEUR?" in Franken":""}</span><b class="gold">${FC(all.profitC)}</b></div>
-  ${hasEUR?`<p class="inc-kurs">Euro-Beträge umgerechnet mit 1 EUR = ${R.toFixed(3)} CHF</p>`:""}</div>`;
- const block=(c)=>{const s=sum(paid.filter(x=>(x.m.cur==="EUR")===(c==="EUR"))),F=v=>esc(fmtC(v,c));
-  return `<h5 class="inc-h">${c==="EUR"?"Bestellungen in Euro (Deutschland)":"Bestellungen in Franken"}</h5><div class="inc-box"><div class="inc-row big"><span>${c==="EUR"?"Euro insgesamt":"Franken insgesamt"}</span><b class="pr">${F(s.rev)}</b></div>
-  ${c==="EUR"?`<div class="inc-row"><span>= in Franken</span><span>≈ ${FC(s.revC)}</span></div>`:""}
-  <div class="inc-row"><span>Parfüms (Verkaufspreis)</span><span>${F(s.g)}</span></div>
-  ${s.da?`<div class="inc-row"><span>− Rabatte</span><span>− ${F(s.da)}</span></div>`:""}
-  <div class="inc-row"><span>+ Lieferung eingenommen</span><span>${F(s.shipIn)}</span></div><div class="inc-sep"></div>
-  <div class="inc-row"><span>− Einkauf beim Lieferanten (${Math.round(CONFIG.costRate*100)} %)</span><span>− ${F(s.cost)}</span></div>
-  ${s.post?`<div class="inc-row"><span>− Porto (Post, geht an die Post)</span><span>− ${F(s.post)}</span></div>`:""}
-  <div class="inc-row profit"><span>Gewinn</span><b class="gold">${F(s.profit)}</b></div>
-  ${c==="EUR"?`<div class="inc-row"><span>= Gewinn in Franken</span><span>≈ ${FC(s.profitC)}</span></div>`:""}</div>`};
- if(hasEUR){if(hasCHF)h+=block("CHF");h+=block("EUR")}else h+=block("CHF");
- const months={};paid.forEach(x=>{const d=new Date(x.t),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");(months[k]=months[k]||[]).push(x)});
- const MN=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
- h+=`<h5 class="inc-h">Nach Monat${hasEUR?" (alles in Franken)":""}</h5><div class="inc-tbl"><table><thead><tr><th>Monat</th><th>Best.</th><th>Parfüms</th><th>Einnahmen</th><th>Gewinn</th></tr></thead><tbody>${Object.keys(months).sort().reverse().map(k=>{const s=sum(months[k]);const [y,mo]=k.split("-");
-  return `<tr><td>${MN[+mo-1]} ${y}</td><td>${s.n}</td><td>${s.parf}</td><td>${FC(s.revC)}</td><td class="gold">${FC(s.profitC)}</td></tr>`}).join("")}</tbody></table></div>`;
- h+=`<h5 class="inc-h">Einzelne Bestellungen</h5><div class="inc-tbl"><table><thead><tr><th>Datum</th><th>Kunde</th><th>Parfüms</th><th>Einnahme</th><th>Gewinn</th></tr></thead><tbody>${paid.map(({o,m,t})=>{const eu=m.cur==="EUR";
-  return `<tr><td>${esc(new Date(t).toLocaleDateString("de-CH"))}</td><td>${esc((o.first||"")+" "+(o.last||""))}${o.done?"":' <small class="inc-st">bestellt</small>'}</td><td>${m.parf}${m.etuis?` <small>+${m.etuis} Etui</small>`:""}</td><td>${esc(fmtC(m.rev,m.cur))}${eu?`<br><small class="inc-st">≈ ${FC(toCHF(m.rev,"EUR"))}</small>`:""}</td><td class="gold">${esc(fmtC(m.profit,m.cur))}${eu?`<br><small class="inc-st">≈ ${FC(toCHF(m.profit,"EUR"))}</small>`:""}</td></tr>`}).join("")}</tbody></table></div>
- <p class="hint inc-note">So wird gerechnet: Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (z. B. verkauft für CHF 18 → Einkauf CHF 9). Porto bei «Per Post» geht an die Post und zählt nicht als Gewinn. Persönliche Lieferung (CHF ${CONFIG.personalPrice}) unterwegs (CHF ${CONFIG.underwayPrice}) und unterwegs mit Rabatt (CHF ${CONFIG.friendPrice.toFixed(2)}) zählen ganz als Gewinn.${hasEUR?` Euro werden mit 1 EUR = ${R.toFixed(3)} CHF in Franken umgerechnet.`:""}</p>`;
+function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnahmen";$("dash-sum").textContent="";
+ const R=CONFIG.eurChf,toCHF=(v,c)=>c==="EUR"?v*R:v,FC=v=>esc(fmtC(r05(v,"CHF"),"CHF"));
+ const paidAll=ORD.list.filter(o=>o.ordered||o.done).map(o=>({o,m:ordMoney(o),t:o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
+ if(!paidAll.length){box.innerHTML='<p class="dash-empty">Noch keine Einnahmen. Sobald du eine Bestellung auf «Bestellt» setzt, erscheint sie hier.</p>';return}
+ const sum=list=>list.reduce((a,{m})=>{for(const k of ["g","da","shipIn","post","fee","cost","rev","profit","parf","etuis"])a[k]+=m[k];a.revC+=toCHF(m.rev,m.cur);a.profitC+=toCHF(m.profit,m.cur);a.n++;return a},{n:0,g:0,da:0,shipIn:0,post:0,fee:0,cost:0,rev:0,profit:0,parf:0,etuis:0,revC:0,profitC:0});
+ /* Zeitraum */
+ const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),mStart=(y,m)=>new Date(y,m,1).getTime();
+ const P={m:["Dieser Monat",mStart(Y,M),Infinity,[mStart(Y,M-1),mStart(Y,M)],"zum Vormonat"],lm:["Letzter Monat",mStart(Y,M-1),mStart(Y,M),[mStart(Y,M-2),mStart(Y,M-1)],"zum Monat davor"],y:["Dieses Jahr",new Date(Y,0,1).getTime(),Infinity,null],a:["Alles",0,Infinity,null]};
+ const pk=P[ORD.incP]?ORD.incP:"a",[pl,from,to,cmp,cmpT]=P[pk],inR=(x,a,b)=>x.t>=a&&x.t<b;
+ const paid=paidAll.filter(x=>inR(x,from,to)),s=sum(paid);
+ let h=`<div class="inc-chips" role="tablist">${Object.entries(P).map(([k,v])=>`<button type="button" role="tab" data-incp="${k}" aria-selected="${k===pk}">${v[0]}</button>`).join("")}</div>`;
+ /* Hauptzahlen */
+ let trend="";if(cmp){const c=sum(paidAll.filter(x=>inR(x,cmp[0],cmp[1])));if(c.profitC>0){const d=Math.round((s.profitC-c.profitC)/c.profitC*100);trend=`<span class="inc-trend ${d>=0?"up":"down"}">${d>=0?"▲ +":"▼ "}${d} % ${cmpT}</span>`}else if(s.profitC>0)trend=`<span class="inc-trend up">▲ ${cmpT}: noch nichts</span>`}
+ h+=`<div class="inc-hero"><small>Dein Gewinn · ${pl}</small><b class="gold">${FC(s.profitC)}</b>${trend}
+  <div class="inc-hero-sub"><span>Einnahmen</span><b>${FC(s.revC)}</b></div></div>`;
+ const avg=s.n?s.revC/s.n:0;
+ h+=`<div class="inc-kpis3"><div><b>${s.n}</b><small>Bestellungen</small></div><div><b>${s.parf}</b><small>Parfüms${s.etuis?` · ${s.etuis} Etui${s.etuis>1?"s":""}`:""}</small></div><div><b>${s.n?Math.round(avg):"–"}</b><small>CHF Ø pro Bestellung</small></div></div>`;
+ /* Noch offen (nicht bezahlt) */
+ const op=ORD.list.filter(o=>stOf(o)==="open");if(op.length){const ov=op.reduce((a,o)=>{const m=ordMoney(o);return a+toCHF(m.rev,m.cur)},0);
+  h+=`<a href="#dash" class="inc-open" data-incgo="open"><span>Noch offen, nicht bezahlt</span><b>${op.length} Best. · ≈ ${FC(ov)}</b></a>`}
+ /* Letzte 6 Monate */
+ const MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],bars=[];
+ for(let i=5;i>=0;i--){const a=mStart(Y,M-i),b=mStart(Y,M-i+1),d=new Date(a),t=sum(paidAll.filter(x=>inR(x,a,b)));bars.push({l:MN[d.getMonth()],v:t.profitC,r:t.revC,cur:i===0})}
+ const mx=Math.max(1,...bars.map(b=>b.r));
+ h+=`<h5 class="inc-h">Letzte 6 Monate</h5><div class="inc-chart" aria-label="Einnahmen und Gewinn der letzten 6 Monate">${bars.map(b=>`<div class="inc-bar${b.cur?" cur":""}"><em>${Math.round(b.v)}</em><div class="inc-col"><i class="rev" style="height:${b.r/mx*100}%"></i><i class="pro" style="height:${Math.max(0,b.v)/mx*100}%"></i></div><span>${b.l}</span></div>`).join("")}</div>
+  <p class="inc-leg"><i class="pro"></i>Gewinn (Zahl oben, CHF) <i class="rev"></i>Einnahmen</p>`;
+ if(!paid.length){h+=`<p class="dash-empty">Im Zeitraum «${pl}» gibt es noch keine bezahlten Bestellungen.</p>`;box.innerHTML=h;return}
+ /* Bestseller */
+ const best={};paid.forEach(({o})=>(o.items||[]).forEach(i=>{const k=i.name||i.code||"?";best[k]=(best[k]||0)+(+i.qty||0)}));
+ const top=Object.entries(best).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=top.length?top[0][1]:1;
+ h+=`<h5 class="inc-h">Am meisten verkauft</h5><ol class="inc-top">${top.map(([n,q])=>`<li><span>${esc(n)}</span><i style="width:${q/tm*100}%"></i><b>${q}×</b></li>`).join("")}</ol>`;
+ /* Zusammensetzung (aufklappbar) */
+ const hasEUR=paid.some(x=>x.m.cur==="EUR"),hasCHF=paid.some(x=>x.m.cur!=="EUR");
+ const block=c=>{const t=sum(paid.filter(x=>(x.m.cur==="EUR")===(c==="EUR"))),F=v=>esc(fmtC(v,c));
+  return `${hasEUR&&hasCHF?`<p class="inc-cur">${c==="EUR"?"In Euro (Deutschland)":"In Franken"}</p>`:""}
+  <div class="inc-row"><span>Parfüms (Verkaufspreis)</span><span>${F(t.g)}</span></div>
+  ${t.da?`<div class="inc-row"><span>− Rabatte</span><span>− ${F(t.da)}</span></div>`:""}
+  <div class="inc-row"><span>+ Lieferung eingenommen</span><span>${F(t.shipIn)}</span></div>
+  <div class="inc-row big"><span>= Einnahmen</span><b>${F(t.rev)}</b></div>
+  <div class="inc-row"><span>− Einkauf (${Math.round(CONFIG.costRate*100)} %)</span><span>− ${F(t.cost)}</span></div>
+  ${t.post?`<div class="inc-row"><span>− Porto (geht an die Post)</span><span>− ${F(t.post)}</span></div>`:""}
+  <div class="inc-row profit"><span>= Gewinn</span><b class="gold">${F(t.profit)}</b></div>
+  ${c==="EUR"?`<div class="inc-row"><span>in Franken</span><span>≈ ${FC(t.profitC)}</span></div>`:""}`};
+ h+=`<details class="inc-det"><summary>So setzt sich das zusammen</summary><div class="inc-box">${hasCHF?block("CHF"):""}${hasEUR?block("EUR"):""}</div>
+  <p class="hint inc-note">Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (verkauft für CHF 18 → Einkauf CHF 9). Porto bei «Per Post» geht an die Post. Persönliche Lieferung (CHF ${CONFIG.personalPrice}), unterwegs (CHF ${CONFIG.underwayPrice}) und unterwegs mit Rabatt (CHF ${CONFIG.friendPrice.toFixed(2)}) zählen ganz als Gewinn.${hasEUR?` Euro: 1 EUR = ${R.toFixed(3)} CHF.`:""} Eine Bestellung zählt ab «Bereits bestellt».</p></details>`;
+ /* Einzelne Bestellungen */
+ h+=`<h5 class="inc-h">Bestellungen · ${pl}</h5><ul class="inc-list">${paid.map(({o,m,t})=>{const eu=m.cur==="EUR";
+  return `<li><div class="l"><b>${esc(((o.first||"")+" "+(o.last||"")).trim()||"Ohne Name")}</b><small>${esc(new Date(t).toLocaleDateString("de-CH",{day:"numeric",month:"short"}))} · ${[m.parf?`${m.parf} Parfüm${m.parf===1?"":"s"}`:"",m.etuis?`${m.etuis} Etui${m.etuis>1?"s":""}`:""].filter(Boolean).join(" + ")||"–"} · <span class="${o.done?"ok":"wait"}">${o.done?"übergeben":"bestellt"}</span></small></div>
+  <div class="r"><b class="gold">+ ${esc(fmtC(m.profit,m.cur))}</b><small>von ${esc(fmtC(m.rev,m.cur))}${eu?` · ≈ ${FC(toCHF(m.profit,"EUR"))}`:""}</small></div></li>`}).join("")}</ul>`;
  box.innerHTML=h}
+$("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-incp]");if(b){ORD.incP=b.dataset.incp;renderIncome();return}
+ const g=e.target.closest("[data-incgo]");if(g){e.preventDefault();ORD.view=g.dataset.incgo;if(ORD.view==="open")markOpenSeen();renderDash();const sc=$("dash").querySelector(".body")||$("dash");try{sc.scrollTop=0}catch(x){}}});
 /* Rabatt & Lieferung (nur Inhaber, im Dashboard) */
 ORD.adjOpen=new Set();
 function r05(v,c){return c==="EUR"?Math.round(v*100)/100:Math.round(v*20)/20}
