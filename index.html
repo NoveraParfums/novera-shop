@@ -326,6 +326,11 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 @keyframes tkPop{from{transform:scale(.4);opacity:0}}
 #m-dash-li>.grp{background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;filter:drop-shadow(0 0 6px rgba(240,195,90,.35))}
 #m-dash-li>.grp svg{stroke:#e2b04a}
+.drawer .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:10px;border-radius:10px;background:#e0342c;color:#fff;-webkit-text-fill-color:#fff;font:600 12px/1 var(--body);letter-spacing:0;vertical-align:middle;box-shadow:0 0 0 2px rgba(224,52,44,.25);filter:none}
+.drawer .nb[hidden]{display:none}
+.drawer .nb-neu{margin-left:0;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.drawer .sub a .fn{display:inline-flex;align-items:center;gap:10px}
+.drawer .sub a .fn small{margin-left:0}
 #m-dash-li{border-bottom:1px solid rgba(226,176,74,.45)}
 .dash-search{position:relative;margin-top:14px}
 .dash-search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--gold);pointer-events:none}
@@ -615,12 +620,12 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <button class="x" type="button" data-close aria-label="Schliessen">×</button>
   <div class="mtitle">Menü</div>
   <ul>
-    <li id="m-dash-li" hidden><button class="grp" type="button" aria-expanded="false" aria-controls="m-dashg">Dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <li id="m-dash-li" hidden><button class="grp" type="button" aria-expanded="false" aria-controls="m-dashg"><span class="dl">Dashboard<span class="nb" id="m-new-dash" hidden></span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
       <ul class="sub" id="m-dashg" data-closed>
-        <li><a href="#dash" data-dash="open">Offene Bestellungen <small id="m-n-open"></small></a></li>
+        <li><a href="#dash" data-dash="open">Offene Bestellungen <span class="fn"><span class="nb nb-neu" id="m-new-open" hidden data-noi18n>Neu</span><small id="m-n-open"></small></span></a></li>
         <li><a href="#dash" data-dash="ordered">Bereits bestellt <small id="m-n-ord"></small></a></li>
         <li><a href="#dash" data-dash="done">Abgeschlossene Bestellungen <small id="m-n-done"></small></a></li>
-        <li><a href="#dash" data-dash="income">Einnahmen <small id="m-n-inc"></small></a></li>
+        <li><a href="#dash" data-dash="income">Einnahmen</a></li>
         <li id="m-logout-li" hidden><a href="#" id="m-logout">Abmelden</a></li>
       </ul></li>
     <li><a href="#neuheiten">Neuheiten</a></li>
@@ -1958,10 +1963,16 @@ const NAME_NEW={"Glory|Aventus (Creed)":"Glory For Him","Glory|Aventus for Her (
 const newCode=c=>CODE_NEW[c]||c;
 function itemCode(i){if(i.code)return newCode(i.code);const nn=NAME_NEW[i.name+"|"+(i.ref||"")];if(nn)i={...i,name:nn};const p=Object.values(P).find(p=>p.name===i.name&&(p.ref||"")===(i.ref||""));if(!p)return "";const k=p.sizes.findIndex(s=>s[0]===i.size);return k<0?"":codeOf(p,k)}
 const stOf=o=>o.done?"done":o.ordered?"ordered":"open";
+/* Neue Bestellungen: rote Markierung bei «Dashboard» und «Offene Bestellungen», bis «Offene Bestellungen» angetippt wird */
+function seenTs(){try{return +localStorage.getItem("novera-seen-open")||0}catch(e){return 0}}
+function updNew(){const seen=seenTs(),n=ORD.owner?ORD.list.filter(o=>stOf(o)==="open"&&(o.ts||0)>seen).length:0;
+ const d=$("m-new-dash"),o=$("m-new-open");d.textContent=n;d.hidden=!n;o.hidden=!n;
+ $("m-dash-li").querySelector(".grp").setAttribute("aria-label","Dashboard"+(n?`, ${n} neue Bestellung${n>1?"en":""}`:""))}
+function markOpenSeen(){const mx=ORD.list.reduce((m,o)=>Math.max(m,o.ts||0),seenTs());try{localStorage.setItem("novera-seen-open",String(mx))}catch(e){}updNew()}
 const ST_T={open:"Offene Bestellungen",ordered:"Bereits bestellt",done:"Abgeschlossene Bestellungen"};
 const ST_S={open:" offen.",ordered:" bestellt, warten auf Lieferung.",done:" abgeschlossen."};
 const ST_E={open:"Keine offenen Bestellungen.",ordered:"Keine Bestellungen in «Bereits bestellt». Tippe bei einer offenen Bestellung auf «Bestellt», sobald du sie beim Lieferanten bestellt hast.",done:"Noch keine abgeschlossenen Bestellungen. Tippe bei einer bestellten Bestellung auf «Übergeben», sobald der Kunde sie hat."};
-function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,ordered:0,done:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;$("m-n-inc").textContent=cnt.ordered+cnt.done;
+function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,ordered:0,done:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;updNew();
  const incV=ORD.view==="income";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(incV){renderIncome();return}
  const view=ST_T[ORD.view]?ORD.view:"open";$("dash-t").textContent=ST_T[view];
  const n=cnt[view];$("dash-sum").textContent=n?`${n} Bestellung${n>1?"en":""}`+ST_S[view]:"";
@@ -2057,7 +2068,7 @@ $("dash-list").addEventListener("click",async e=>{const b=e.target.closest("[dat
  catch(err){b.disabled=false;toast("Konnte nicht gespeichert werden.")}});
 $("dash-list").addEventListener("change",async e=>{const c=e.target.closest("[data-done]");if(!c||!ORD.db)return;const o=ORD.list[+c.dataset.done];
  const ref=ORD.db.doc("orders/"+o._doc);try{const cur=await ref.get();const list=(cur.data().list||[]).slice();if(list[o._i]){list[o._i]={...list[o._i],done:c.checked};await ref.set({list});toast(c.checked?"Zu «Abgeschlossen» verschoben":"Zu «Offen» verschoben")}}catch(err){c.checked=!c.checked;toast("Konnte nicht gespeichert werden.")}});
-document.querySelectorAll("[data-dash]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(!ORD.owner)return;ORD.view=a.dataset.dash;closeLayer(true);menuClosing=false;$("menu").classList.remove("out");renderDash();openLayer($("dash"));dashFromMenu=true;},true));
+document.querySelectorAll("[data-dash]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(!ORD.owner)return;ORD.view=a.dataset.dash;if(ORD.view==="open")markOpenSeen();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");renderDash();openLayer($("dash"));dashFromMenu=true;},true));
 /* Handy: Feld + Vorschlaege sichtbar halten, ohne Springen (nur so weit scrollen wie noetig, oben Platz fuer die App-Leiste) */
 function scrollParent(el){for(let p=el.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY;if((o==="auto"||o==="scroll")&&p.scrollHeight>p.clientHeight)return p}return null}
 function ensureVis(inp,box){return;if(!inp||document.activeElement!==inp)return;const vv=window.visualViewport,vt=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;
