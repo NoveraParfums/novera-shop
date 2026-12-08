@@ -2147,16 +2147,16 @@ $("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-incp
 /* Rabatt & Lieferung (nur Inhaber, im Dashboard) */
 ORD.adjOpen=new Set();
 function r05(v,c){return c==="EUR"?Math.round(v*100)/100:Math.round(v*20)/20}
-function pctTxt(v){v=+v;if(Math.abs(v-100/3)<0.01)return "⅓ (33⅓ %)";if(Math.abs(v-50)<0.01)return "½ (50 %)";return (Math.round(v*100)/100)+" %"}
+function pctTxt(v){v=+v;if(Math.abs(v-100/3)<0.01)return "⅓ (33⅓ %)";if(Math.abs(v-50)<0.01)return "½ (50 %)";if(Math.abs(v-25)<0.01)return "¼ (25 %)";return (Math.round(v*100)/100)+" %"}
 const SHIP_OV={post:["Per Post",o=>CONFIG.postPrice[o.country]??15],personal:["Persönlich geliefert",()=>CONFIG.personalPrice],underway:["Unterwegs übergeben",()=>CONFIG.underwayPrice],friend:["Unterwegs mit Rabatt",()=>CONFIG.friendPrice],none:["Ohne Lieferung",()=>0]};
 function shipOvCost(o){if(o.shipOv&&SHIP_OV[o.shipOv])return SHIP_OV[o.shipOv][1](o);if(o.noShip)return 0;return null}
 function shipLine(o,ship){const ov=o.shipOv||(o.noShip?"none":"");if(!ov)return `${esc(o.ship)}: <span class="pr">${esc(ship)}</span>`;
  if(ov==="none")return `Lieferung: <span class="pr">entfällt – persönlich übergeben</span>`;return `${SHIP_OV[ov][0]}: <span class="pr">${esc(fmtC(shipOvCost(o),o.cur))}</span>`}
 function ordCalc(o){const cur=o.cur||"CHF",g=+o.goods||0,da=o.disc?r05(g*o.disc/100,cur):0,ov=shipOvCost(o),s=ov!=null?ov:(o.shipCost==null?null:+o.shipCost);
  return {da,total:s==null?fmtC(g-da,cur)+" + Lieferung":fmtC(g-da+(ov!=null||(o.shipCur||cur)===cur?s:0),cur)}}
-function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.abs(d-50)<0.01,own=d&&!isT&&!isH;const c=ordCalc(o);
+function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.abs(d-50)<0.01,isQ=Math.abs(d-25)<0.01,own=d&&!isT&&!isH&&!isQ;const c=ordCalc(o);
  return `<div class="adj"><div class="adj-l">Rabatt auf die Parfüms</div><div class="adj-chips">
- <button type="button" data-dk="${k}" data-dv="0"${!d?' class="on"':""}>Kein</button><button type="button" data-dk="${k}" data-dv="${100/3}"${isT?' class="on"':""}>⅓</button><button type="button" data-dk="${k}" data-dv="50"${isH?' class="on"':""}>½</button>
+ <button type="button" data-dk="${k}" data-dv="0"${!d?' class="on"':""}>Kein</button><button type="button" data-dk="${k}" data-dv="25"${isQ?' class="on"':""}>¼</button><button type="button" data-dk="${k}" data-dv="${100/3}"${isT?' class="on"':""}>⅓</button><button type="button" data-dk="${k}" data-dv="50"${isH?' class="on"':""}>½</button>
  <span class="adj-own${own?" on":""}"><input class="input" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="eigene" value="${own?esc(String(Math.round(d*100)/100)):""}" data-dk-in="${k}"><span>%</span><button type="button" data-dk-ok="${k}">OK</button></span></div>
  <div class="adj-l" style="margin-top:16px">Lieferung</div><div class="adj-chips adj-ship">${(()=>{const cur=o.shipOv||(o.noShip?"none":"post");const pc=o.shipCost==null?"–":fmtC(+o.shipCost,o.shipCur||o.cur);
   const post=o.ship==="Per Post"?pc:fmtC(CONFIG.postPrice[o.country]??15,CONFIG.postCur[o.country]||o.cur);const sel=o.shipOv||(o.ship==="Per Post"?"post":"personal");
