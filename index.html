@@ -1039,9 +1039,9 @@ const I18N={
 "Walderdbeere · Gardenie · Bourbon-Vanille":["Fraise des bois · gardénia · vanille Bourbon","Fragolina di bosco · gardenia · vaniglia Bourbon","Wild strawberry · gardenia · Bourbon vanilla"],
 "Osmanthus · Magnolie · Ylang-Ylang":["Osmanthe · magnolia · ylang-ylang","Osmanto · magnolia · ylang-ylang","Osmanthus · magnolia · ylang-ylang"],
 /* Etuis */
-"Etui Rot mit Muster":["Étui rouge à motifs","Astuccio rosso fantasia","Red patterned case"],
-"Etui Türkis mit Muster":["Étui turquoise à motifs","Astuccio turchese fantasia","Turquoise patterned case"],
-"Etui Schwarz mit Muster":["Étui noir à motifs","Astuccio nero fantasia","Black patterned case"],
+"Etui Rot":["Étui rouge","Astuccio rosso","Red case"],
+"Etui Türkis":["Étui turquoise","Astuccio turchese","Turquoise case"],
+"Etui Schwarz":["Étui noir","Astuccio nero","Black case"],
 "Etui Creme":["Étui crème","Astuccio crema","Cream case"],
 "Etui Hellgrün":["Étui vert clair","Astuccio verde chiaro","Light green case"],
 "Etui Lavendel":["Étui lavande","Astuccio lavanda","Lavender case"],
@@ -1053,9 +1053,9 @@ const I18N={
 "Etui Nachtblau":["Étui bleu nuit","Astuccio blu notte","Midnight blue case"],
 "Etui Rosa-Braun":["Étui rose-brun","Astuccio rosa-marrone","Pink-brown case"],
 "Etui Rot-Pink":["Étui rouge-rose","Astuccio rosso-rosa","Red-pink case"],
-"Rot mit Muster":["Rouge à motifs","Rosso fantasia","Red, patterned"],
-"Türkis mit Muster":["Turquoise à motifs","Turchese fantasia","Turquoise, patterned"],
-"Schwarz mit Muster":["Noir à motifs","Nero fantasia","Black, patterned"],
+"Rot":["Rouge","Rosso","Red"],
+"Türkis":["Turquoise","Turchese","Turquoise"],
+"Schwarz":["Noir","Nero","Black"],
 "Creme":["Crème","Crema","Cream"],
 "Hellgrün":["Vert clair","Verde chiaro","Light green"],
 "Lavendel":["Lavande","Lavanda","Lavender"],
@@ -1359,7 +1359,6 @@ Aftertouch|Boss The Scent (Hugo Boss)|A|ws:W
 British Charm|Burberry for Men (Burberry)|A|hw:SW
 Eternal Love For Him|Valentino Uomo Born in Roma Intense (Valentino)|A|s:W`,
 damen:`Blooming Skin|Miutine (Miu Miu)|B|sb:S|Walderdbeere · Gardenie · Bourbon-Vanille
-Flourish|Flora Gorgeous Orchid (Gucci)|A|bs:SW|Orchidee · Jasmin · Vanille
 Divine Aura|Goddess (Burberry)|A|s:W|Süss
 Addiction|Opium (Yves Saint Laurent)|A|w:W
 Pure Gold|J’adore (Dior)|A|b:S
@@ -1453,8 +1452,7 @@ Woodland|Wood Whisper (Ojar)|L|h:SW
 Sahara Blush|Les Sables Roses (Louis Vuitton)|M|bh:W
 Sands Of Time|Turath (The Spirit of Dubai)|M|hw:S
 Sweet Dust|Vanilla Powder (Matière Première)|L|s:W
-Creamy Dream|Bianco Latte (Giardini di Toscana)|L|s:SW
-Sirocco|Guidance 46 (Amouage)|M|hs:W|Birne · Weihrauch · Sandelholz`};
+Creamy Dream|Bianco Latte (Giardini di Toscana)|L|s:SW`};
 
 const LABEL={herren:"Herren",damen:"Damen",unisex:"Unisex",luxury:"Luxury",etuis:"Etuis",baby:"Baby"};
 const TONE={herren:"#3d4a3a",damen:"#7a4a52",unisex:"#5a5040",luxury:"#7a3a22",baby:"#56606e"};
@@ -1465,7 +1463,7 @@ const FAMTXT={
   b:["Blumig","Blumig und weich. Ein eleganter Duftcharakter für den Alltag und besondere Momente."],
   w:["Warm & würzig","Warm und würzig. Ein kräftiger Duftcharakter für den Abend und kühlere Tage."]
 };
-const NEW=new Set(["herren:Unfold","herren:Dark Nectar","damen:Blooming Skin","damen:Divine Aura","luxury:Scarlet Flame","damen:Flourish","luxury:Sirocco"]);
+const NEW=new Set(["herren:Unfold","herren:Dark Nectar","damen:Blooming Skin","damen:Divine Aura","luxury:Scarlet Flame"]);
 /* Produktfotos: Bildname -> Datei (nur interne Vorschau) */
 const IMG={"87-scene": "assets/87-olfazeta.webp", "16-scene": "assets/16-olfazeta.webp", "75-scene": "assets/75-olfazeta.webp", "20-scene": "assets/20-olfazeta.webp", "41-scene": "assets/41-olfazeta.webp", "33-scene": "assets/33-olfazeta.webp", "111-scene": "assets/111-olfazeta.webp", "35-scene": "assets/35-olfazeta.webp", "102-scene": "assets/102-olfazeta.webp", "4-scene": "assets/4-olfazeta.webp", "101-scene": "assets/101-olfazeta.webp", "43-scene": "assets/43-olfazeta.webp", "91-scene": "assets/91-olfazeta.webp", "6-scene": "assets/6-olfazeta.webp", "34-scene": "assets/34-olfazeta.webp", "77-scene": "assets/77-olfazeta.webp", "103-scene": "assets/103-olfazeta.webp", "38-scene": "assets/38-olfazeta.webp", "68-scene": "assets/68-olfazeta.webp", "etui-012-scene": "assets/etui-012-scene.webp", "etui-014-scene": "assets/etui-014-scene.webp", "etui-015-scene": "assets/etui-015-scene.webp", "etui-016-scene": "assets/etui-016-scene.webp", "etui-017-scene": "assets/etui-017-scene.webp", "etui-018-scene": "assets/etui-018-scene.webp", "84-scene": "assets/84-olfazeta.webp", "46-scene": "assets/46-olfazeta.webp", "72-scene": "assets/72-olfazeta.webp", "105-scene": "assets/105-olfazeta.webp", "110-scene": "assets/110-olfazeta.webp", "10-scene": "assets/10-olfazeta.webp", "93-scene": "assets/93-olfazeta.webp", "98-scene": "assets/98-olfazeta.webp", "etui-008-scene": "assets/etui-008-scene.webp", "0-scene": "assets/0-olfazeta.webp", "etui-010-scene": "assets/etui-010-scene.webp", "58-scene": "assets/58-olfazeta.webp", "23-scene": "assets/23-olfazeta.webp", "78-scene": "assets/78-olfazeta.webp", "12-scene": "assets/12-olfazeta.webp", "18-scene": "assets/18-olfazeta.webp", "36-scene": "assets/36-olfazeta.webp", "42-scene": "assets/42-olfazeta.webp", "100-scene": "assets/100-olfazeta.webp", "25-scene": "assets/25-olfazeta.webp", "88-scene": "assets/88-olfazeta.webp", "104-scene": "assets/104-olfazeta.webp", "99-scene": "assets/99-olfazeta.webp", "47-scene": "assets/47-olfazeta.webp", "86-scene": "assets/86-olfazeta.webp", "etui-006-scene": "assets/etui-006-scene.webp", "13-scene": "assets/13-olfazeta.webp", "etui-011-scene": "assets/etui-011-scene.webp", "48-scene": "assets/48-olfazeta.webp", "etui-009-scene": "assets/etui-009-scene.webp", "65-scene": "assets/65-olfazeta.webp", "etui-013-scene": "assets/etui-013-scene.webp", "95-scene": "assets/95-olfazeta.webp", "5-scene": "assets/5-olfazeta.webp", "62-scene": "assets/62-olfazeta.webp", "37-scene": "assets/37-olfazeta.webp", "54-scene": "assets/54-olfazeta.webp", "73-scene": "assets/73-olfazeta.webp", "52-scene": "assets/52-olfazeta.webp", "baby-059-scene": "assets/baby-059-scene.webp", "57-scene": "assets/57-olfazeta.webp", "etui-005-scene": "assets/etui-005-scene.webp", "7-scene": "assets/7-olfazeta.webp", "15-scene": "assets/15-olfazeta.webp", "21-scene": "assets/21-olfazeta.webp", "55-scene": "assets/55-olfazeta.webp", "63-scene": "assets/63-olfazeta.webp", "76-scene": "assets/76-olfazeta.webp", "83-scene": "assets/83-olfazeta.webp", "baby-058-scene": "assets/baby-058-scene.webp", "27-scene": "assets/27-olfazeta.webp", "53-scene": "assets/53-olfazeta.webp", "8-scene": "assets/8-olfazeta.webp", "19-scene": "assets/19-olfazeta.webp", "79-scene": "assets/79-olfazeta.webp", "109-scene": "assets/109-olfazeta.webp", "108-scene": "assets/108-olfazeta.webp", "14-scene": "assets/14-olfazeta.webp", "26-scene": "assets/26-olfazeta.webp", "etui-004-scene": "assets/etui-004-scene.webp", "30-scene": "assets/30-olfazeta.webp", "49-scene": "assets/49-olfazeta.webp", "80-scene": "assets/80-olfazeta.webp", "50-scene": "assets/50-olfazeta.webp", "66-scene": "assets/66-olfazeta.webp", "82-scene": "assets/82-olfazeta.webp", "28-scene": "assets/28-olfazeta.webp", "9-scene": "assets/9-olfazeta.webp", "59-scene": "assets/59-olfazeta.webp", "3-scene": "assets/3-olfazeta.webp", "74-scene": "assets/74-olfazeta.webp", "24-scene": "assets/24-olfazeta.webp", "60-scene": "assets/60-olfazeta.webp", "107-scene": "assets/107-olfazeta.webp", "baby-045-scene": "assets/baby-045-scene.webp", "90-scene": "assets/90-olfazeta.webp", "31-scene": "assets/31-olfazeta.webp", "22-scene": "assets/22-olfazeta.webp", "70-scene": "assets/70-olfazeta.webp", "94-scene": "assets/94-olfazeta.webp", "39-scene": "assets/39-olfazeta.webp", "56-scene": "assets/56-olfazeta.webp", "2-scene": "assets/2-olfazeta.webp", "81-scene": "assets/81-olfazeta.webp", "67-scene": "assets/67-olfazeta.webp", "97-scene": "assets/97-olfazeta.webp", "69-scene": "assets/69-olfazeta.webp", "89-scene": "assets/89-olfazeta.webp", "17-scene": "assets/17-olfazeta.webp", "64-scene": "assets/64-olfazeta.webp", "96-scene": "assets/96-olfazeta.webp", "40-scene": "assets/40-olfazeta.webp", "106-scene": "assets/106-olfazeta.webp", "11-scene": "assets/11-olfazeta.webp", "61-scene": "assets/61-olfazeta.webp", "32-scene": "assets/32-olfazeta.webp", "29-scene": "assets/29-olfazeta.webp", "85-scene": "assets/85-olfazeta.webp", "45-scene": "assets/45-olfazeta.webp", "71-scene": "assets/71-olfazeta.webp", "1-scene": "assets/1-olfazeta.webp", "51-scene": "assets/51-olfazeta.webp", "44-scene": "assets/44-olfazeta.webp", "92-scene": "assets/92-olfazeta.webp"};
 const P=[];
@@ -1483,7 +1481,7 @@ const NEWIDX={"herren:Dark Nectar":36,"herren:Unfold":42,"damen:Divine Aura":91,
 const RES=new Set(Object.values(NEWIDX));let k=0;
 const NOIMG=new Set(["damen:Flourish","luxury:Sirocco"]);
 P.forEach(p=>{const key=p.cat+":"+p.name;if(NEWIDX[key]!=null)p.img=NEWIDX[key]+"-scene";else if(NOIMG.has(key))p.img="";else{while(RES.has(k))k++;p.img=(k++)+"-scene";}});
-const ETUIS=[["Etui Rot mit Muster",10.5,"#8e2433","004"],["Etui Türkis mit Muster",10.5,"#2a7f80","005"],["Etui Schwarz mit Muster",10.5,"#2a2624","006"],["Etui Rosé",13,"#e3b8ae","014"],["Etui Creme",13,"#e6dccb","010"],["Etui Hellgrün",13,"#a9c7a0","012"],["Etui Lavendel",13,"#b1a3cf","011"],["Etui Taupe",13,"#9c8574","015"],["Etui Schwarz in Lederoptik",15,"#1d1b1a","009"],["Etui Bordeaux in Lederoptik",15,"#5e1a28","008"],["Etui Nachtblau",13,"#2a2f66","016"],["Etui Rosa-Braun",13,"#b77a6b","017"],["Etui Rot-Pink",13,"#d22a55","018"]];
+const ETUIS=[["Etui Rot",10.5,"#8e2433","004"],["Etui Türkis",10.5,"#2a7f80","005"],["Etui Schwarz",10.5,"#2a2624","006"],["Etui Rosé",13,"#e3b8ae","014"],["Etui Creme",13,"#e6dccb","010"],["Etui Hellgrün",13,"#a9c7a0","012"],["Etui Lavendel",13,"#b1a3cf","011"],["Etui Taupe",13,"#9c8574","015"],["Etui Schwarz in Lederoptik",15,"#1d1b1a","009"],["Etui Bordeaux in Lederoptik",15,"#5e1a28","008"],["Etui Nachtblau",13,"#2a2f66","016"],["Etui Rosa-Braun",13,"#b77a6b","017"],["Etui Rot-Pink",13,"#d22a55","018"]];
 const NEW_ETUIS=["Etui Nachtblau","Etui Rosa-Braun","Etui Rot-Pink","Etui Rosé","Etui Taupe"];
 ETUIS.forEach(([n,p,t,c])=>P.push({id:P.length,cat:"etuis",name:n,ref:"",sizes:[["Stück",p]],isNew:NEW_ETUIS.includes(n),tone:t,img:"etui-"+c+"-scene"}));
 [["Baby Boy","#5f7894","045"],["Baby Girl","#a3707e","058"],["Baby Joy","#9c8648","059"]].forEach(([n,t,c])=>P.push({id:P.length,cat:"baby",name:n,ref:"",sizes:[["30 ml",29]],tone:t,img:"baby-"+c+"-scene"}));
@@ -1525,7 +1523,7 @@ function card(p,compact){
   else info=(p.ref?`<div class="ref">${esc(p.ref)}</div>`:"")+(p.main?famHTML(p,"fam"):"")+priceTable(p);
   return `<article class="card" data-card="${p.id}" data-pid="${p.id}">${p.perfume||p.cat==="baby"||p.cat==="etuis"?`<button class="fav" type="button" data-fav="${p.id}" aria-pressed="false" aria-label="Auf die Merkliste"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`:""}${visual(p)}<div class="body"><div class="meta">${meta}</div><h3>${esc(p.name)}</h3>${info}<button class="pick" type="button" data-pid="${p.id}">${btn}</button></div></article>`;
 }
-const order=["Flourish","Sirocco","Unfold","Blooming Skin","Dark Nectar","Divine Aura","Scarlet Flame"];
+const order=["Unfold","Blooming Skin","Dark Nectar","Divine Aura","Scarlet Flame"];
 const news=[...order.map(n=>P.find(p=>p.isNew&&p.name===n)),...NEW_ETUIS.map(n=>P.find(p=>p.name===n))];
 $("news").innerHTML=news.map(p=>card(p,true)).join("");
 /* ===== Neuheiten-Slider (durchgehend) ===== */
@@ -1674,7 +1672,7 @@ document.body.addEventListener("click",e=>{const b=e.target.closest("[data-pid]"
 let cart=[];try{cart=JSON.parse(localStorage.getItem("novera-cart")||"[]")||[]}catch(e){cart=[]}
 /* Warenkorb: stabile Schluessel (Produktnamen), Umstellung von der alten Liste (Mai 2026) */
 const PKEY=p=>p.cat+":"+p.name;
-const RENAMED={"etuis:Etui Nachtblau mit Muster":"etuis:Etui Nachtblau","etuis:Etui Rosa-Braun mit Muster":"etuis:Etui Rosa-Braun","etuis:Etui Rot-Pink mit Muster":"etuis:Etui Rot-Pink","herren:Glory":"herren:Glory For Him","damen:Glory":"damen:Glory For Her","damen:Night Gem":"damen:Obsidian","unisex:Frozen Crest":"unisex:Glacier","luxury:Scarlet Fire":"luxury:Scarlet"};
+const RENAMED={"etuis:Etui Rot mit Muster":"etuis:Etui Rot","etuis:Etui Türkis mit Muster":"etuis:Etui Türkis","etuis:Etui Schwarz mit Muster":"etuis:Etui Schwarz","etuis:Etui Nachtblau mit Muster":"etuis:Etui Nachtblau","etuis:Etui Rosa-Braun mit Muster":"etuis:Etui Rosa-Braun","etuis:Etui Rot-Pink mit Muster":"etuis:Etui Rot-Pink","herren:Glory":"herren:Glory For Him","damen:Glory":"damen:Glory For Her","damen:Night Gem":"damen:Obsidian","unisex:Frozen Crest":"unisex:Glacier","luxury:Scarlet Fire":"luxury:Scarlet"};
 try{if(localStorage.getItem("novera-cart-v")!=="2"){const N=P.findIndex(p=>p.cat==="etuis"),OLD_ET=["004","005","006","010","012","011","013","009","008"],BB=P.filter(p=>p.cat==="baby");
  cart=cart.map(l=>{if(typeof l.id!=="number"||l.id<N)return l;const j=l.id-N;if(j<9){const p=P.find(p=>p.cat==="etuis"&&p.codes&&p.codes[0]==="TCOV"+OLD_ET[j]);return p?{...l,id:p.id}:null}const b=BB[j-9];return b?{...l,id:b.id}:null}).filter(Boolean)}}catch(e){}
 cart=cart.map(l=>{if(l.k){const k=RENAMED[l.k]||l.k;const p=P.find(p=>PKEY(p)===k);return p?{...l,id:p.id}:null}return l}).filter(Boolean);
