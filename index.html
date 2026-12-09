@@ -859,6 +859,8 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <p class="ea-p">Beschreibe kurz, was nicht stimmt. Du kannst auch Bilder hinzufügen, z. B. von einem beschädigten Flakon.</p>
   <label class="lab" for="rp-text">Deine Nachricht *</label>
   <textarea class="input" id="rp-text" placeholder="z. B. Bestellung vom 08.12.: Flakon kam zerbrochen an …"></textarea>
+  <label class="lab" for="rp-nr">Rechnungsnummer (steht in deiner Bestätigungs-E-Mail)</label>
+  <input class="input" id="rp-nr" placeholder="z. B. NP-2026-0001" autocomplete="off" autocapitalize="characters">
   <label class="lab" for="rp-name">Dein Name (optional)</label>
   <input class="input" id="rp-name" autocomplete="name">
   <span class="lab">Bilder (optional)</span>
@@ -1959,14 +1961,14 @@ function copyText(t,btn,label){const ok=()=>{btn.classList.add("done");btn.textC
 $("thanks-copy").addEventListener("click",()=>copyText(lastOrderText,$("thanks-copy"),"✓ Kopiert"));
 /* Problem melden: per WhatsApp oder E-Mail-App (direktes Senden ist auf claude.ai gesperrt) */
 const RP={imgs:[]};
-function rpText(){const t=$("rp-text").value.trim(),n=$("rp-name").value.trim();
- return "Problem melden – Novera Parfums\n\n"+t+(n?"\n\nName: "+n:"")+(RP.imgs.length?"\n\n("+RP.imgs.length+" Bild"+(RP.imgs.length>1?"er":"")+" folg"+(RP.imgs.length>1?"en":"t")+")":"")}
+function rpText(){const t=$("rp-text").value.trim(),n=$("rp-name").value.trim(),nr=$("rp-nr").value.trim();
+ return "Problem melden – Novera Parfums"+(nr?"\nRechnungsnummer: "+nr:"")+"\n\n"+t+(n?"\n\nName: "+n:"")+(RP.imgs.length?"\n\n("+RP.imgs.length+" Bild"+(RP.imgs.length>1?"er":"")+" folg"+(RP.imgs.length>1?"en":"t")+")":"")}
 function rpUpd(){const ok=!!$("rp-text").value.trim();const t=rpText();
  $("rp-wa").href=ok?"https://wa.me/"+ORDER_WA.replace(/\D/g,"")+"?text="+encodeURIComponent(t):"#";
- $("rp-mail").href=ok?"mailto:"+LEGAL_INFO.mail+"?subject="+encodeURIComponent("Problem melden – Novera Parfums")+"&body="+encodeURIComponent(t):"#";
+ $("rp-mail").href=ok?"mailto:"+LEGAL_INFO.mail+"?subject="+encodeURIComponent("Problem melden – Novera Parfums"+($("rp-nr").value.trim()?" – Nr. "+$("rp-nr").value.trim():""))+"&body="+encodeURIComponent(t):"#";
  ["rp-wa","rp-mail"].forEach(id=>$(id).classList.toggle("off",!ok));$("rp-hint").hidden=!RP.imgs.length&&!ok?false:false}
 function rpThumbs(){$("rp-imgs").innerHTML=RP.imgs.map((u,i)=>`<div class="rp-th"><img src="${u}" alt=""><button type="button" data-rpdel="${i}" aria-label="Bild entfernen">×</button></div>`).join("");rpUpd()}
-function rpReset(){RP.imgs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});RP.imgs=[];$("rp-text").value="";$("rp-name").value="";$("rp-err").hidden=true;rpThumbs()}
+function rpReset(){RP.imgs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});RP.imgs=[];$("rp-text").value="";$("rp-name").value="";$("rp-nr").value="";$("rp-err").hidden=true;rpThumbs()}
 /* Meine Bestellungen (Verlauf dieses Geraets) */
 const MY_ST={open:["Eingegangen","Wir haben deine Bestellung erhalten."],ordered:["Bestellt","Deine Parfüms sind bestellt und unterwegs zu uns."],done:["Abgeschlossen","Deine Bestellung ist abgeschlossen."]};
 const LOCALE={de:"de-CH",fr:"fr-CH",it:"it-CH",en:"en-GB"};
@@ -1981,7 +1983,7 @@ async function myOrdLoad(){const box=$("mo-list");box.innerHTML='<p class="dash-
   return `<div class="dash-o mo-o"><h4><span>${esc(d.toLocaleDateString(loc))}${o.nr?` · <span data-noi18n>${esc(o.nr)}</span>`:""}</span><span class="mo-st st-${st}">${esc(lab)}</span></h4><div class="mo-note">${esc(note)}</div><ul>${items}</ul>${o.disc?`<div>Rabatt: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div class="tot">Gesamt: <span class="gold" data-noi18n>${esc(String(o.total||"").replace(" + Lieferung"," + "+trS("Lieferung")))}</span></div></div>`}).join("")}
 $("m-myord").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");openLayer($("myord"));menuRet=true;myOrdLoad()},true);
 $("m-report").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");rpUpd();openLayer($("report"),$("rp-text"));menuRet=true},true);
-$("rp-text").addEventListener("input",()=>{$("rp-err").hidden=true;rpUpd()});$("rp-name").addEventListener("input",rpUpd);
+$("rp-text").addEventListener("input",()=>{$("rp-err").hidden=true;rpUpd()});$("rp-name").addEventListener("input",rpUpd);$("rp-nr").addEventListener("input",rpUpd);
 $("rp-file").addEventListener("change",e=>{[...e.target.files].forEach(f=>{if(/^image\//.test(f.type)&&RP.imgs.length<8)RP.imgs.push(URL.createObjectURL(f))});e.target.value="";rpThumbs()});
 $("rp-imgs").addEventListener("click",e=>{const b=e.target.closest("[data-rpdel]");if(!b)return;const i=+b.dataset.rpdel;try{URL.revokeObjectURL(RP.imgs[i])}catch(x){}RP.imgs.splice(i,1);rpThumbs()});
 ["rp-wa","rp-mail"].forEach(id=>$(id).addEventListener("click",e=>{if(!$("rp-text").value.trim()){e.preventDefault();$("rp-err").hidden=false;$("rp-text").focus();return}
@@ -2369,7 +2371,7 @@ agb:["Allgemeine Geschäftsbedingungen (AGB)",()=>`
 <h4>6. Lieferung und Lieferzeit</h4><p>Wir bestellen die Ware nach Eingang deiner Zahlung im Rahmen einer Sammelbestellung bei unserem Lieferanten. Sobald die Ware bei uns eingetroffen ist, versenden wir sie umgehend an dich. Die Lieferzeit beträgt deshalb in der Regel ${esc(LEGAL_INFO.lieferzeit)} ab Zahlungseingang. Verzögert sich die Lieferung, informieren wir dich per E-Mail. Bei persönlicher Lieferung vereinbaren wir den Termin mit dir.</p>
 <h4>7. Rückgabe (Schweiz und Liechtenstein)</h4><p>Du kannst Produkte innert 14 Tagen ab dem Tag, an dem du die Ware erhalten hast, zurückgeben, wenn sie unbenutzt sind (nicht gesprüht) und vollständig in der unbeschädigten Originalschachtel zurückkommen. Melde die Rückgabe vorher per E-Mail an ${lgV("mail")}. Die Kosten der Rücksendung trägst du. Nach Erhalt und Prüfung der Ware erstatten wir den Kaufpreis innert 14 Tagen über das ursprüngliche Zahlungsmittel. Die ursprünglichen Lieferkosten werden nicht erstattet.</p>
 <h4>8. Widerrufsrecht (Deutschland)</h4><p>Kundinnen und Kunden in Deutschland haben ein gesetzliches Widerrufsrecht von 14 Tagen. Die Einzelheiten stehen in der <a href="#" data-legal="wr">Widerrufsbelehrung</a>.</p>
-<h4>9. Beschädigte oder falsche Ware</h4><p>Ist ein Flakon bei der Lieferung beschädigt oder zerbrochen, oder hast du ein falsches Produkt erhalten, melde uns dies bitte <b>innert 14 Tagen ab Erhalt der Ware</b> per E-Mail an ${lgV("mail")}. Bitte füge der E-Mail <b>ein Foto des Schadens bzw. des Problems</b> bei und nenne deinen Namen sowie das Bestelldatum. Wir prüfen deine Meldung und senden dir kostenlos Ersatz oder erstatten dir den Kaufpreis.</p><p>Die 14-tägige Frist beginnt an dem Tag, an dem du die Ware erhalten hast, nicht am Tag der Bestellung. Deine gesetzlichen Gewährleistungsrechte bleiben davon unberührt.</p>
+<h4>9. Beschädigte, fehlerhafte oder falsche Ware</h4><p>Ist ein Flakon bei der Lieferung beschädigt oder zerbrochen (zum Beispiel durch den Transport), hat ein Produkt einen Herstellungsfehler oder hast du ein falsches Produkt erhalten, melde uns dies bitte <b>innert 14 Tagen ab Erhalt der Ware</b> per E-Mail an ${lgV("mail")}.</p><p>Bitte schick uns in der E-Mail:</p><ul><li><b>ein Foto</b> des Schadens bzw. des Problems,</li><li><b>eine kurze Beschreibung</b>, was nicht stimmt,</li><li>deine <b>Rechnungsnummer</b> (z. B. NP-2026-0001, steht in deiner Bestätigungs-E-Mail und unter «Meine Bestellungen»).</li></ul><p>Wir prüfen deine Meldung und senden dir kostenlos Ersatz oder erstatten dir den Kaufpreis. Den Schaden klären wir danach selbst mit der Post bzw. unserem Lieferanten; du musst dich darum nicht kümmern.</p><p>Die 14-tägige Frist beginnt an dem Tag, an dem du die Ware erhalten hast, nicht am Tag der Bestellung. Für Kundinnen und Kunden in Deutschland ist die Frist eine Bitte, damit wir den Schaden schnell klären können; deine gesetzlichen Gewährleistungsrechte bleiben in jedem Fall unberührt.</p>
 <h4>10. Haftung</h4><p>Wir haften nach den gesetzlichen Bestimmungen. Für leichte Fahrlässigkeit haften wir nur, soweit dies gesetzlich nicht ausgeschlossen werden kann.</p>
 <h4>11. Datenschutz</h4><p>Wie wir mit deinen Daten umgehen, steht in der <a href="#" data-legal="ds">Datenschutzerklärung</a>.</p>
 <h4>12. Anwendbares Recht und Gerichtsstand</h4><p>Es gilt Schweizer Recht. Für Kundinnen und Kunden mit Wohnsitz in Deutschland oder Liechtenstein bleiben die zwingenden Verbraucherschutzvorschriften ihres Wohnsitzlandes anwendbar. Der Gerichtsstand richtet sich nach den gesetzlichen Bestimmungen.</p>
