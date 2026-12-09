@@ -1315,7 +1315,7 @@ function setLang(l,save){lang=LANGS.some(x=>x[0]===l)?l:"de";document.documentEl
 /* ===== Einstellungen: hier später eintragen ===== */
 const CONFIG={
   orderEmail:"",          /* E-Mail-Adresse für Bestellungen, z. B. "bestellung@novera.ch" */
-  postPrice:{Schweiz:10,Liechtenstein:30,Deutschland:30}, /* Versand per Post je Land */
+  postPrice:{Schweiz:10,Liechtenstein:20,Deutschland:20}, /* Versand per Post je Land */
   postCur:{Schweiz:"CHF",Liechtenstein:"CHF",Deutschland:"EUR"},
   underwayPrice:5,
   friendPrice:2.5,   /* Persönlich mit Rabatt – nur im Dashboard waehlbar */
@@ -2413,7 +2413,7 @@ agb:["Allgemeine Geschäftsbedingungen (AGB)",()=>`
 <h4>2. Produkte</h4><p>Wir verkaufen eigene Parfüms. Genannte Markennamen beschreiben nur, an welchen bekannten Duft ein Parfüm erinnert. Es sind keine Originalprodukte dieser Marken. Unsere Parfüms enthalten kein Wasser, sondern nur Duftstoffe und Bio-Alkohol. Abbildungen können vom Produkt leicht abweichen. Bitte beachte die Inhaltsstoffe auf der Verpackung, besonders bei Allergien.</p>
 <h4>3. Vertragsschluss</h4><p>Die Produkte auf der Website sind ein unverbindliches Angebot. Mit dem Klick auf «Zahlungspflichtig bestellen» gibst du eine verbindliche Bestellung ab. Der Vertrag kommt zustande, wenn wir dir die Bestellung per E-Mail bestätigen oder dir die Zahlungsanfrage senden. Können wir ein Produkt nicht liefern, informieren wir dich sofort und erstatten bereits bezahlte Beträge zurück.</p>
 <h4>4. Preise und Lieferkosten</h4><p>Für Lieferungen in die Schweiz und nach Liechtenstein gelten Preise in CHF, für Lieferungen nach Deutschland Preise in EUR. Alle Preise sind Endpreise${LEGAL_INFO.mwst?" inklusive Mehrwertsteuer":""}. Dazu kommen die Lieferkosten:</p>
-<ul><li>Per Post in die Schweiz: CHF 10.00</li><li>Per Post nach Liechtenstein: CHF 30.00</li><li>Per Post nach Deutschland: EUR 30.00</li><li>Persönliche Lieferung in Baden, Wettingen, Neuenhof und Würenlos: CHF 5.00</li></ul>
+<ul><li>Per Post in die Schweiz: CHF 10.00</li><li>Per Post nach Liechtenstein: CHF 20.00</li><li>Per Post nach Deutschland: EUR 20.00</li><li>Persönliche Lieferung in Baden, Wettingen, Neuenhof und Würenlos: CHF 5.00</li></ul>
 <p>Bei Lieferungen nach Deutschland können Einfuhrabgaben (z. B. Einfuhrumsatzsteuer) sowie Gebühren des Zustellers anfallen. Diese trägst du.</p>
 <h4>5. Zahlung</h4><p>In der Schweiz und in Liechtenstein kannst du mit TWINT oder PayPal bezahlen, in Deutschland mit PayPal. Nach deiner Bestellung senden wir dir die Zahlungsanfrage (TWINT aufs Handy, PayPal per E-Mail). Bitte bezahle innert 7 Tagen. Geht die Zahlung nicht ein, dürfen wir vom Vertrag zurücktreten.</p>
 <h4>6. Lieferung und Lieferzeit</h4><p>Wir bestellen die Ware nach Eingang deiner Zahlung im Rahmen einer Sammelbestellung bei unserem Lieferanten. Sobald die Ware bei uns eingetroffen ist, versenden wir sie umgehend an dich. Die Lieferzeit beträgt deshalb in der Regel ${esc(LEGAL_INFO.lieferzeit)} ab Zahlungseingang. Verzögert sich die Lieferung, informieren wir dich per E-Mail. Bei persönlicher Lieferung vereinbaren wir den Termin mit dir.</p>
