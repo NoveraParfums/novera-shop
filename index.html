@@ -263,6 +263,13 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .drawer{position:fixed;z-index:41;left:0;top:0;bottom:0;width:min(340px,86vw);background:var(--surface);border-right:1px solid var(--gold-dim);overflow:auto;overscroll-behavior:contain;
  padding:calc(env(safe-area-inset-top,0px) + 22px) 24px calc(env(safe-area-inset-bottom,0px) + 30px) max(24px,env(safe-area-inset-left,0px));animation:drawerIn .32s cubic-bezier(.2,.8,.2,1)}
 .drawer.out{animation:drawerOut .24s ease-in forwards}
+/* Grosse Bildschirme: Menü immer offen als Seitenleiste */
+@media (min-width:1100px){
+ html.dock body{padding-left:300px}
+ html.dock .drawer{width:300px;z-index:18;animation:none;transform:none}
+ html.dock .drawer.out{animation:none}
+ html.dock .drawer>button.x,html.dock #open-menu{display:none}
+}
 @keyframes drawerIn{from{transform:translateX(-100%)}to{transform:none}}
 @keyframes drawerOut{to{transform:translateX(-100%)}}
 .scrim{animation:fadeIn .3s}.scrim.fade{animation:fadeOut .24s forwards}
@@ -1873,6 +1880,13 @@ $("open-search").onclick=()=>{$("search-q").value="";runSearch("");openLayer($("
 /* ===== Menue ===== */
 ["herren","damen","unisex","luxury","baby"].forEach(c=>{const e=$("m-n-"+c);if(e)e.textContent=P.filter(p=>p.cat===c).length});
 $("open-menu").onclick=()=>openLayer($("menu"),$("menu").querySelector("a"));
+/* Menü-Seitenleiste ab 1100 px */
+const DOCK=matchMedia("(min-width:1100px)");
+{const _ol=openLayer;openLayer=function(el,f){if(el&&el.id==="menu"&&DOCK.matches){closeLayer(true);menuClosing=false;el.classList.remove("out");el.hidden=false;return}return _ol(el,f)}}
+function applyDock(){const m=$("menu"),on=DOCK.matches;document.documentElement.classList.toggle("dock",on);
+ if(on){if(openEl===m){openEl=null;scrim.hidden=true;document.body.style.overflow=""}m.classList.remove("out");m.hidden=false}
+ else if(openEl!==m)m.hidden=true}
+applyDock();DOCK.addEventListener?DOCK.addEventListener("change",applyDock):DOCK.addListener(applyDock);
 document.querySelectorAll("#menu .grp").forEach(g=>g.onclick=e=>{const b=e.currentTarget,s=$(b.getAttribute("aria-controls")),o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);if(o)s.setAttribute("data-closed","");else s.removeAttribute("data-closed")});
 $("menu").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a||a.dataset.open)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));closeLayer();setTimeout(()=>t&&t.scrollIntoView({behavior:"smooth",block:"start"}),260)});
 /* ===== Adresse: PLZ / Ort / Strasse ===== */
