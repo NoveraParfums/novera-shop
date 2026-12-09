@@ -2320,9 +2320,9 @@ $("dash-q").addEventListener("input",()=>renderDash());
 /* Rechtstexte: Impressum, Datenschutz, AGB, Widerrufsbelehrung (Deutsch, verbindlich) */
 const LEGAL_INFO={
  firma:"Novera Parfums",
- inhaber:"Luca Lo Manto",
- strasse:"Rütlistrasse 16",
- ort:"5430 Wettingen",
+ inhaber:"~==wb05WYNBybMBSYjVHT",   /* verschluesselt, damit Suchmaschinen den Namen nicht im Quelltext finden */
+ strasse:"~==gNxASZzNXYyR3cpxGd8OsU",
+ ort:"~=4WZn5Wa0RXZXBCMzQTN",
  land:"Schweiz",
  mail:"shop.noveraparfums@gmail.com",
  tel:"",            /* optional, z. B. "+41 77 123 45 67" */
@@ -2331,7 +2331,8 @@ const LEGAL_INFO={
  stand:"Dezember 2026",
  lieferzeit:"1 bis 3 Wochen"   /* Gesamt-Lieferzeit ab Zahlungseingang (Sammelbestellung) */
 };
-function lgV(k){const v=LEGAL_INFO[k]||"";return /^\[/.test(v)?`<mark class="todo">${esc(v)}</mark>`:esc(v)}
+function lgDec(v){if(v[0]!=="~")return v;try{return decodeURIComponent(escape(atob(v.slice(1).split("").reverse().join(""))))}catch(e){return ""}}
+function lgV(k){const v=lgDec(LEGAL_INFO[k]||"");return /^\[/.test(v)?`<mark class="todo">${esc(v)}</mark>`:esc(v)}
 function lgAddr(){return `${lgV("firma")}<br>${lgV("inhaber")}<br>${lgV("strasse")}<br>${lgV("ort")}<br>${lgV("land")}`}
 const LEGAL={
 imp:["Impressum",()=>`
@@ -2343,7 +2344,7 @@ ${LEGAL_INFO.uid?`<p>UID: ${lgV("uid")}${LEGAL_INFO.mwst?" MWST":""}</p>`:""}
 <h4>Streitbeilegung</h4><p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>`],
 ds:["Datenschutzerklärung",()=>`
 <p>Diese Datenschutzerklärung gilt für Kundinnen und Kunden in der Schweiz und in Liechtenstein (Schweizer Datenschutzgesetz, DSG) sowie in Deutschland (Datenschutz-Grundverordnung, DSGVO).</p>
-<h4>1. Verantwortliche Stelle</h4><p>${lgAddr()}<br>E-Mail: ${lgV("mail")}</p>
+<h4>1. Verantwortliche Stelle</h4><p>${lgV("firma")}, Inhaber und Anschrift siehe <a href="#" data-legal="imp">Impressum</a><br>E-Mail: ${lgV("mail")}</p>
 <h4>2. Welche Daten wir bearbeiten</h4><p>Wenn du bestellst, bearbeiten wir: Vor- und Nachname, E-Mail-Adresse, Lieferadresse, freiwillig deine Telefonnummer, bei TWINT deine Handynummer, die bestellten Produkte, die gewählte Lieferart und Zahlungsart, deine Mitteilung sowie Sprache und Land.</p>
 <h4>3. Wofür wir die Daten verwenden</h4><p>Wir verwenden die Daten nur, um deine Bestellung abzuwickeln: Bestellung prüfen, dir die Zahlungsanfrage senden, die Ware liefern, Rückfragen beantworten und gesetzliche Aufbewahrungspflichten erfüllen. Rechtsgrundlage nach DSGVO ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b) und die Erfüllung rechtlicher Pflichten (Art. 6 Abs. 1 lit. c). Wir verkaufen deine Daten nicht und verwenden sie nicht für Werbung.</p>
 <h4>4. Weitergabe an Dritte</h4><p>Wir geben Daten nur weiter, soweit es für die Bestellung nötig ist:</p>
@@ -2358,7 +2359,7 @@ ds:["Datenschutzerklärung",()=>`
 <p>Du kannst dich ausserdem bei einer Aufsichtsbehörde beschweren: in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB), in Liechtenstein bei der Datenschutzstelle Liechtenstein, in Deutschland bei der Datenschutzbehörde deines Bundeslandes.</p>
 <p class="lg-stand">Stand: ${esc(LEGAL_INFO.stand)}</p>`],
 agb:["Allgemeine Geschäftsbedingungen (AGB)",()=>`
-<h4>1. Geltungsbereich</h4><p>Diese AGB gelten für alle Bestellungen über diese Website bei ${lgV("firma")}, ${lgV("inhaber")}, ${lgV("strasse")}, ${lgV("ort")} (nachfolgend «wir»). Wir liefern an Privatkundinnen und Privatkunden in der Schweiz, in Liechtenstein und in Deutschland.</p>
+<h4>1. Geltungsbereich</h4><p>Diese AGB gelten für alle Bestellungen über diese Website bei ${lgV("firma")} (Inhaber und Anschrift siehe <a href="#" data-legal="imp">Impressum</a>, nachfolgend «wir»). Wir liefern an Privatkundinnen und Privatkunden in der Schweiz, in Liechtenstein und in Deutschland.</p>
 <h4>2. Produkte</h4><p>Wir verkaufen eigene Parfüms. Genannte Markennamen beschreiben nur, an welchen bekannten Duft ein Parfüm erinnert. Es sind keine Originalprodukte dieser Marken. Unsere Parfüms enthalten kein Wasser, sondern nur Duftstoffe und Bio-Alkohol. Abbildungen können vom Produkt leicht abweichen. Bitte beachte die Inhaltsstoffe auf der Verpackung, besonders bei Allergien.</p>
 <h4>3. Vertragsschluss</h4><p>Die Produkte auf der Website sind ein unverbindliches Angebot. Mit dem Klick auf «Zahlungspflichtig bestellen» gibst du eine verbindliche Bestellung ab. Der Vertrag kommt zustande, wenn wir dir die Bestellung per E-Mail bestätigen oder dir die Zahlungsanfrage senden. Können wir ein Produkt nicht liefern, informieren wir dich sofort und erstatten bereits bezahlte Beträge zurück.</p>
 <h4>4. Preise und Lieferkosten</h4><p>Für Lieferungen in die Schweiz und nach Liechtenstein gelten Preise in CHF, für Lieferungen nach Deutschland Preise in EUR. Alle Preise sind Endpreise${LEGAL_INFO.mwst?" inklusive Mehrwertsteuer":""}. Dazu kommen die Lieferkosten:</p>
