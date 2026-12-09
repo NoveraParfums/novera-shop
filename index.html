@@ -1050,9 +1050,9 @@ const I18N={
 "Etui Bronze":["Étui bronze","Astuccio bronzo","Bronze case"],
 "Etui Rosé":["Étui rosé","Astuccio rosa cipria","Blush pink case"],
 "Etui Taupe":["Étui taupe","Astuccio tortora","Taupe case"],
-"Etui Nachtblau mit Muster":["Étui bleu nuit à motifs","Astuccio blu notte fantasia","Midnight blue patterned case"],
-"Etui Rosa-Braun mit Muster":["Étui rose et brun à motifs","Astuccio rosa e marrone fantasia","Pink and brown patterned case"],
-"Etui Rot-Pink mit Muster":["Étui rouge et rose à motifs","Astuccio rosso e fucsia fantasia","Red and pink patterned case"],
+"Etui Nachtblau":["Étui bleu nuit","Astuccio blu notte","Midnight blue case"],
+"Etui Rosa-Braun":["Étui rose-brun","Astuccio rosa-marrone","Pink-brown case"],
+"Etui Rot-Pink":["Étui rouge-rose","Astuccio rosso-rosa","Red-pink case"],
 "Rot mit Muster":["Rouge à motifs","Rosso fantasia","Red, patterned"],
 "Türkis mit Muster":["Turquoise à motifs","Turchese fantasia","Turquoise, patterned"],
 "Schwarz mit Muster":["Noir à motifs","Nero fantasia","Black, patterned"],
@@ -1483,8 +1483,8 @@ const NEWIDX={"herren:Dark Nectar":36,"herren:Unfold":42,"damen:Divine Aura":91,
 const RES=new Set(Object.values(NEWIDX));let k=0;
 const NOIMG=new Set(["damen:Flourish","luxury:Sirocco"]);
 P.forEach(p=>{const key=p.cat+":"+p.name;if(NEWIDX[key]!=null)p.img=NEWIDX[key]+"-scene";else if(NOIMG.has(key))p.img="";else{while(RES.has(k))k++;p.img=(k++)+"-scene";}});
-const ETUIS=[["Etui Rot mit Muster",10.5,"#8e2433","004"],["Etui Türkis mit Muster",10.5,"#2a7f80","005"],["Etui Schwarz mit Muster",10.5,"#2a2624","006"],["Etui Rosé",13,"#e3b8ae","014"],["Etui Creme",13,"#e6dccb","010"],["Etui Hellgrün",13,"#a9c7a0","012"],["Etui Lavendel",13,"#b1a3cf","011"],["Etui Taupe",13,"#9c8574","015"],["Etui Schwarz in Lederoptik",15,"#1d1b1a","009"],["Etui Bordeaux in Lederoptik",15,"#5e1a28","008"],["Etui Nachtblau mit Muster",13,"#2a2f66","016"],["Etui Rosa-Braun mit Muster",13,"#b77a6b","017"],["Etui Rot-Pink mit Muster",13,"#d22a55","018"]];
-const NEW_ETUIS=["Etui Nachtblau mit Muster","Etui Rosa-Braun mit Muster","Etui Rot-Pink mit Muster","Etui Rosé","Etui Taupe"];
+const ETUIS=[["Etui Rot mit Muster",10.5,"#8e2433","004"],["Etui Türkis mit Muster",10.5,"#2a7f80","005"],["Etui Schwarz mit Muster",10.5,"#2a2624","006"],["Etui Rosé",13,"#e3b8ae","014"],["Etui Creme",13,"#e6dccb","010"],["Etui Hellgrün",13,"#a9c7a0","012"],["Etui Lavendel",13,"#b1a3cf","011"],["Etui Taupe",13,"#9c8574","015"],["Etui Schwarz in Lederoptik",15,"#1d1b1a","009"],["Etui Bordeaux in Lederoptik",15,"#5e1a28","008"],["Etui Nachtblau",13,"#2a2f66","016"],["Etui Rosa-Braun",13,"#b77a6b","017"],["Etui Rot-Pink",13,"#d22a55","018"]];
+const NEW_ETUIS=["Etui Nachtblau","Etui Rosa-Braun","Etui Rot-Pink","Etui Rosé","Etui Taupe"];
 ETUIS.forEach(([n,p,t,c])=>P.push({id:P.length,cat:"etuis",name:n,ref:"",sizes:[["Stück",p]],isNew:NEW_ETUIS.includes(n),tone:t,img:"etui-"+c+"-scene"}));
 [["Baby Boy","#5f7894","045"],["Baby Girl","#a3707e","058"],["Baby Joy","#9c8648","059"]].forEach(([n,t,c])=>P.push({id:P.length,cat:"baby",name:n,ref:"",sizes:[["30 ml",29]],tone:t,img:"baby-"+c+"-scene"}));
 
@@ -1674,7 +1674,7 @@ document.body.addEventListener("click",e=>{const b=e.target.closest("[data-pid]"
 let cart=[];try{cart=JSON.parse(localStorage.getItem("novera-cart")||"[]")||[]}catch(e){cart=[]}
 /* Warenkorb: stabile Schluessel (Produktnamen), Umstellung von der alten Liste (Mai 2026) */
 const PKEY=p=>p.cat+":"+p.name;
-const RENAMED={"herren:Glory":"herren:Glory For Him","damen:Glory":"damen:Glory For Her","damen:Night Gem":"damen:Obsidian","unisex:Frozen Crest":"unisex:Glacier","luxury:Scarlet Fire":"luxury:Scarlet"};
+const RENAMED={"etuis:Etui Nachtblau mit Muster":"etuis:Etui Nachtblau","etuis:Etui Rosa-Braun mit Muster":"etuis:Etui Rosa-Braun","etuis:Etui Rot-Pink mit Muster":"etuis:Etui Rot-Pink","herren:Glory":"herren:Glory For Him","damen:Glory":"damen:Glory For Her","damen:Night Gem":"damen:Obsidian","unisex:Frozen Crest":"unisex:Glacier","luxury:Scarlet Fire":"luxury:Scarlet"};
 try{if(localStorage.getItem("novera-cart-v")!=="2"){const N=P.findIndex(p=>p.cat==="etuis"),OLD_ET=["004","005","006","010","012","011","013","009","008"],BB=P.filter(p=>p.cat==="baby");
  cart=cart.map(l=>{if(typeof l.id!=="number"||l.id<N)return l;const j=l.id-N;if(j<9){const p=P.find(p=>p.cat==="etuis"&&p.codes&&p.codes[0]==="TCOV"+OLD_ET[j]);return p?{...l,id:p.id}:null}const b=BB[j-9];return b?{...l,id:b.id}:null}).filter(Boolean)}}catch(e){}
 cart=cart.map(l=>{if(l.k){const k=RENAMED[l.k]||l.k;const p=P.find(p=>PKEY(p)===k);return p?{...l,id:p.id}:null}return l}).filter(Boolean);
