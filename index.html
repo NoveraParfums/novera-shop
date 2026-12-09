@@ -1543,42 +1543,41 @@ function card(p,compact){
 const order=["Unfold","Blooming Skin","Dark Nectar","Divine Aura","Scarlet Flame"];
 const news=[...order.map(n=>P.find(p=>p.isNew&&p.name===n)),...NEW_ETUIS.map(n=>P.find(p=>p.name===n))];
 $("news").innerHTML=news.map(p=>card(p,true)).join("");
-/* ===== Neuheiten-Slider (durchgehend) ===== */
+/* ===== Neuheiten-Karussell (endlos, auf allen Geräten) ===== */
 (()=>{const box=$("news");const items=[...box.children];const n=items.length;if(n<2)return;
  box.className="slider";const track=document.createElement("div");track.className="track";
  items.forEach(c=>track.appendChild(c));box.appendChild(track);
  const dots=document.createElement("div");dots.className="dots";box.after(dots);
- const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const SEC_PER_CARD=3,WAIT=2000,BACK=700;
- let pos=0,step=1,max=0,state="run",t0=0,last=null,from=0,cnt=0;
- const measure=()=>{const c=track.children[0],g=parseFloat(getComputedStyle(track).columnGap)||0;step=c.getBoundingClientRect().width+g;max=Math.max(0,track.scrollWidth-box.clientWidth);
-  const k=Math.round(max/step)+1;if(k!==cnt){cnt=k;dots.innerHTML=Array.from({length:k},(_,i)=>`<button type="button" aria-label="Neuheit ${i+1}"></button>`).join("")}pos=Math.min(pos,max)};
- const draw=()=>{track.style.transform=`translate3d(${-pos}px,0,0)`;const a=Math.min(cnt-1,Math.round(pos/step));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===a))};
+ dots.innerHTML=items.map((_,i)=>`<button type="button" aria-label="Neuheit ${i+1}"></button>`).join("");
+ const SEC_PER_CARD=3,WAIT=2500;
+ let pos=0,step=1,setW=1,state="run",t0=0,last=null,from=0,vel=0,snapTo=0;
+ const wrap=x=>((x%setW)+setW)%setW;
+ const addClones=()=>{const need=Math.ceil((box.clientWidth+setW)/setW)+1;let sets=Math.round(track.children.length/n);
+  while(sets<need){items.forEach(c=>{const k=c.cloneNode(true);k.removeAttribute("data-card");k.setAttribute("aria-hidden","true");k.querySelectorAll("button,a").forEach(b=>b.tabIndex=-1);track.appendChild(k)});sets++}
+  try{favSync&&favSync()}catch(_){}};
+ const measure=()=>{const c=track.children[0],g=parseFloat(getComputedStyle(track).columnGap)||0;step=c.getBoundingClientRect().width+g;setW=Math.max(1,step*n);addClones();pos=wrap(pos)};
+ const draw=()=>{track.style.transform=`translate3d(${-pos}px,0,0)`;const a=Math.round(pos/step)%n;[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===a))};
  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
- const go=(s,t)=>{state=s;t0=t;from=pos};
+ const go=(st,t)=>{state=st;t0=t;from=pos};
  const tick=t=>{const dt=last==null?0:Math.min(t-last,100);last=t;
-  if(!document.hidden&&!reduce){
+  if(!document.hidden){
    let modal=false;try{modal=!!openEl&&openEl.id!=="menu"}catch(_){}
    if(modal){if(state!=="modal"&&state!=="drag")state="modal"}
    else if(state==="modal")go("hold",t);
-   if(state==="run"){pos+=dt/1000*step/SEC_PER_CARD;if(pos>=max){pos=max;go("end",t)}}
-   else if(state==="end"&&t-t0>=WAIT)go("back",t);
-   else if(state==="back"){const k=Math.min(1,(t-t0)/BACK);pos=from*(1-ease(k));if(k>=1)go("start",t)}
-   else if(state==="start"&&t-t0>=WAIT)state="run";
-   else if(state==="glide"){pos+=vel*dt;vel*=Math.pow(.94,dt/16);if(pos<0){pos=0;vel=0}if(pos>max){pos=max;vel=0}if(Math.abs(vel)<.05){snapTo=Math.min(max,Math.round(pos/step)*step);go("snap",t)}}
-   else if(state==="snap"){const k=Math.min(1,(t-t0)/280);pos=from+(snapTo-from)*ease(k);if(k>=1)go("hold",t)}
-   else if(state==="hold"&&t-t0>=WAIT){if(pos>=max-1)go("end",t);else state="run"}
+   if(state==="run")pos=wrap(pos+dt/1000*step/SEC_PER_CARD);
+   else if(state==="glide"){pos=wrap(pos+vel*dt);vel*=Math.pow(.94,dt/16);if(Math.abs(vel)<.05){snapTo=Math.round(pos/step)*step;go("snap",t)}}
+   else if(state==="snap"){const k=Math.min(1,(t-t0)/280);pos=from+(snapTo-from)*ease(k);if(k>=1){pos=wrap(pos);go("hold",t)}}
+   else if(state==="hold"&&t-t0>=WAIT)state="run";
   }
   draw();requestAnimationFrame(tick)};
- /* selber sliden */
- let down=null,moved=false;
- let vel=0,lx=0,lt=0,snapTo=0;
+ /* selber wischen */
+ let down=null,moved=false,lx=0,lt=0;
  box.addEventListener("pointerdown",e=>{down={x:e.clientX,p:pos};moved=false;state="drag";vel=0;lx=e.clientX;lt=performance.now()});
- addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-down.x;if(Math.abs(dx)>6)moved=true;pos=Math.max(0,Math.min(max,down.p-dx));const now=performance.now(),d=now-lt;if(d>0){vel=.7*vel+.3*(-(e.clientX-lx)/d);lx=e.clientX;lt=now}});
+ addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-down.x;if(Math.abs(dx)>6)moved=true;pos=wrap(down.p-dx);const now=performance.now(),d=now-lt;if(d>0){vel=.7*vel+.3*(-(e.clientX-lx)/d);lx=e.clientX;lt=now}});
  const up=()=>{if(!down)return;down=null;if(performance.now()-lt>80)vel=0;vel=Math.max(-3,Math.min(3,vel));go("glide",performance.now())};
  addEventListener("pointerup",up);addEventListener("pointercancel",up);
  box.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
- dots.addEventListener("click",e=>{const i=[...dots.children].indexOf(e.target.closest("button"));if(i<0)return;pos=Math.min(max,i*step);go("hold",performance.now())});
+ dots.addEventListener("click",e=>{const i=[...dots.children].indexOf(e.target.closest("button"));if(i<0)return;from=pos;snapTo=i*step;go("snap",performance.now());from=pos});
  measure();addEventListener("resize",measure);requestAnimationFrame(tick);
 })();
 document.addEventListener("contextmenu",e=>{if(e.target.closest(".visual,img"))e.preventDefault()});
