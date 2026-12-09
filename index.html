@@ -351,6 +351,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 #m-report svg{width:20px;height:20px;flex:none}
 #report textarea{min-height:120px}
 #report,#copyord{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.rp-cats{display:grid;gap:8px;margin:4px 0 14px}.rp-cats button{display:block;width:100%;text-align:left;padding:11px 14px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;font:inherit}.rp-cats b{display:block;font-weight:600;font-size:15px}.rp-cats small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.rp-cats button[aria-checked="true"]{border-color:var(--gold);background:rgba(196,152,108,.1)}.rp-cats button[aria-checked="true"] b{color:var(--gold)}
 .rp-imgs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
 .rp-imgs:empty{display:none}
 .rp-th{position:relative;width:78px;height:78px;border:1px solid var(--line);overflow:hidden}
@@ -856,10 +857,18 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <button class="x" type="button" data-close aria-label="Schliessen">×</button>
   <div class="eyebrow">Hilfe</div>
   <h2 class="ea-t" id="rp-t">Problem melden</h2>
-  <p class="ea-p">Beschreibe kurz, was nicht stimmt. Du kannst auch Bilder hinzufügen, z. B. von einem beschädigten Flakon.</p>
+  <p class="ea-p">Wähle, worum es geht, und beschreibe kurz, was nicht stimmt. Bilder oder Screenshots helfen uns sehr.</p>
+  <span class="lab">Worum geht es? *</span>
+  <div class="rp-cats" id="rp-cats" role="radiogroup" aria-label="Worum geht es?">
+    <button type="button" role="radio" aria-checked="false" data-rpc="web"><b>Website / Shop</b><small>Knopf geht nicht, Seite lädt nicht, Fehler beim Bestellen</small></button>
+    <button type="button" role="radio" aria-checked="false" data-rpc="order"><b>Bestellung / Zahlung</b><small>TWINT oder PayPal, falscher Betrag, Bestellung ändern</small></button>
+    <button type="button" role="radio" aria-checked="false" data-rpc="ship"><b>Lieferung</b><small>Paket beschädigt, nicht angekommen, verspätet</small></button>
+    <button type="button" role="radio" aria-checked="false" data-rpc="prod"><b>Produkt</b><small>Herstellungsfehler, Flakon/Sprüher defekt, falsches Produkt</small></button>
+    <button type="button" role="radio" aria-checked="false" data-rpc="other"><b>Anderes</b><small>Frage oder sonstiges Anliegen</small></button>
+  </div>
   <label class="lab" for="rp-text">Deine Nachricht *</label>
   <textarea class="input" id="rp-text" placeholder="z. B. Bestellung vom 08.12.: Flakon kam zerbrochen an …"></textarea>
-  <label class="lab" for="rp-nr">Rechnungsnummer (steht in deiner Bestätigungs-E-Mail)</label>
+  <label class="lab" for="rp-nr" id="rp-nr-l">Rechnungsnummer (steht in deiner Bestätigungs-E-Mail)</label>
   <input class="input" id="rp-nr" placeholder="z. B. NP-2026-0001" autocomplete="off" autocapitalize="characters">
   <label class="lab" for="rp-name">Dein Name (optional)</label>
   <input class="input" id="rp-name" autocomplete="name">
@@ -867,7 +876,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="rp-imgs" id="rp-imgs"></div>
   <label class="btn2 rp-add" for="rp-file">+ Bilder hinzufügen</label>
   <input type="file" id="rp-file" accept="image/*" multiple hidden>
-  <p class="err" id="rp-err" hidden>Bitte schreibe zuerst eine Nachricht.</p>
+  <p class="err" id="rp-err" hidden>Bitte wähle, worum es geht, und schreibe eine Nachricht.</p>
   <p class="hint rp-hint" id="rp-hint">Beim Senden öffnet sich WhatsApp oder deine E-Mail-App mit deiner Nachricht. <b>Bilder bitte dort noch anhängen</b> – die Seite kann sie nicht automatisch mitschicken.</p>
   <div class="rp-send">
     <a class="btn rp-btn" id="rp-wa" href="#" target="_blank" rel="noopener">Per WhatsApp senden</a>
@@ -1961,14 +1970,16 @@ function copyText(t,btn,label){const ok=()=>{btn.classList.add("done");btn.textC
 $("thanks-copy").addEventListener("click",()=>copyText(lastOrderText,$("thanks-copy"),"✓ Kopiert"));
 /* Problem melden: per WhatsApp oder E-Mail-App (direktes Senden ist auf claude.ai gesperrt) */
 const RP={imgs:[]};
-function rpText(){const t=$("rp-text").value.trim(),n=$("rp-name").value.trim(),nr=$("rp-nr").value.trim();
- return "Problem melden – Novera Parfums"+(nr?"\nRechnungsnummer: "+nr:"")+"\n\n"+t+(n?"\n\nName: "+n:"")+(RP.imgs.length?"\n\n("+RP.imgs.length+" Bild"+(RP.imgs.length>1?"er":"")+" folg"+(RP.imgs.length>1?"en":"t")+")":"")}
-function rpUpd(){const ok=!!$("rp-text").value.trim();const t=rpText();
+const RP_CAT={web:["Website / Shop","z. B. Beim Tippen auf «Zahlungspflichtig bestellen» passiert nichts (iPhone, Safari) …"],order:["Bestellung / Zahlung","z. B. Ich habe keine TWINT-Anfrage bekommen …"],ship:["Lieferung","z. B. Das Paket kam beschädigt an, ein Flakon ist zerbrochen …"],prod:["Produkt","z. B. Der Sprüher funktioniert nicht / falsches Parfüm erhalten …"],other:["Anderes","Deine Frage oder dein Anliegen …"]};
+function rpCat(){const b=document.querySelector('#rp-cats [aria-checked="true"]');return b?b.dataset.rpc:""}
+function rpText(){const t=$("rp-text").value.trim(),n=$("rp-name").value.trim(),nr=$("rp-nr").value.trim(),c=rpCat();
+ return "Problem melden – Novera Parfums"+(c?"\nThema: "+RP_CAT[c][0]:"")+(nr?"\nRechnungsnummer: "+nr:"")+(c==="web"?"\nGerät/Browser: "+navigator.userAgent.replace(/^Mozilla\/5\.0 /,"").slice(0,120):"")+"\n\n"+t+(n?"\n\nName: "+n:"")+(RP.imgs.length?"\n\n("+RP.imgs.length+" Bild"+(RP.imgs.length>1?"er":"")+" folg"+(RP.imgs.length>1?"en":"t")+")":"")}
+function rpUpd(){const ok=!!$("rp-text").value.trim()&&!!rpCat();const t=rpText();
  $("rp-wa").href=ok?"https://wa.me/"+ORDER_WA.replace(/\D/g,"")+"?text="+encodeURIComponent(t):"#";
- $("rp-mail").href=ok?"mailto:"+LEGAL_INFO.mail+"?subject="+encodeURIComponent("Problem melden – Novera Parfums"+($("rp-nr").value.trim()?" – Nr. "+$("rp-nr").value.trim():""))+"&body="+encodeURIComponent(t):"#";
+ $("rp-mail").href=ok?"mailto:"+LEGAL_INFO.mail+"?subject="+encodeURIComponent("Problem melden"+(rpCat()?" ("+RP_CAT[rpCat()][0]+")":"")+" – Novera Parfums"+($("rp-nr").value.trim()?" – Nr. "+$("rp-nr").value.trim():""))+"&body="+encodeURIComponent(t):"#";
  ["rp-wa","rp-mail"].forEach(id=>$(id).classList.toggle("off",!ok));$("rp-hint").hidden=!RP.imgs.length&&!ok?false:false}
 function rpThumbs(){$("rp-imgs").innerHTML=RP.imgs.map((u,i)=>`<div class="rp-th"><img src="${u}" alt=""><button type="button" data-rpdel="${i}" aria-label="Bild entfernen">×</button></div>`).join("");rpUpd()}
-function rpReset(){RP.imgs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});RP.imgs=[];$("rp-text").value="";$("rp-name").value="";$("rp-nr").value="";$("rp-err").hidden=true;rpThumbs()}
+function rpReset(){RP.imgs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});RP.imgs=[];$("rp-text").value="";$("rp-name").value="";$("rp-nr").value="";document.querySelectorAll("#rp-cats [data-rpc]").forEach(x=>x.setAttribute("aria-checked","false"));$("rp-err").hidden=true;rpThumbs()}
 /* Meine Bestellungen (Verlauf dieses Geraets) */
 const MY_ST={open:["Eingegangen","Wir haben deine Bestellung erhalten."],ordered:["Bestellt","Deine Parfüms sind bestellt und unterwegs zu uns."],done:["Abgeschlossen","Deine Bestellung ist abgeschlossen."]};
 const LOCALE={de:"de-CH",fr:"fr-CH",it:"it-CH",en:"en-GB"};
@@ -1984,9 +1995,11 @@ async function myOrdLoad(){const box=$("mo-list");box.innerHTML='<p class="dash-
 $("m-myord").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");openLayer($("myord"));menuRet=true;myOrdLoad()},true);
 $("m-report").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");rpUpd();openLayer($("report"),$("rp-text"));menuRet=true},true);
 $("rp-text").addEventListener("input",()=>{$("rp-err").hidden=true;rpUpd()});$("rp-name").addEventListener("input",rpUpd);$("rp-nr").addEventListener("input",rpUpd);
+$("rp-cats").addEventListener("click",e=>{const b=e.target.closest("[data-rpc]");if(!b)return;document.querySelectorAll("#rp-cats [data-rpc]").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
+ const c=b.dataset.rpc;$("rp-text").placeholder=RP_CAT[c][1];$("rp-nr-l").textContent=c==="web"||c==="other"?"Rechnungsnummer (falls du schon bestellt hast)":"Rechnungsnummer (steht in deiner Bestätigungs-E-Mail)";$("rp-err").hidden=true;rpUpd()});
 $("rp-file").addEventListener("change",e=>{[...e.target.files].forEach(f=>{if(/^image\//.test(f.type)&&RP.imgs.length<8)RP.imgs.push(URL.createObjectURL(f))});e.target.value="";rpThumbs()});
 $("rp-imgs").addEventListener("click",e=>{const b=e.target.closest("[data-rpdel]");if(!b)return;const i=+b.dataset.rpdel;try{URL.revokeObjectURL(RP.imgs[i])}catch(x){}RP.imgs.splice(i,1);rpThumbs()});
-["rp-wa","rp-mail"].forEach(id=>$(id).addEventListener("click",e=>{if(!$("rp-text").value.trim()){e.preventDefault();$("rp-err").hidden=false;$("rp-text").focus();return}
+["rp-wa","rp-mail"].forEach(id=>$(id).addEventListener("click",e=>{if(!rpCat()||!$("rp-text").value.trim()){e.preventDefault();$("rp-err").hidden=false;(rpCat()?$("rp-text"):document.querySelector("#rp-cats button")).focus();return}
  toast(trS(RP.imgs.length?"Bitte Bilder jetzt dort anhängen":"Danke für deine Meldung"));setTimeout(()=>{rpReset();closeLayer()},400)}));
 $("rp-cancel").addEventListener("click",()=>{rpReset();closeLayer()});
 /* Notloesung: Bestellung kopieren und per WhatsApp/E-Mail senden */
