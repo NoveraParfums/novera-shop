@@ -812,7 +812,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
 
       <div class="total">
         <span class="k" id="t-goods">Warenwert: CHF 0.00</span>
-        <span class="k" id="t-ship">Lieferkosten: CHF 15.00</span>
+        <span class="k" id="t-ship">Lieferkosten: CHF 10.00</span>
         <span class="v" id="t-total">Gesamtbetrag: CHF 0.00</span>
       </div>
       <p class="err" id="o-err" hidden>Bitte fülle alle Pflichtfelder korrekt aus.</p>
@@ -1315,16 +1315,17 @@ function setLang(l,save){lang=LANGS.some(x=>x[0]===l)?l:"de";document.documentEl
 /* ===== Einstellungen: hier später eintragen ===== */
 const CONFIG={
   orderEmail:"",          /* E-Mail-Adresse für Bestellungen, z. B. "bestellung@novera.ch" */
-  postPrice:{Schweiz:15,Liechtenstein:30,Deutschland:30}, /* Versand per Post je Land */
+  postPrice:{Schweiz:10,Liechtenstein:30,Deutschland:30}, /* Versand per Post je Land */
   postCur:{Schweiz:"CHF",Liechtenstein:"CHF",Deutschland:"EUR"},
   underwayPrice:5,
-  friendPrice:2.5,   /* unterwegs, persoenlicher Rabatt – nur im Dashboard waehlbar */
+  friendPrice:2.5,   /* Persönlich mit Rabatt – nur im Dashboard waehlbar */
+  postDiscPrice:5,   /* Post mit Rabatt – nur im Dashboard waehlbar */
   eurChf:0.925,      /* Wechselkurs fuer die Einnahmenliste: 1 EUR = 0.925 CHF (Stand 7.12.2026) */
   costRate:0.5,      /* Einkauf beim Lieferanten = 50 % vom Verkaufspreis (fuer die Einnahmenliste) */   /* Uebergabe unterwegs (man sieht sich sowieso) – nur im Dashboard waehlbar */
   /* Euro-Preise für Deutschland (noch nicht angezeigt, bis alle Parfümpreise da sind) */
   eurEtui:{"TCOV004":10.5,"TCOV005":10.5,"TCOV006":10.5,"TCOV010":13,"TCOV011":13,"TCOV012":13,"TCOV013":13,"TCOV008":15,"TCOV009":15},
   eurBaby:{"045":29,"058":29,"059":29},  /* Baby Boy, Baby Girl, Baby Joy – 30 ml */
-  personalPrice:10,      /* Persönliche Lieferung in CHF (nur Baden, Wettingen, Neuenhof, Würenlos) */
+  personalPrice:5,      /* Persönliche Lieferung in CHF (nur Baden, Wettingen, Neuenhof, Würenlos) */
   useFormSubmit:true      /* auf der eigenen Website: Bestellung über formsubmit.co senden */
 };
 
@@ -1696,11 +1697,11 @@ cart=cart.filter(l=>P[l.id]&&P[l.id].sizes[l.s]&&l.q>=1);
 const save=()=>{try{cart.forEach(l=>{if(P[l.id])l.k=PKEY(P[l.id])});localStorage.setItem("novera-cart",JSON.stringify(cart));localStorage.setItem("novera-cart-v","2")}catch(e){}};
 save();
 const goods=()=>cart.reduce((a,l)=>a+P[l.id].sizes[l.s][1]*l.q,0);
-function shipCost(){const m=document.querySelector('input[name="ship"]:checked').value;if(m==="post")return CONFIG.postPrice[$("o-country").value]??15;const i=persInfo();return i?i.price:null;}
+function shipCost(){const m=document.querySelector('input[name="ship"]:checked').value;if(m==="post")return CONFIG.postPrice[$("o-country").value]??10;const i=persInfo();return i?i.price:null;}
 const shipCur=()=>document.querySelector('input[name="ship"]:checked').value==="post"?(CONFIG.postCur[$("o-country").value]||"CHF"):"CHF";
 const money=(v,c)=>c==="EUR"?"EUR "+v.toFixed(2):chf(v);
 const totalTxt=(g,s)=>s==null?chf(g)+" + Lieferung":chf(g+s);
-function updPost(){const l=$("o-country").value;$("post-price").textContent=money(CONFIG.postPrice[l]??15,CONFIG.postCur[l]);}
+function updPost(){const l=$("o-country").value;$("post-price").textContent=money(CONFIG.postPrice[l]??10,CONFIG.postCur[l]);}
 function renderTotals(){updPost();
   const g=goods(),m=document.querySelector('input[name="ship"]:checked').value,s=shipCost();
   $("c-sum").textContent="Warenwert: "+chf(g);$("t-goods").textContent="Warenwert: "+chf(g);
@@ -2092,7 +2093,7 @@ const MAIL_K={open:["Bestätigung + Zahlung","open"],ordered:["Zahlung erhalten"
 const mailKind=o=>ORD.mailKind[edKey(o)]||stOf(o);
 function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(v,c),L=[],lz=(typeof LEGAL_INFO!=="undefined"&&LEGAL_INFO.lieferzeit)||"1 bis 3 Wochen";
  const d=new Date(o.ts||Date.now()).toLocaleDateString("de-CH",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Zurich"});
- const ov=o.shipOv||(o.noShip?"none":""),sk=ov||(o.ship==="Per Post"?"post":/Pers/.test(o.ship||"")?"personal":"post"),unterwegs=sk==="underway"||sk==="friend";
+ const ov=o.shipOv||(o.noShip?"none":""),sk=(x=>x==="postdisc"?"post":x==="friend"?"personal":x)(ov||(o.ship==="Per Post"?"post":/Pers/.test(o.ship||"")?"personal":"post")),unterwegs=sk==="underway";
  const shipCost=ov?shipOvCost(o):(o.shipCost==null?null:+o.shipCost);
  const tot=(+o.goods||0)-(+o.discAmt||0)+(shipCost||0),totT=shipCost==null&&sk!=="none"?(o.total||F(tot)):F(tot);
  const nm=(o.first||"").trim()||"zusammen",nrT=o.nr?" – Nr. "+o.nr:"";
@@ -2136,7 +2137,7 @@ const MAIL_LOGO=(/^https?:/.test(location.origin)&&!/localhost|127\.0\.0\.1/.tes
 function mailHtml(t){return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${esc(t).replace(/\n/g,"<br>")}<br><br><img src="${MAIL_LOGO}" alt="Novera Parfums" width="140" style="display:block;width:140px;height:auto;border:0"></div>`}
 function copyRich(t){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){return navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([mailHtml(t)],{type:"text/html"}),"text/plain":new Blob([t],{type:"text/plain"})})]).then(()=>true,()=>copyPlain(t))}}catch(e){}return copyPlain(t)}
 function mailTags(o){const ov=o.shipOv||(o.noShip?"none":""),k=ov||(o.ship==="Per Post"?"post":"personal");
- return [o.pay==="paypal"?"PayPal":o.pay==="twint"?"TWINT":"Zahlung offen",({post:"Post",personal:"Persönlich",underway:"Unterwegs",friend:"Unterwegs",none:"Ohne Lieferung"})[k],o.country==="Deutschland"?"Deutschland · Euro":""].filter(Boolean)}
+ return [o.pay==="paypal"?"PayPal":o.pay==="twint"?"TWINT":"Zahlung offen",({post:"Post",postdisc:"Post",personal:"Persönlich",underway:"Unterwegs",friend:"Persönlich",none:"Ohne Lieferung"})[k],o.country==="Deutschland"?"Deutschland · Euro":""].filter(Boolean)}
 function mailPanel(o,k){const m=confMail(o),kd=mailKind(o),key=edKey(o)+"|"+kd,body=ORD.mailEdit[key]??m.body;
  return `<div class="mail-p">${o.nr?"":`<p class="mail-warn">Noch keine Rechnungsnummer. Sie kommt automatisch, sobald die Seite neu geladen wird.</p>`}<div class="mail-kinds">${Object.entries(MAIL_K).map(([v,[l]])=>`<button type="button" data-mkind="${v}" data-mk="${k}" aria-pressed="${v===kd}">${l}</button>`).join("")}</div><p class="mail-tags">Passend zu: ${mailTags(o).map(t=>`<span>${esc(t)}</span>`).join("")}</p>
  <div class="mail-f"><small>An</small><b>${esc(m.to)||"– keine E-Mail –"}</b>${m.to?`<button type="button" data-mcp="to" data-mk="${k}">Kopieren</button>`:""}</div>
@@ -2161,7 +2162,7 @@ $("dash-list").addEventListener("click",async e=>{
  const rs=e.target.closest("[data-mreset]");if(rs){delete ORD.mailEdit[mKey(ORD.list[+rs.dataset.mreset])];renderDash()}});
 /* Einnahmen: zaehlt ab «Bereits bestellt» (= bezahlt). Einkauf = 50 % vom Verkaufspreis. */
 function ordMoney(o){const g=+o.goods||0,da=+o.discAmt||0,ov=shipOvCost(o);
- const shipIn=ov!=null?ov:(o.shipCost==null?0:+o.shipCost),post=ov==null&&o.ship==="Per Post"?shipIn:0;
+ const shipIn=ov!=null?ov:(o.shipCost==null?0:+o.shipCost),post=(ov==null&&o.ship==="Per Post")||o.shipOv==="post"||o.shipOv==="postdisc"?shipIn:0;
  const cost=(o.items||[]).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0)*CONFIG.costRate,0);
  const isEt=i=>/^TCOV/i.test(String(i.code||""))||/^Etui/i.test(i.name||"");
  const parf=(o.items||[]).reduce((s,i)=>s+(isEt(i)?0:(+i.qty||0)),0),etuis=(o.items||[]).reduce((s,i)=>s+(isEt(i)?(+i.qty||0):0),0);
@@ -2210,7 +2211,7 @@ function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnah
   <div class="inc-row profit"><span>= Gewinn</span><b class="gold">${F(t.profit)}</b></div>
   ${c==="EUR"?`<div class="inc-row"><span>in Franken</span><span>≈ ${FC(t.profitC)}</span></div>`:""}`};
  h+=`<details class="inc-det"><summary>So setzt sich das zusammen</summary><div class="inc-box">${hasCHF?block("CHF"):""}${hasEUR?block("EUR"):""}</div>
-  <p class="hint inc-note">Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (verkauft für CHF 18 → Einkauf CHF 9). Porto bei «Per Post» geht an die Post. Persönliche Lieferung (CHF ${CONFIG.personalPrice}), unterwegs (CHF ${CONFIG.underwayPrice}) und unterwegs mit Rabatt (CHF ${CONFIG.friendPrice.toFixed(2)}) zählen ganz als Gewinn.${hasEUR?` Euro: 1 EUR = ${R.toFixed(3)} CHF.`:""} Eine Bestellung zählt ab «Bereits bestellt».</p></details>`;
+  <p class="hint inc-note">Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (verkauft für CHF 18 → Einkauf CHF 9). Porto bei «Per Post» und «Post mit Rabatt» geht an die Post. Persönliche Lieferung (CHF ${CONFIG.personalPrice}) und persönlich mit Rabatt (CHF ${CONFIG.friendPrice.toFixed(2)}) zählen ganz als Gewinn.${hasEUR?` Euro: 1 EUR = ${R.toFixed(3)} CHF.`:""} Eine Bestellung zählt ab «Bereits bestellt».</p></details>`;
  /* Einzelne Bestellungen */
  h+=`<h5 class="inc-h">Bestellungen · ${pl}</h5><ul class="inc-list">${paid.map(({o,m,t})=>{const eu=m.cur==="EUR";
   return `<li><div class="l"><b>${esc(((o.first||"")+" "+(o.last||"")).trim()||"Ohne Name")}</b><small>${esc(new Date(t).toLocaleDateString("de-CH",{day:"numeric",month:"short"}))} · ${[m.parf?`${m.parf} Parfüm${m.parf===1?"":"s"}`:"",m.etuis?`${m.etuis} Etui${m.etuis>1?"s":""}`:""].filter(Boolean).join(" + ")||"–"} · <span class="${o.done?"ok":"wait"}">${o.done?"übergeben":"bestellt"}</span></small></div>
@@ -2222,7 +2223,7 @@ $("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-incp
 ORD.adjOpen=new Set();
 function r05(v,c){return c==="EUR"?Math.round(v*100)/100:Math.round(v*20)/20}
 function pctTxt(v){v=+v;if(Math.abs(v-100/3)<0.01)return "⅓ (33⅓ %)";if(Math.abs(v-50)<0.01)return "½ (50 %)";if(Math.abs(v-25)<0.01)return "¼ (25 %)";return (Math.round(v*100)/100)+" %"}
-const SHIP_OV={post:["Per Post",o=>CONFIG.postPrice[o.country]??15],personal:["Persönlich geliefert",()=>CONFIG.personalPrice],underway:["Unterwegs übergeben",()=>CONFIG.underwayPrice],friend:["Unterwegs mit Rabatt",()=>CONFIG.friendPrice],none:["Ohne Lieferung",()=>0]};
+const SHIP_OV={post:["Per Post",o=>CONFIG.postPrice[o.country]??10],personal:["Persönlich geliefert",()=>CONFIG.personalPrice],postdisc:["Post mit Rabatt",()=>CONFIG.postDiscPrice],underway:["Unterwegs übergeben",()=>CONFIG.underwayPrice],friend:["Persönlich mit Rabatt",()=>CONFIG.friendPrice],none:["Ohne Lieferung",()=>0]};
 function shipOvCost(o){if(o.shipOv&&SHIP_OV[o.shipOv])return SHIP_OV[o.shipOv][1](o);if(o.noShip)return 0;return null}
 function shipLine(o,ship){const ov=o.shipOv||(o.noShip?"none":"");if(!ov)return `${esc(o.ship)}: <span class="pr">${esc(ship)}</span>`;
  if(ov==="none")return `Lieferung: <span class="pr">entfällt – persönlich übergeben</span>`;return `${SHIP_OV[ov][0]}: <span class="pr">${esc(fmtC(shipOvCost(o),o.cur))}</span>`}
@@ -2233,8 +2234,8 @@ function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.ab
  <button type="button" data-dk="${k}" data-dv="0"${!d?' class="on"':""}>Kein</button><button type="button" data-dk="${k}" data-dv="25"${isQ?' class="on"':""}>¼</button><button type="button" data-dk="${k}" data-dv="${100/3}"${isT?' class="on"':""}>⅓</button><button type="button" data-dk="${k}" data-dv="50"${isH?' class="on"':""}>½</button>
  <span class="adj-own${own?" on":""}"><input class="input" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="eigene" value="${own?esc(String(Math.round(d*100)/100)):""}" data-dk-in="${k}"><span>%</span><button type="button" data-dk-ok="${k}">OK</button></span></div>
  <div class="adj-l" style="margin-top:16px">Lieferung</div><div class="adj-chips adj-ship">${(()=>{const cur=o.shipOv||(o.noShip?"none":"post");const pc=o.shipCost==null?"–":fmtC(+o.shipCost,o.shipCur||o.cur);
-  const post=o.ship==="Per Post"?pc:fmtC(CONFIG.postPrice[o.country]??15,CONFIG.postCur[o.country]||o.cur);const sel=o.shipOv||(o.ship==="Per Post"?"post":"personal");
-  return [["post","Post",post],["personal","Persönlich",fmtC(CONFIG.personalPrice,o.cur)],["underway","Unterwegs",fmtC(CONFIG.underwayPrice,o.cur)],["friend","Unterwegs mit Rabatt",fmtC(CONFIG.friendPrice,o.cur)]].map(([v,l,p])=>[v,l,p,sel]).map(([v,l,p,sel])=>`<button type="button" data-sk="${k}" data-sm="${v}"${sel===v?' class="on"':""}><b>${l}</b><small>${esc(p)}</small></button>`).join("")})()}</div>
+  const post=o.ship==="Per Post"?pc:fmtC(CONFIG.postPrice[o.country]??10,CONFIG.postCur[o.country]||o.cur);const sel=o.shipOv||(o.ship==="Per Post"?"post":"personal");
+  return [["post","Post",post],["personal","Persönlich",fmtC(CONFIG.personalPrice,o.cur)],["postdisc","Post mit Rabatt",fmtC(CONFIG.postDiscPrice,o.cur)],["friend","Persönlich mit Rabatt",fmtC(CONFIG.friendPrice,o.cur)]].map(([v,l,p])=>[v,l,p,sel]).map(([v,l,p,sel])=>`<button type="button" data-sk="${k}" data-sm="${v}"${sel===v?' class="on"':""}><b>${l}</b><small>${esc(p)}</small></button>`).join("")})()}</div>
  <div class="adj-sum">Zu bezahlen: <span class="gold">${esc(c.total)}</span>${c.da?` <small>(Rabatt − ${esc(fmtC(c.da,o.cur))})</small>`:""}</div></div>`}
 async function saveAdj(k,patch,msg){const o=ORD.list[k];if(!o||!ORD.db)return;const ref=ORD.db.doc("orders/"+o._doc);
  try{const cur=await ref.get();const list=(cur.data().list||[]).slice();const ix=list.findIndex(x=>x.ts===o.ts);if(ix<0)throw 0;const x={...list[ix],...patch};
@@ -2312,8 +2313,8 @@ $("dash-list").addEventListener("input",e=>{if(!ORD.edit)return;const d=ORD.edit
 $("dash-list").addEventListener("change",e=>{if(!ORD.edit)return;const d=ORD.edit.d,t=e.target;
  if(t.dataset.ef&&t.tagName==="SELECT"){d[t.dataset.ef]=t.value;
   if(t.dataset.ef==="ship"&&t.value==="Persönliche Lieferung"){d.shipCost=CONFIG.personalPrice;d.shipCur="CHF"}
-  if(t.dataset.ef==="ship"&&t.value==="Per Post"){d.shipCost=CONFIG.postPrice[d.country]??15;d.shipCur=CONFIG.postCur[d.country]||"CHF"}
-  if(t.dataset.ef==="country"&&d.ship==="Per Post"){d.shipCost=CONFIG.postPrice[d.country]??15;d.shipCur=CONFIG.postCur[d.country]||"CHF"}
+  if(t.dataset.ef==="ship"&&t.value==="Per Post"){d.shipCost=CONFIG.postPrice[d.country]??10;d.shipCur=CONFIG.postCur[d.country]||"CHF"}
+  if(t.dataset.ef==="country"&&d.ship==="Per Post"){d.shipCost=CONFIG.postPrice[d.country]??10;d.shipCur=CONFIG.postCur[d.country]||"CHF"}
   renderDash();return}
  if(t.dataset.ei==="size"){const i=d.items[+t.dataset.n],p=edProd(i),si=+t.value;i.size=p.sizes[si][0];i.price=edPrice(p,si,d.cur);i.code=codeOf(p,si);renderDash()}});
 $("dash-list").addEventListener("click",async e=>{
@@ -2412,7 +2413,7 @@ agb:["Allgemeine Geschäftsbedingungen (AGB)",()=>`
 <h4>2. Produkte</h4><p>Wir verkaufen eigene Parfüms. Genannte Markennamen beschreiben nur, an welchen bekannten Duft ein Parfüm erinnert. Es sind keine Originalprodukte dieser Marken. Unsere Parfüms enthalten kein Wasser, sondern nur Duftstoffe und Bio-Alkohol. Abbildungen können vom Produkt leicht abweichen. Bitte beachte die Inhaltsstoffe auf der Verpackung, besonders bei Allergien.</p>
 <h4>3. Vertragsschluss</h4><p>Die Produkte auf der Website sind ein unverbindliches Angebot. Mit dem Klick auf «Zahlungspflichtig bestellen» gibst du eine verbindliche Bestellung ab. Der Vertrag kommt zustande, wenn wir dir die Bestellung per E-Mail bestätigen oder dir die Zahlungsanfrage senden. Können wir ein Produkt nicht liefern, informieren wir dich sofort und erstatten bereits bezahlte Beträge zurück.</p>
 <h4>4. Preise und Lieferkosten</h4><p>Für Lieferungen in die Schweiz und nach Liechtenstein gelten Preise in CHF, für Lieferungen nach Deutschland Preise in EUR. Alle Preise sind Endpreise${LEGAL_INFO.mwst?" inklusive Mehrwertsteuer":""}. Dazu kommen die Lieferkosten:</p>
-<ul><li>Per Post in die Schweiz: CHF 15.00</li><li>Per Post nach Liechtenstein: CHF 30.00</li><li>Per Post nach Deutschland: EUR 30.00</li><li>Persönliche Lieferung in Baden, Wettingen, Neuenhof und Würenlos: CHF 10.00</li></ul>
+<ul><li>Per Post in die Schweiz: CHF 10.00</li><li>Per Post nach Liechtenstein: CHF 30.00</li><li>Per Post nach Deutschland: EUR 30.00</li><li>Persönliche Lieferung in Baden, Wettingen, Neuenhof und Würenlos: CHF 5.00</li></ul>
 <p>Bei Lieferungen nach Deutschland können Einfuhrabgaben (z. B. Einfuhrumsatzsteuer) sowie Gebühren des Zustellers anfallen. Diese trägst du.</p>
 <h4>5. Zahlung</h4><p>In der Schweiz und in Liechtenstein kannst du mit TWINT oder PayPal bezahlen, in Deutschland mit PayPal. Nach deiner Bestellung senden wir dir die Zahlungsanfrage (TWINT aufs Handy, PayPal per E-Mail). Bitte bezahle innert 7 Tagen. Geht die Zahlung nicht ein, dürfen wir vom Vertrag zurücktreten.</p>
 <h4>6. Lieferung und Lieferzeit</h4><p>Wir bestellen die Ware nach Eingang deiner Zahlung im Rahmen einer Sammelbestellung bei unserem Lieferanten. Sobald die Ware bei uns eingetroffen ist, versenden wir sie umgehend an dich. Die Lieferzeit beträgt deshalb in der Regel ${esc(LEGAL_INFO.lieferzeit)} ab Zahlungseingang. Verzögert sich die Lieferung, informieren wir dich per E-Mail. Bei persönlicher Lieferung vereinbaren wir den Termin mit dir.</p>
