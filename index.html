@@ -406,6 +406,8 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .dash-o .gold{font-weight:700;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(240,195,90,.45))}
 .dash-o label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;cursor:pointer}
 .dash-empty{color:var(--muted);margin-top:18px}
+.mail-pp{background:#ffe600;color:#7a0000;padding:8px 12px;margin:8px 0;font-size:14px}
+.mail-pp b{color:#c00000}
 #mo-list{display:grid;gap:12px}
 .mo-o h4 .mo-st{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid var(--line);padding:2px 8px}
 .mo-o .mo-st.st-open{color:var(--muted)}.mo-o .mo-st.st-ordered{color:var(--gold);border-color:currentColor}.mo-o .mo-st.st-done{color:var(--ok);border-color:currentColor}
@@ -2122,7 +2124,7 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
   L.push("","Wir wünschen dir viel Freude mit deinem neuen Duft.");}
  else{subj="Bestellung Novera Parfums"+nrT;
   head("Vielen Dank für deine Bestellung bei Novera Parfums! Wir haben sie erhalten.");items();L.push("","Bezahlung");
-  if(o.pay==="paypal")L.push(`Du bekommst in den nächsten Stunden einen PayPal-Zahlungslink über ${totT} an diese E-Mail-Adresse. Bitte bezahle über diesen Link.`);
+  if(o.pay==="paypal")L.push(`Bitte bezahle ${totT} über diesen PayPal-Link:`,"👉 "+PP_PH);
   else if(o.pay==="twint")L.push(`Du bekommst in den nächsten Stunden eine TWINT-Zahlungsanfrage über ${totT} von +41 77 451 45 97${o.twint||o.phone?" an deine Nummer "+(o.twint||o.phone):""}. Bitte bestätige sie in der TWINT-App.`);
   else L.push(`Wir schicken dir in den nächsten Stunden die Angaben zur Bezahlung von ${totT}.`);
   L.push("","Lieferung");const pre=`Sobald deine Zahlung da ist, bestellen wir deine Düfte. Die Lieferzeit beträgt ca. ${lz}.`;
@@ -2134,7 +2136,8 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
  L.push("","Fragen? Antworte einfach auf diese E-Mail.","","Vielen Dank &","Freundliche Grüsse","Novera Parfums");
  return {to:o.mail||"",subj,body:L.join("\n")}}
 const MAIL_LOGO=(/^https?:/.test(location.origin)&&!/localhost|127\.0\.0\.1/.test(location.host)?location.origin:"https://noveraparfums.com")+"/assets/logo-full.png";
-function mailHtml(t){return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${esc(t).replace(/\n/g,"<br>")}<br><br><img src="${MAIL_LOGO}" alt="Novera Parfums" width="140" style="display:block;width:140px;height:auto;border:0"></div>`}
+const PP_PH="HIER DER PAYPAL LINK";
+function mailHtml(t){return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${esc(t).replace(/\n/g,"<br>").split(PP_PH).join(`<span style="background:#ffe600;color:#c00000;font-weight:bold;padding:2px 6px">${PP_PH}</span>`)}<br><br><img src="${MAIL_LOGO}" alt="Novera Parfums" width="140" style="display:block;width:140px;height:auto;border:0"></div>`}
 function copyRich(t){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){return navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([mailHtml(t)],{type:"text/html"}),"text/plain":new Blob([t],{type:"text/plain"})})]).then(()=>true,()=>copyPlain(t))}}catch(e){}return copyPlain(t)}
 function mailTags(o){const ov=o.shipOv||(o.noShip?"none":""),k=ov||(o.ship==="Per Post"?"post":"personal");
  return [o.pay==="paypal"?"PayPal":o.pay==="twint"?"TWINT":"Zahlung offen",({post:"Post",postdisc:"Post",personal:"Persönlich",underway:"Unterwegs",friend:"Persönlich",none:"Ohne Lieferung"})[k],o.country==="Deutschland"?"Deutschland · Euro":""].filter(Boolean)}
@@ -2142,7 +2145,7 @@ function mailPanel(o,k){const m=confMail(o),kd=mailKind(o),key=edKey(o)+"|"+kd,b
  return `<div class="mail-p">${o.nr?"":`<p class="mail-warn">Noch keine Rechnungsnummer. Sie kommt automatisch, sobald die Seite neu geladen wird.</p>`}<div class="mail-kinds">${Object.entries(MAIL_K).map(([v,[l]])=>`<button type="button" data-mkind="${v}" data-mk="${k}" aria-pressed="${v===kd}">${l}</button>`).join("")}</div><p class="mail-tags">Passend zu: ${mailTags(o).map(t=>`<span>${esc(t)}</span>`).join("")}</p>
  <div class="mail-f"><small>An</small><b>${esc(m.to)||"– keine E-Mail –"}</b>${m.to?`<button type="button" data-mcp="to" data-mk="${k}">Kopieren</button>`:""}</div>
  <div class="mail-f"><small>Betreff</small><b>${esc(m.subj)}</b><button type="button" data-mcp="subj" data-mk="${k}">Kopieren</button></div>
- <textarea class="mail-t" data-mtx="${k}" rows="14" aria-label="Text der E-Mail">${esc(body)}</textarea>
+ ${body.includes(PP_PH)?`<p class="mail-pp">⚠️ Vor dem Senden: <b>${PP_PH}</b> durch deinen PayPal-Link ersetzen.</p>`:""}<textarea class="mail-t" data-mtx="${k}" rows="14" aria-label="Text der E-Mail">${esc(body)}</textarea>
  <div class="mail-logo"><img src="assets/logo-full.png" alt="Novera Parfums" width="90"><small>Das Logo kommt beim «Text kopieren» unten mit. Beim Öffnen in der Mail-App fehlt es.</small></div>
  <div class="mail-act"><button class="st-btn" type="button" data-mcp="body" data-mk="${k}">Text kopieren</button>${m.to?`<button class="st-back" type="button" data-mopen="${k}">In Mail-App öffnen</button>`:""}</div>
  ${ORD.mailEdit[key]!=null?`<button class="mail-reset" type="button" data-mreset="${k}">Änderungen verwerfen</button>`:""}</div>`}
