@@ -359,7 +359,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .rp-th button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
 .rp-add{display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:0}
 .rp-hint{margin-top:14px}.rp-hint b{color:var(--gold)}
-.rp-send{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.rp-send{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
 .rp-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;margin:0}
 .rp-btn.off{opacity:.45}
 .rp-alt{font-size:13px;margin-top:10px}.rp-alt b{color:var(--gold);user-select:all;-webkit-user-select:all}
@@ -877,12 +877,12 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <label class="btn2 rp-add" for="rp-file">+ Bilder hinzufügen</label>
   <input type="file" id="rp-file" accept="image/*" multiple hidden>
   <p class="err" id="rp-err" hidden>Bitte wähle, worum es geht, und schreibe eine Nachricht.</p>
-  <p class="hint rp-hint" id="rp-hint">Beim Senden öffnet sich WhatsApp oder deine E-Mail-App mit deiner Nachricht. <b>Bilder bitte dort noch anhängen</b> – die Seite kann sie nicht automatisch mitschicken.</p>
+  <p class="hint rp-hint" id="rp-hint">Beim Senden öffnet sich deine E-Mail-App mit deiner Nachricht. <b>Bilder bitte dort noch anhängen</b> – die Seite kann sie nicht automatisch mitschicken.</p>
   <div class="rp-send">
-    <a class="btn rp-btn" id="rp-wa" href="#" target="_blank" rel="noopener">Per WhatsApp senden</a>
+    <a class="btn rp-btn" id="rp-wa" href="#" hidden aria-hidden="true" tabindex="-1"></a>
     <a class="btn rp-btn" id="rp-mail" href="#" target="_blank" rel="noopener">Per E-Mail senden</a>
   </div>
-  <p class="hint rp-alt">Falls sich nichts öffnet: WhatsApp <b data-noi18n>+41 77 451 45 97</b> · E-Mail <b data-noi18n>shop.noveraparfums@gmail.com</b></p>
+  <p class="hint rp-alt">Falls sich nichts öffnet, schreib uns direkt an <b data-noi18n>shop.noveraparfums@gmail.com</b></p>
   <button class="btn2" type="button" id="rp-cancel">Abbrechen</button>
 </div>
 <!-- Inhaber-Login (nur eigene Website) -->
