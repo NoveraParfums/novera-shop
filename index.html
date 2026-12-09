@@ -400,6 +400,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .nr-tag{font-size:13px;color:var(--muted);margin:2px 0 6px}.nr-tag b{color:var(--gold);font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .mail-warn{margin:0 0 10px;font-size:13px;color:#ef8a7f}
 .mail-p{border:1px solid var(--gold-dim);border-top:0;padding:12px 14px 14px;background:var(--surface2)}
+.mail-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.mail-kinds button{border:1px solid var(--line);background:none;color:var(--muted);font:500 12.5px/1.2 var(--body);padding:8px 4px;cursor:pointer;min-height:40px}.mail-kinds button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
 .mail-tags{margin:0 0 10px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mail-tags span{border:1px solid var(--line);color:var(--fg);padding:3px 8px;border-radius:10px}
 .mail-f{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .mail-f small{color:var(--muted)}.mail-f b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2031,42 +2032,65 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
   <ul>${items}</ul><div>${nItems>1?"Parfüms":"Parfüm"}: <span class="pr">${esc(fmtC(+o.goods||0,o.cur))}</span></div>${o.disc?`<div>Rabatt ${esc(pctTxt(o.disc))}: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div>${shipLine(o,ship)}</div><div class="tot">Gesamt: <span class="gold">${esc(o.total||"")}</span></div>
   ${o.pay?`<div class="meta" style="margin-top:6px">Bezahlung: <b>${o.pay==="twint"?"TWINT"+(o.twint?" · "+esc(o.twint):""):"PayPal"}</b></div>`:""}
   ${o.msg?`<div class="meta" style="margin-top:6px">Mitteilung: ${esc(o.msg)}</div>`:""}
-  <button class="mail-btn${ORD.mailOpen.has(edKey(o))?" on":""}" type="button" data-mail="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Bestätigungs-E-Mail</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.mailOpen.has(edKey(o))?mailPanel(o,k):""}
+  <button class="mail-btn${ORD.mailOpen.has(edKey(o))?" on":""}" type="button" data-mail="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>E-Mail: ${({open:"Bestätigung + Zahlung",ordered:"Zahlung erhalten",done:"Versendet / übergeben"})[stOf(o)]}</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.mailOpen.has(edKey(o))?mailPanel(o,k):""}
   ${o.orderedAt?`<div class="meta st-date">Beim Lieferanten bestellt am ${esc(fmtDT(o.orderedAt))}</div>`:""}${o.done&&o.doneAt?`<div class="meta st-date">Übergeben am ${esc(fmtDT(o.doneAt))}</div>`:""}
   ${stOf(o)!=="open"?"":`<button class="adj-btn${ORD.adjOpen.has(edKey(o))?" on":""}" type="button" data-adj="${k}"><span>Rabatt &amp; Lieferung</span>${o.disc||o.noShip||o.shipOv?`<em>${[o.disc?"Rabatt "+esc(pctTxt(o.disc)):"",o.shipOv&&SHIP_OV[o.shipOv]?SHIP_OV[o.shipOv][0]+(o.shipOv==="none"?"":" "+fmtC(shipOvCost(o),o.cur)):(o.noShip?"ohne Lieferung":"")].filter(Boolean).join(" · ")}</em>`:""}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.adjOpen.has(edKey(o))?adjPanel(o,k):""}`}
   <div class="st-flow">${stOf(o)==="open"?`<button class="st-btn" type="button" data-st="${k}" data-to="ordered">Bestellt – zu «Bereits bestellt»</button>`:stOf(o)==="ordered"?`<button class="st-btn" type="button" data-st="${k}" data-to="done">Übergeben – abschliessen</button><button class="st-back" type="button" data-st="${k}" data-to="open">↩ Zurück zu «Offen»</button>`:`<button class="st-back" type="button" data-st="${k}" data-to="ordered">↩ Zurück zu «Bereits bestellt»</button>`}</div>
   <div class="dash-foot">${o.done?"":`<button class="ed-btn" type="button" data-ed="${k}">Bearbeiten</button>`}<button class="rmx dash-del" type="button" data-del="${k}" aria-label="Bestellung löschen">×</button></div></div>`}).join("")}
 const fmtDT=t=>new Date(t).toLocaleDateString("de-CH",{timeZone:"Europe/Zurich"});
 /* Bestaetigungs-E-Mail: passende Vorlage pro Bestellung, mit einem Klick kopieren */
-ORD.mailOpen=new Set();ORD.mailEdit={};
-function confMail(o){const c=o.cur||"CHF",F=v=>fmtC(v,c),L=[],lz=(typeof LEGAL_INFO!=="undefined"&&LEGAL_INFO.lieferzeit)||"1 bis 3 Wochen";
+ORD.mailOpen=new Set();ORD.mailEdit={};ORD.mailKind={};
+const MAIL_K={open:["Bestätigung + Zahlung","open"],ordered:["Zahlung erhalten","ordered"],done:["Versendet / übergeben","done"]};
+const mailKind=o=>ORD.mailKind[edKey(o)]||stOf(o);
+function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(v,c),L=[],lz=(typeof LEGAL_INFO!=="undefined"&&LEGAL_INFO.lieferzeit)||"1 bis 3 Wochen";
  const d=new Date(o.ts||Date.now()).toLocaleDateString("de-CH",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Zurich"});
- const ov=o.shipOv||(o.noShip?"none":""),kind=ov||(o.ship==="Per Post"?"post":/Pers/.test(o.ship||"")?"personal":"post");
- const shipCost=ov?shipOvCost(o):(o.shipCost==null?null:+o.shipCost),shipName=ov?(SHIP_OV[ov]||[""])[0]:(o.ship||"Lieferung");
- L.push(`Hallo ${(o.first||"").trim()||"zusammen"}`,"","Vielen Dank für deine Bestellung bei Novera Parfums! Wir haben sie erhalten und freuen uns sehr.","",`Deine Bestellung vom ${d}`);if(o.nr)L.push(`Rechnungsnummer: ${o.nr}`);L.push("");
- (o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}: ${F((+i.price||0)*(+i.qty||0))}`));
- if(+o.discAmt)L.push(`Rabatt${o.disc?" "+pctTxt(o.disc):""}: − ${F(+o.discAmt)}`);
- if(kind!=="none")L.push(`${({post:"Versand per Post",personal:"Persönliche Lieferung",underway:"Übergabe unterwegs",friend:"Übergabe unterwegs"})[kind]||shipName}: ${shipCost==null?"Preis folgt":shipCost===0?"gratis":F(shipCost)}`);
- const tot=(+o.goods||0)-(+o.discAmt||0)+(shipCost||0);
- L.push("—————————————",`Total: ${shipCost==null&&kind!=="none"?(o.total||F(tot)):F(tot)}`,"","Bezahlung");
- if(o.pay==="paypal")L.push("Du bekommst in den nächsten Stunden einen PayPal-Zahlungslink an diese E-Mail-Adresse. Ein Klick darauf, und alles ist erledigt.");
- else if(o.pay==="twint")L.push(`Du bekommst in den nächsten Stunden eine TWINT-Zahlungsanfrage${o.twint||o.phone?" an die Nummer "+(o.twint||o.phone):""}. Bitte bestätige sie in der TWINT-App.`);
- else L.push("Wir schicken dir in den nächsten Stunden die Angaben zur Bezahlung.");
- L.push("","Lieferung");const pre=`Sobald deine Zahlung da ist, bestellen wir deine Düfte. Die Lieferzeit beträgt ca. ${lz}.`;
- if(kind==="post"){L.push(pre+" Wir schicken dein Paket an:",[o.first,o.last].filter(Boolean).join(" "),o.street||"");if(o.extra)L.push(o.extra);L.push(`${o.zip||""} ${o.city||""}`.trim());if(o.country&&o.country!=="Schweiz")L.push(o.country);L.push("","Sobald dein Paket unterwegs ist, geben wir dir Bescheid.")}
- else if(kind==="personal")L.push(pre+" Wir bringen dir dein Paket persönlich vorbei und melden uns vorher, um einen Termin abzumachen.");
- else if(kind==="underway"||kind==="friend")L.push(pre+" Wenn sie da sind, melden wir uns, und wir machen ab, wann und wo wir sie dir geben.");
- else L.push(pre+" Wenn sie da sind, melden wir uns bei dir.");
- if(o.country==="Deutschland")L.push("","Als Kundin oder Kunde in Deutschland hast du ein Widerrufsrecht von 14 Tagen. Alle Infos findest du auf noveraparfums.com unter «Widerrufsrecht».");
+ const ov=o.shipOv||(o.noShip?"none":""),sk=ov||(o.ship==="Per Post"?"post":/Pers/.test(o.ship||"")?"personal":"post"),unterwegs=sk==="underway"||sk==="friend";
+ const shipCost=ov?shipOvCost(o):(o.shipCost==null?null:+o.shipCost);
+ const tot=(+o.goods||0)-(+o.discAmt||0)+(shipCost||0),totT=shipCost==null&&sk!=="none"?(o.total||F(tot)):F(tot);
+ const nm=(o.first||"").trim()||"zusammen",nrT=o.nr?" – Nr. "+o.nr:"";
+ const addr=()=>{const a=[[o.first,o.last].filter(Boolean).join(" "),o.street||""];if(o.extra)a.push(o.extra);a.push(`${o.zip||""} ${o.city||""}`.trim());if(o.country&&o.country!=="Schweiz")a.push(o.country);return a.filter(Boolean)};
+ const items=()=>{(o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}: ${F((+i.price||0)*(+i.qty||0))}`));
+  if(+o.discAmt)L.push(`Rabatt${o.disc?" "+pctTxt(o.disc):""}: − ${F(+o.discAmt)}`);
+  if(sk!=="none")L.push(`${({post:"Versand per Post",personal:"Persönliche Lieferung",underway:"Übergabe unterwegs",friend:"Übergabe unterwegs"})[sk]}: ${shipCost==null?"Preis folgt":shipCost===0?"gratis":F(shipCost)}`);
+  L.push("—————————————",`Total: ${totT}`)};
+ const head=t=>{L.push(`Hallo ${nm}`,"",t,"",`Bestellung vom ${d}`);if(o.nr)L.push(`Rechnungsnummer: ${o.nr}`);L.push("")};
+ let subj;
+ if(kind==="ordered"){subj="Zahlung erhalten – Bestellung Novera Parfums"+nrT;
+  head(`Deine Zahlung von ${totT} ist angekommen. Vielen Dank! Wir haben deine Düfte jetzt bei unserem Lieferanten bestellt.`);items();
+  L.push("","Wie geht es weiter?");
+  if(sk==="post")L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, schicken wir dein Paket per Post an:`,...addr(),"","Wir geben dir Bescheid, sobald es unterwegs ist.");
+  else if(sk==="personal")L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, melden wir uns und bringen dir dein Paket persönlich vorbei.`);
+  else if(unterwegs)L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, melden wir uns, und wir machen ab, wann und wo wir sie dir geben.`);
+  else L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, melden wir uns bei dir.`)}
+ else if(kind==="done"){
+  if(sk==="post"){subj="Dein Paket ist unterwegs – Bestellung Novera Parfums"+nrT;
+   head("Gute Nachricht: Deine Düfte sind bei uns angekommen, und wir haben dein Paket soeben per Post verschickt.");
+   L.push("Es geht an:",...addr(),"",o.country&&o.country!=="Schweiz"?"Die Post bringt es dir in den nächsten Tagen.":"Die Post bringt es dir in den nächsten 1 bis 3 Werktagen.");
+   L.push("","Im Paket:");(o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}`))}
+  else{subj="Danke für deine Bestellung – Novera Parfums"+nrT;
+   head("Schön, dass wir dir deine Düfte übergeben konnten!");
+   L.push("Übergeben:");(o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}`))}
+  L.push("","Wir wünschen dir viel Freude mit deinem neuen Duft.");}
+ else{subj="Bestellung Novera Parfums"+nrT;
+  head("Vielen Dank für deine Bestellung bei Novera Parfums! Wir haben sie erhalten.");items();L.push("","Bezahlung");
+  if(o.pay==="paypal")L.push(`Du bekommst in den nächsten Stunden einen PayPal-Zahlungslink über ${totT} an diese E-Mail-Adresse. Bitte bezahle über diesen Link.`);
+  else if(o.pay==="twint")L.push(`Du bekommst in den nächsten Stunden eine TWINT-Zahlungsanfrage über ${totT} von +41 77 451 45 97${o.twint||o.phone?" an deine Nummer "+(o.twint||o.phone):""}. Bitte bestätige sie in der TWINT-App.`);
+  else L.push(`Wir schicken dir in den nächsten Stunden die Angaben zur Bezahlung von ${totT}.`);
+  L.push("","Lieferung");const pre=`Sobald deine Zahlung da ist, bestellen wir deine Düfte. Die Lieferzeit beträgt ca. ${lz}.`;
+  if(sk==="post")L.push(pre+" Wir schicken dein Paket per Post an:",...addr(),"","Sobald es unterwegs ist, geben wir dir Bescheid.");
+  else if(sk==="personal")L.push(pre+" Wir bringen dir dein Paket persönlich vorbei und melden uns vorher, um einen Termin abzumachen.");
+  else if(unterwegs)L.push(pre+" Wenn sie da sind, melden wir uns, und wir machen ab, wann und wo wir sie dir geben.");
+  else L.push(pre+" Wenn sie da sind, melden wir uns bei dir.");
+  if(o.country==="Deutschland")L.push("","Als Kundin oder Kunde in Deutschland hast du ein Widerrufsrecht von 14 Tagen. Alle Infos findest du auf noveraparfums.com unter «Widerrufsrecht».")}
  L.push("","Fragen? Antworte einfach auf diese E-Mail.","","Vielen Dank &","Freundliche Grüsse","Novera Parfums");
- return {to:o.mail||"",subj:"Bestellung Novera Parfums"+(o.nr?" – Nr. "+o.nr:""),body:L.join("\n")}}
+ return {to:o.mail||"",subj,body:L.join("\n")}}
 const MAIL_LOGO=(/^https?:/.test(location.origin)&&!/localhost|127\.0\.0\.1/.test(location.host)?location.origin:"https://noveraparfums.com")+"/assets/logo-full.png";
 function mailHtml(t){return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${esc(t).replace(/\n/g,"<br>")}<br><br><img src="${MAIL_LOGO}" alt="Novera Parfums" width="140" style="display:block;width:140px;height:auto;border:0"></div>`}
 function copyRich(t){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){return navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([mailHtml(t)],{type:"text/html"}),"text/plain":new Blob([t],{type:"text/plain"})})]).then(()=>true,()=>copyPlain(t))}}catch(e){}return copyPlain(t)}
 function mailTags(o){const ov=o.shipOv||(o.noShip?"none":""),k=ov||(o.ship==="Per Post"?"post":"personal");
  return [o.pay==="paypal"?"PayPal":o.pay==="twint"?"TWINT":"Zahlung offen",({post:"Post",personal:"Persönlich",underway:"Unterwegs",friend:"Unterwegs",none:"Ohne Lieferung"})[k],o.country==="Deutschland"?"Deutschland · Euro":""].filter(Boolean)}
-function mailPanel(o,k){const m=confMail(o),key=edKey(o),body=ORD.mailEdit[key]??m.body;
- return `<div class="mail-p">${o.nr?"":`<p class="mail-warn">Noch keine Rechnungsnummer. Sie kommt automatisch, sobald die Seite neu geladen wird.</p>`}<p class="mail-tags">Vorlage passend zu: ${mailTags(o).map(t=>`<span>${esc(t)}</span>`).join("")}</p>
+function mailPanel(o,k){const m=confMail(o),kd=mailKind(o),key=edKey(o)+"|"+kd,body=ORD.mailEdit[key]??m.body;
+ return `<div class="mail-p">${o.nr?"":`<p class="mail-warn">Noch keine Rechnungsnummer. Sie kommt automatisch, sobald die Seite neu geladen wird.</p>`}<div class="mail-kinds">${Object.entries(MAIL_K).map(([v,[l]])=>`<button type="button" data-mkind="${v}" data-mk="${k}" aria-pressed="${v===kd}">${l}</button>`).join("")}</div><p class="mail-tags">Passend zu: ${mailTags(o).map(t=>`<span>${esc(t)}</span>`).join("")}</p>
  <div class="mail-f"><small>An</small><b>${esc(m.to)||"– keine E-Mail –"}</b>${m.to?`<button type="button" data-mcp="to" data-mk="${k}">Kopieren</button>`:""}</div>
  <div class="mail-f"><small>Betreff</small><b>${esc(m.subj)}</b><button type="button" data-mcp="subj" data-mk="${k}">Kopieren</button></div>
  <textarea class="mail-t" data-mtx="${k}" rows="14" aria-label="Text der E-Mail">${esc(body)}</textarea>
@@ -2075,16 +2099,18 @@ function mailPanel(o,k){const m=confMail(o),key=edKey(o),body=ORD.mailEdit[key]?
  ${ORD.mailEdit[key]!=null?`<button class="mail-reset" type="button" data-mreset="${k}">Änderungen verwerfen</button>`:""}</div>`}
 function copyPlain(t){return new Promise(res=>{const fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();res(ok)};
  try{navigator.clipboard.writeText(t).then(()=>res(true),fb)}catch(e){fb()}})}
-$("dash-list").addEventListener("input",e=>{const t=e.target.closest("[data-mtx]");if(!t)return;ORD.mailEdit[edKey(ORD.list[+t.dataset.mtx])]=t.value});
+const mKey=o=>edKey(o)+"|"+mailKind(o);
+$("dash-list").addEventListener("input",e=>{const t=e.target.closest("[data-mtx]");if(!t)return;ORD.mailEdit[mKey(ORD.list[+t.dataset.mtx])]=t.value});
 $("dash-list").addEventListener("click",async e=>{
  const tg=e.target.closest("[data-mail]");if(tg){const key=edKey(ORD.list[+tg.dataset.mail]);ORD.mailOpen.has(key)?ORD.mailOpen.delete(key):ORD.mailOpen.add(key);renderDash();return}
- const cp=e.target.closest("[data-mcp]");if(cp){const o=ORD.list[+cp.dataset.mk],m=confMail(o),w=cp.dataset.mcp,key=edKey(o);
+ const mkd=e.target.closest("[data-mkind]");if(mkd){ORD.mailKind[edKey(ORD.list[+mkd.dataset.mk])]=mkd.dataset.mkind;renderDash();return}
+ const cp=e.target.closest("[data-mcp]");if(cp){const o=ORD.list[+cp.dataset.mk],m=confMail(o),w=cp.dataset.mcp,key=mKey(o);
   const t=w==="to"?m.to:w==="subj"?m.subj:(ORD.mailEdit[key]??m.body);const ok=await (w==="body"?copyRich(t):copyPlain(t));
   const old=cp.textContent;cp.textContent=ok?"✓ Kopiert":"Bitte von Hand markieren";cp.classList.add("done");setTimeout(()=>{cp.textContent=old;cp.classList.remove("done")},1800);
   toast(ok?({to:"Adresse kopiert",subj:"Betreff kopiert",body:"E-Mail-Text kopiert"})[w]:"Kopieren ging nicht");return}
- const op=e.target.closest("[data-mopen]");if(op){const o=ORD.list[+op.dataset.mopen],m=confMail(o),b=(ORD.mailEdit[edKey(o)]??m.body).replace(/\n/g,"\r\n");
+ const op=e.target.closest("[data-mopen]");if(op){const o=ORD.list[+op.dataset.mopen],m=confMail(o),b=(ORD.mailEdit[mKey(o)]??m.body).replace(/\n/g,"\r\n");
   location.href=`mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(b)}`;return}
- const rs=e.target.closest("[data-mreset]");if(rs){delete ORD.mailEdit[edKey(ORD.list[+rs.dataset.mreset])];renderDash()}});
+ const rs=e.target.closest("[data-mreset]");if(rs){delete ORD.mailEdit[mKey(ORD.list[+rs.dataset.mreset])];renderDash()}});
 /* Einnahmen: zaehlt ab «Bereits bestellt» (= bezahlt). Einkauf = 50 % vom Verkaufspreis. */
 function ordMoney(o){const g=+o.goods||0,da=+o.discAmt||0,ov=shipOvCost(o);
  const shipIn=ov!=null?ov:(o.shipCost==null?0:+o.shipCost),post=ov==null&&o.ship==="Per Post"?shipIn:0;
