@@ -926,7 +926,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="rp-cats" id="rp-cats" role="radiogroup" aria-label="Worum geht es?">
     <button type="button" role="radio" aria-checked="false" data-rpc="web"><b>Website / Shop</b><small>Knopf geht nicht, Seite lädt nicht, Fehler beim Bestellen</small></button>
     <button type="button" role="radio" aria-checked="false" data-rpc="order"><b>Bestellung / Zahlung</b><small>TWINT oder PayPal, falscher Betrag, Bestellung ändern</small></button>
-    <button type="button" role="radio" aria-checked="false" data-rpc="ship"><b>Lieferung</b><small>Paket beschädigt, nicht angekommen, verspätet</small></button>
+    <button type="button" role="radio" aria-checked="false" data-rpc="ship"><b>Versand / Lieferung</b><small>Paket beschädigt, nicht angekommen, verspätet</small></button>
     <button type="button" role="radio" aria-checked="false" data-rpc="prod"><b>Produkt</b><small>Herstellungsfehler, Flakon/Sprüher defekt, falsches Produkt</small></button>
     <button type="button" role="radio" aria-checked="false" data-rpc="other"><b>Anderes</b><small>Frage oder sonstiges Anliegen</small></button>
   </div>
@@ -1233,6 +1233,31 @@ const I18N={
 "Gesamt":["Total","Totale","Total"],
 "Lieferung":["livraison","consegna","delivery"],
 "Hilfe":["Aide","Aiuto","Help"],
+"Wähle, worum es geht, und beschreibe kurz, was nicht stimmt. Bilder oder Screenshots helfen uns sehr.":["Choisis le sujet et décris brièvement le problème. Des photos ou captures d'écran nous aident beaucoup.", "Scegli l'argomento e descrivi brevemente il problema. Foto o screenshot ci aiutano molto.", "Choose a topic and briefly describe what's wrong. Photos or screenshots help us a lot."],
+"Worum geht es? *":["De quoi s'agit-il ? *", "Di cosa si tratta? *", "What is it about? *"],
+"Worum geht es?":["De quoi s'agit-il ?", "Di cosa si tratta?", "What is it about?"],
+"Website / Shop":["Site / boutique", "Sito / negozio", "Website / shop"],
+"Knopf geht nicht, Seite lädt nicht, Fehler beim Bestellen":["Bouton qui ne marche pas, page qui ne charge pas, erreur lors de la commande", "Pulsante non funziona, pagina non si carica, errore nell'ordine", "Button not working, page not loading, error when ordering"],
+"Bestellung / Zahlung":["Commande / paiement", "Ordine / pagamento", "Order / payment"],
+"TWINT oder PayPal, falscher Betrag, Bestellung ändern":["TWINT ou PayPal, mauvais montant, modifier la commande", "TWINT o PayPal, importo errato, modificare l'ordine", "TWINT or PayPal, wrong amount, change order"],
+"Paket beschädigt, nicht angekommen, verspätet":["Colis endommagé, pas arrivé, en retard", "Pacco danneggiato, non arrivato, in ritardo", "Parcel damaged, not arrived, delayed"],
+"Produkt":["Produit", "Prodotto", "Product"],
+"Versand / Lieferung":["Envoi / livraison","Spedizione / consegna","Shipping / delivery"],
+"Herstellungsfehler, Flakon/Sprüher defekt, falsches Produkt":["Défaut de fabrication, flacon/vaporisateur défectueux, mauvais produit", "Difetto di fabbricazione, flacone/spruzzatore difettoso, prodotto sbagliato", "Manufacturing fault, bottle/sprayer broken, wrong product"],
+"Anderes":["Autre", "Altro", "Other"],
+"Frage oder sonstiges Anliegen":["Question ou autre demande", "Domanda o altra richiesta", "Question or other request"],
+"Rechnungsnummer (steht in deiner Bestätigungs-E-Mail)":["Numéro de facture (dans ton e-mail de confirmation)", "Numero di fattura (nella tua e-mail di conferma)", "Invoice number (in your confirmation email)"],
+"Rechnungsnummer (falls du schon bestellt hast)":["Numéro de facture (si tu as déjà commandé)", "Numero di fattura (se hai già ordinato)", "Invoice number (if you have already ordered)"],
+"Bitte wähle, worum es geht, und schreibe eine Nachricht.":["Choisis le sujet et écris un message.", "Scegli l'argomento e scrivi un messaggio.", "Please choose a topic and write a message."],
+"Beim Senden öffnet sich deine E-Mail-App mit deiner Nachricht.":["En envoyant, ton application e-mail s'ouvre avec ton message.", "All'invio si apre la tua app e-mail con il messaggio.", "When you send, your email app opens with your message."],
+"Falls sich nichts öffnet, schreib uns direkt an":["Si rien ne s'ouvre, écris-nous directement à", "Se non si apre nulla, scrivici direttamente a", "If nothing opens, write to us directly at"],
+"Abbrechen":["Annuler", "Annulla", "Cancel"],
+"z. B. NP-2026-0001":["p. ex. NP-2026-0001", "p. es. NP-2026-0001", "e.g. NP-2026-0001"],
+"z. B. Beim Tippen auf «Zahlungspflichtig bestellen» passiert nichts (iPhone, Safari) …":["p. ex. Rien ne se passe quand je touche « Commander » (iPhone, Safari) …", "p. es. Toccando «Ordina» non succede nulla (iPhone, Safari) …", "e.g. Nothing happens when I tap “Place order” (iPhone, Safari) …"],
+"z. B. Ich habe keine TWINT-Anfrage bekommen …":["p. ex. Je n'ai pas reçu de demande TWINT …", "p. es. Non ho ricevuto la richiesta TWINT …", "e.g. I didn't get a TWINT request …"],
+"z. B. Das Paket kam beschädigt an, ein Flakon ist zerbrochen …":["p. ex. Le colis est arrivé endommagé, un flacon est cassé …", "p. es. Il pacco è arrivato danneggiato, un flacone è rotto …", "e.g. The parcel arrived damaged, a bottle is broken …"],
+"z. B. Der Sprüher funktioniert nicht / falsches Parfüm erhalten …":["p. ex. Le vaporisateur ne marche pas / mauvais parfum reçu …", "p. es. Lo spruzzatore non funziona / profumo sbagliato …", "e.g. The sprayer doesn't work / received the wrong perfume …"],
+"Deine Frage oder dein Anliegen …":["Ta question ou ta demande …", "La tua domanda o richiesta …", "Your question or request …"],
 "Beschreibe kurz, was nicht stimmt. Du kannst auch Bilder hinzufügen, z. B. von einem beschädigten Flakon.":["Décris brièvement le problème. Tu peux aussi ajouter des photos, p. ex. d'un flacon endommagé.","Descrivi brevemente il problema. Puoi anche aggiungere foto, ad es. di un flacone danneggiato.","Briefly describe what's wrong. You can also add photos, e.g. of a damaged bottle."],
 "Deine Nachricht *":["Ton message *","Il tuo messaggio *","Your message *"],
 "z. B. Bestellung vom 08.12.: Flakon kam zerbrochen an …":["p. ex. commande du 08.12 : flacon arrivé cassé …","p. es. ordine dell'08.12: flacone arrivato rotto …","e.g. order of 08.12: bottle arrived broken …"],
@@ -1953,10 +1978,13 @@ const AD={pl:{},plP:{},st:{},stP:{}};
 const adC=()=>({Schweiz:"ch",Deutschland:"de",Liechtenstein:"li"})[$("o-country").value]||"ch";
 const an=s=>norm(String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")).replace(/ß/g,"ss").replace(/str\.?(?=[\s-]|$)/g,"strasse").replace(/[^a-z0-9]/g,"");
 const an0=s=>norm(String(s)).replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"");
-const pm=(p,k)=>p.k===k||p.k2===k;
+const pm=(p,k)=>p.k===k||p.k2===k||(p.al&&p.al.includes(k));
+/* Zweisprachige Orte und deutsche/franz./ital. Namen (z. B. Freiburg = Fribourg, Biel = Biel/Bienne) */
+const AD_ALIAS={"Genève":["Genf","Geneva","Ginevra"],"Fribourg":["Freiburg"],"Neuchâtel":["Neuenburg"],"Sion":["Sitten"],"Sierre":["Siders"],"Delémont":["Delsberg"],"Bern":["Berne","Berna"],"Basel":["Bâle","Basilea"],"Luzern":["Lucerne","Lucerna"],"Solothurn":["Soleure"],"Murten":["Morat"],"Chur":["Coire","Coira"],"Schaffhausen":["Schaffhouse"],"Zürich":["Zurigo"],"Lausanne":["Losanna"],"Bellinzona":["Bellenz"],"Locarno":["Luggarus"],"Visp":["Viège"],"Brig":["Brigue"],"St. Gallen":["Sankt Gallen","Saint-Gall","San Gallo"],"Thun":["Thoune"],"Montreux":[],"Martigny":["Martinach"],"Monthey":[],"Yverdon-les-Bains":["Yverdon"],"La Chaux-de-Fonds":[],"Le Locle":[]};
+const adAl=n=>{const a=[...(AD_ALIAS[n]||[]),...(n.includes("/")?n.split("/"):[])].map(x=>x.trim());return a.length?[...new Set(a.flatMap(x=>[an(x),an0(x)]))]:null};
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 function loadPlaces(){const c=adC();if(AD.pl[c])return Promise.resolve(AD.pl[c]);
- return AD.plP[c]||(AD.plP[c]=getJ("addr/places-"+c+".json").then(d=>{AD.pl[c]=d.map(([z,n,c])=>({z,n,c:c||"",k:an(n),k2:an0(n)}));adRecheck();return AD.pl[c]}).catch(()=>{delete AD.plP[c];return null}))}
+ return AD.plP[c]||(AD.plP[c]=getJ("addr/places-"+c+".json").then(d=>{AD.pl[c]=d.map(([z,n,c])=>({z,n,c:c||"",k:an(n),k2:an0(n),al:adAl(n)}));adRecheck();return AD.pl[c]}).catch(()=>{delete AD.plP[c];return null}))}
 const stKey=z=>(adC()==="de"?"de-":"ch-")+z.slice(0,2);
 function loadStreets(z){const k=stKey(z);if(AD.st[k])return Promise.resolve(AD.st[k]);
  return AD.stP[k]||(AD.stP[k]=getJ("addr/str-"+k+".json").then(d=>{AD.st[k]=d;adRecheck();return d}).catch(()=>{delete AD.stP[k];return null}))}
@@ -2063,7 +2091,7 @@ function copyText(t,btn,label){const ok=()=>{btn.classList.add("done");btn.textC
 $("thanks-copy").addEventListener("click",()=>copyText(lastOrderText,$("thanks-copy"),"✓ Kopiert"));
 /* Problem melden: per WhatsApp oder E-Mail-App (direktes Senden ist auf claude.ai gesperrt) */
 const RP={imgs:[]};
-const RP_CAT={web:["Website / Shop","z. B. Beim Tippen auf «Zahlungspflichtig bestellen» passiert nichts (iPhone, Safari) …"],order:["Bestellung / Zahlung","z. B. Ich habe keine TWINT-Anfrage bekommen …"],ship:["Lieferung","z. B. Das Paket kam beschädigt an, ein Flakon ist zerbrochen …"],prod:["Produkt","z. B. Der Sprüher funktioniert nicht / falsches Parfüm erhalten …"],other:["Anderes","Deine Frage oder dein Anliegen …"]};
+const RP_CAT={web:["Website / Shop","z. B. Beim Tippen auf «Zahlungspflichtig bestellen» passiert nichts (iPhone, Safari) …"],order:["Bestellung / Zahlung","z. B. Ich habe keine TWINT-Anfrage bekommen …"],ship:["Versand / Lieferung","z. B. Das Paket kam beschädigt an, ein Flakon ist zerbrochen …"],prod:["Produkt","z. B. Der Sprüher funktioniert nicht / falsches Parfüm erhalten …"],other:["Anderes","Deine Frage oder dein Anliegen …"]};
 function rpCat(){const b=document.querySelector('#rp-cats [aria-checked="true"]');return b?b.dataset.rpc:""}
 function rpText(){const t=$("rp-text").value.trim(),n=$("rp-name").value.trim(),nr=$("rp-nr").value.trim(),c=rpCat();
  return "Problem melden – Novera Parfums"+(c?"\nThema: "+RP_CAT[c][0]:"")+(nr?"\nRechnungsnummer: "+nr:"")+(c==="web"?"\nGerät/Browser: "+navigator.userAgent.replace(/^Mozilla\/5\.0 /,"").slice(0,120):"")+"\n\n"+t+(n?"\n\nName: "+n:"")+(RP.imgs.length?"\n\n("+RP.imgs.length+" Bild"+(RP.imgs.length>1?"er":"")+" folg"+(RP.imgs.length>1?"en":"t")+")":"")}
@@ -2083,13 +2111,13 @@ async function myOrdLoad(){const box=$("mo-list");box.innerHTML='<p class="dash-
  if(!list.length){box.innerHTML='<p class="dash-empty">Noch keine Bestellungen auf diesem Gerät.</p>';return}
  const loc=LOCALE[lang]||"de-CH";
  box.innerHTML=list.map(o=>{const st=stOf(o),[lab,note]=MY_ST[st];const d=new Date(o.ts||0);
-  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:""}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}${o.disc?`<small class="dtag">${inDiscScope(o,i)?"mit Rabatt":"ohne Rabatt"}</small>`:""}</li>`}).join("");
+  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:""}<span data-noi18n>${esc(String(i.qty))} × ${esc(trS(i.name))}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(trS(i.size))}</span>${o.disc?`<small class="dtag">${inDiscScope(o,i)?"mit Rabatt":"ohne Rabatt"}</small>`:""}</li>`}).join("");
   return `<div class="dash-o mo-o"><h4><span>${esc(d.toLocaleDateString(loc))}${o.nr?` · <span data-noi18n>${esc(o.nr)}</span>`:""}</span><span class="mo-st st-${st}">${esc(lab)}</span></h4><div class="mo-note">${esc(note)}</div><ul>${items}</ul>${o.disc?`<div>Rabatt: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div class="tot">Gesamt: <span class="gold" data-noi18n>${esc(String(o.total||"").replace(" + Lieferung"," + "+trS("Lieferung")))}</span></div></div>`}).join("")}
 $("m-myord").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");openLayer($("myord"));menuRet=true;myOrdLoad()},true);
 $("m-report").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");rpUpd();openLayer($("report"),$("rp-text"));menuRet=true},true);
 $("rp-text").addEventListener("input",()=>{$("rp-err").hidden=true;rpUpd()});$("rp-name").addEventListener("input",rpUpd);$("rp-nr").addEventListener("input",rpUpd);
 $("rp-cats").addEventListener("click",e=>{const b=e.target.closest("[data-rpc]");if(!b)return;document.querySelectorAll("#rp-cats [data-rpc]").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
- const c=b.dataset.rpc;$("rp-text").placeholder=RP_CAT[c][1];$("rp-nr-l").textContent=c==="web"||c==="other"?"Rechnungsnummer (falls du schon bestellt hast)":"Rechnungsnummer (steht in deiner Bestätigungs-E-Mail)";$("rp-err").hidden=true;rpUpd()});
+ const c=b.dataset.rpc;$("rp-text").placeholder=trS(RP_CAT[c][1]);$("rp-nr-l").textContent=trS(c==="web"||c==="other"?"Rechnungsnummer (falls du schon bestellt hast)":"Rechnungsnummer (steht in deiner Bestätigungs-E-Mail)");$("rp-err").hidden=true;rpUpd()});
 $("rp-file").addEventListener("change",e=>{[...e.target.files].forEach(f=>{if(/^image\//.test(f.type)&&RP.imgs.length<8)RP.imgs.push(URL.createObjectURL(f))});e.target.value="";rpThumbs()});
 $("rp-imgs").addEventListener("click",e=>{const b=e.target.closest("[data-rpdel]");if(!b)return;const i=+b.dataset.rpdel;try{URL.revokeObjectURL(RP.imgs[i])}catch(x){}RP.imgs.splice(i,1);rpThumbs()});
 ["rp-wa","rp-mail"].forEach(id=>$(id).addEventListener("click",e=>{if(!rpCat()||!$("rp-text").value.trim()){e.preventDefault();$("rp-err").hidden=false;(rpCat()?$("rp-text"):document.querySelector("#rp-cats button")).focus();return}
