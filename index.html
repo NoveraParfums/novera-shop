@@ -423,8 +423,9 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .drawer>.x{align-self:flex-end;flex:none;margin:-8px -8px -36px 8px}
 .drawer .m-bottom{margin-top:auto;padding-top:28px}
 .m-report-li #m-report{font-size:18px;border-top:1px solid var(--line)}
-#m-report{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted)}
-#m-report svg{width:20px;height:20px;flex:none}
+#m-report,#m-logout{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted)}
+#m-report svg,#m-logout svg{width:20px;height:20px;flex:none}
+.m-report-li #m-logout{font-size:18px}
 #report textarea{min-height:120px}
 #report,#copyord{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .rp-cats{display:grid;gap:8px;margin:4px 0 14px}.rp-cats button{display:block;width:100%;text-align:left;padding:11px 14px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;font:inherit}.rp-cats b{display:block;font-weight:600;font-size:15px}.rp-cats small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.rp-cats button[aria-checked="true"]{border-color:var(--gold);background:rgba(196,152,108,.1)}.rp-cats button[aria-checked="true"] b{color:var(--gold)}
@@ -757,7 +758,6 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
         <li><a href="#dash" data-dash="ordered">Bereits bestellt <small id="m-n-ord"></small></a></li>
         <li><a href="#dash" data-dash="done">Abgeschlossene Bestellungen <small id="m-n-done"></small></a></li>
         <li><a href="#dash" data-dash="income">Einnahmen</a></li>
-        <li id="m-logout-li" hidden><a href="#" id="m-logout">Abmelden</a></li>
       </ul></li>
     <li><a href="#neuheiten">Neuheiten</a></li>
     <li><button class="grp" type="button" aria-expanded="false" aria-controls="m-parf">Parfüms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -777,6 +777,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   </ul>
   <ul class="m-bottom">
     <li class="m-report-li"><a href="#report" id="m-report"><span>Problem melden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></a></li>
+    <li class="m-report-li" id="m-logout-li" hidden><a href="#" id="m-logout"><span>Abmelden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></a></li>
   </ul>
 </nav>
 
