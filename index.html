@@ -1421,7 +1421,7 @@ function setLang(l,save){lang=LANGS.some(x=>x[0]===l)?l:"de";document.documentEl
 /* ===== Einstellungen: hier später eintragen ===== */
 const CONFIG={
   orderEmail:"",          /* E-Mail-Adresse für Bestellungen, z. B. "bestellung@novera.ch" */
-  postPrice:{Schweiz:10,Liechtenstein:20,Deutschland:20}, /* Versand per Post je Land */
+  postPrice:{Schweiz:10,Liechtenstein:15,Deutschland:20}, /* Versand per Post je Land */
   postCur:{Schweiz:"CHF",Liechtenstein:"CHF",Deutschland:"EUR"},
   underwayPrice:5,
   friendPrice:2.5,   /* Persönlich mit Rabatt – nur im Dashboard waehlbar */
@@ -2542,7 +2542,7 @@ agb:["Allgemeine Geschäftsbedingungen (AGB)",()=>`
 <h4>2. Produkte</h4><p>Wir verkaufen Original-Parfüms von Chogan (Marke Olfazeta). Genannte Markennamen beschreiben nur, an welchen bekannten Duft ein Parfüm erinnert. Es sind keine Originalprodukte dieser Marken. Unsere Parfüms enthalten kein Wasser, sondern nur Duftstoffe und Bio-Alkohol. Abbildungen können vom Produkt leicht abweichen. Bitte beachte die Inhaltsstoffe auf der Verpackung, besonders bei Allergien.</p>
 <h4>3. Vertragsschluss</h4><p>Die Produkte auf der Website sind ein unverbindliches Angebot. Mit dem Klick auf «Zahlungspflichtig bestellen» gibst du eine verbindliche Bestellung ab. Der Vertrag kommt zustande, wenn wir dir die Bestellung per E-Mail bestätigen oder dir die Zahlungsanfrage senden. Können wir ein Produkt nicht liefern, informieren wir dich sofort und erstatten bereits bezahlte Beträge zurück.</p>
 <h4>4. Preise und Lieferkosten</h4><p>Alle Preise sind in CHF. Alle Preise sind Endpreise${LEGAL_INFO.mwst?" inklusive Mehrwertsteuer":""}. Dazu kommen die Lieferkosten:</p>
-<ul><li>Per Post in die Schweiz: CHF 10.00</li><li>Per Post nach Liechtenstein: CHF 20.00</li><li>Persönliche Lieferung in Baden, Wettingen, Neuenhof und Würenlos: CHF 5.00</li></ul>
+<ul><li>Per Post in die Schweiz: CHF 10.00</li><li>Per Post nach Liechtenstein: CHF 15.00</li><li>Persönliche Lieferung in Baden, Wettingen, Neuenhof und Würenlos: CHF 5.00</li></ul>
 <h4>5. Zahlung</h4><p>Du kannst mit TWINT oder PayPal bezahlen. Nach deiner Bestellung senden wir dir die Zahlungsanfrage (TWINT aufs Handy, PayPal per E-Mail). Bitte bezahle innert 7 Tagen. Geht die Zahlung nicht ein, dürfen wir vom Vertrag zurücktreten.</p>
 <h4>6. Lieferung und Lieferzeit</h4><p>Wir bestellen die Ware nach Eingang deiner Zahlung im Rahmen einer Sammelbestellung bei unserem Lieferanten. Sobald die Ware bei uns eingetroffen ist, versenden wir sie umgehend an dich. Die Lieferzeit beträgt deshalb in der Regel ${esc(LEGAL_INFO.lieferzeit)} ab Zahlungseingang. Verzögert sich die Lieferung, informieren wir dich per E-Mail. Bei persönlicher Lieferung vereinbaren wir den Termin mit dir.</p>
 <h4>7. Rückgabe</h4><p>Du kannst Produkte innert 14 Tagen ab dem Tag, an dem du die Ware erhalten hast, zurückgeben, wenn sie unbenutzt sind (nicht gesprüht) und vollständig in der unbeschädigten Originalschachtel zurückkommen. Melde die Rückgabe vorher per E-Mail an ${lgV("mail")}. Die Kosten der Rücksendung trägst du. Nach Erhalt und Prüfung der Ware erstatten wir den Kaufpreis innert 14 Tagen über das ursprüngliche Zahlungsmittel. Die ursprünglichen Lieferkosten werden nicht erstattet.</p>
