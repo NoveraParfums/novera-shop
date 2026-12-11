@@ -2580,7 +2580,7 @@ window.addEventListener("resize",()=>{if(openEl&&openEl.id==="land")landOvf()});
 $("m-land").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");openLand(false,"land");},true);
 const _closeLayer=closeLayer;closeLayer=function(keep){if(openEl&&openEl.id==="land"&&landLock&&!keep)return;_closeLayer(keep)};
 $("o-country").addEventListener("change",()=>{const l=$("o-country").value;land=l;try{localStorage.setItem(LAND_KEY,l)}catch(e){}$("m-land-v").textContent=l;});
-if(land)setLand(land);{let skip=false;try{skip=sessionStorage.getItem("novera-skipland")==="1";sessionStorage.removeItem("novera-skipland")}catch(e){}if(!skip&&location.hash!=="#chef-z33g8v")setTimeout(()=>openLand(!land),350);}
+if(land)setLand(land);{let skip=false;try{skip=sessionStorage.getItem("novera-skipland")==="1";sessionStorage.removeItem("novera-skipland")}catch(e){}if(!skip&&!land&&location.hash!=="#chef-z33g8v")setTimeout(()=>openLand(true),350);}
 if(CUR==="EUR")document.querySelectorAll(".fine").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.includes("Alle Preise in CHF."))n.nodeValue=n.nodeValue.replace("Alle Preise in CHF.","Alle Preise in EUR.")});
 $("c-go").onclick=()=>{$("c-go").hidden=true;$("order").hidden=false;goStep(1);setTimeout(()=>$("order").scrollIntoView({behavior:"smooth",block:"start"}),30)};
 $("c-back").onclick=()=>{$("order").hidden=true;$("c-go").hidden=false;$("cart").scrollTo({top:0,behavior:"smooth"})};
