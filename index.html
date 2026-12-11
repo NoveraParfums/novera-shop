@@ -411,6 +411,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 #mo-list{display:grid;gap:12px}
 .mo-o h4 .mo-st{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid var(--line);padding:2px 8px}
 .mo-o .mo-st.st-open{color:var(--muted)}.mo-o .mo-st.st-ordered{color:var(--gold);border-color:currentColor}.mo-o .mo-st.st-done{color:var(--ok);border-color:currentColor}
+.dtag{margin-left:8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);border:1px solid currentColor;padding:0 5px;white-space:nowrap}
 .mo-o .mo-note{color:var(--muted);font-size:13.5px;margin-top:2px}
 .dash-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .st-flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -1179,6 +1180,8 @@ const I18N={
 "Deine Parfüms sind bestellt und unterwegs zu uns.":["Tes parfums sont commandés et en route vers nous.","I tuoi profumi sono ordinati e in arrivo da noi.","Your perfumes are ordered and on their way to us."],
 "Deine Bestellung ist abgeschlossen.":["Ta commande est terminée.","Il tuo ordine è completato.","Your order is complete."],
 "Rabatt":["Remise","Sconto","Discount"],
+"mit Rabatt":["avec remise","con sconto","discounted"],
+"ohne Rabatt":["sans remise","senza sconto","no discount"],
 "Gesamt":["Total","Totale","Total"],
 "Lieferung":["livraison","consegna","delivery"],
 "Hilfe":["Aide","Aiuto","Help"],
@@ -2026,7 +2029,7 @@ async function myOrdLoad(){const box=$("mo-list");box.innerHTML='<p class="dash-
  if(!list.length){box.innerHTML='<p class="dash-empty">Noch keine Bestellungen auf diesem Gerät.</p>';return}
  const loc=LOCALE[lang]||"de-CH";
  box.innerHTML=list.map(o=>{const st=stOf(o),[lab,note]=MY_ST[st];const d=new Date(o.ts||0);
-  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:""}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}</li>`}).join("");
+  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:""}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}${o.disc?`<small class="dtag">${inDiscScope(o,i)?"mit Rabatt":"ohne Rabatt"}</small>`:""}</li>`}).join("");
   return `<div class="dash-o mo-o"><h4><span>${esc(d.toLocaleDateString(loc))}${o.nr?` · <span data-noi18n>${esc(o.nr)}</span>`:""}</span><span class="mo-st st-${st}">${esc(lab)}</span></h4><div class="mo-note">${esc(note)}</div><ul>${items}</ul>${o.disc?`<div>Rabatt: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div class="tot">Gesamt: <span class="gold" data-noi18n>${esc(String(o.total||"").replace(" + Lieferung"," + "+trS("Lieferung")))}</span></div></div>`}).join("")}
 $("m-myord").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");openLayer($("myord"));menuRet=true;myOrdLoad()},true);
 $("m-report").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");rpUpd();openLayer($("report"),$("rp-text"));menuRet=true},true);
@@ -2075,7 +2078,7 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
  const dq=norm(($("dash-q").value||"").trim());const dHit=o=>!dq||norm([o.nr,(o.nr||"").replace(/-/g,""),o.first,o.last,o.first+" "+o.last,o.mail,o.phone,o.street,o.extra,o.zip,o.city,o.zip+" "+o.city,o.country,o.msg,...(o.items||[]).map(i=>i.name)].join(" | ")).includes(dq);
  const shown=all.map((o,k)=>[o,k]).filter(([o])=>stOf(o)===view).filter(([o])=>dHit(o));if(dq)$("dash-sum").textContent=`${shown.length} von ${n} gefunden.`;if(dq&&!shown.length){box.innerHTML='<p class="dash-empty">Keine Bestellung passt zu deiner Suche.</p>';return}
  box.innerHTML=shown.map(([o,k])=>{if(ORD.edit&&ORD.edit.key===edKey(o))return edCard();const d=new Date(o.ts||0);const when=d.toLocaleDateString("de-CH",{timeZone:"Europe/Zurich"});
-  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:`<span class="rc none">ohne Ref.</span>`}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}, <span class="pr">${esc(fmtC(+i.price||0,o.cur))}</span></li>`}).join("");
+  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:`<span class="rc none">ohne Ref.</span>`}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}, <span class="pr">${esc(fmtC(+i.price||0,o.cur))}</span>${o.disc?`<small class="dtag">${inDiscScope(o,i)?"mit Rabatt":"ohne Rabatt"}</small>`:""}</li>`}).join("");
   const ship=o.shipCost==null?"Preis folgt":money(+o.shipCost,o.shipCur);const nItems=(o.items||[]).reduce((n,i)=>n+(+i.qty||0),0);
   return `<div class="dash-o${o.done?" done":""}"><h4><span>${esc(o.first)} ${esc(o.last)}${o.source==="kopiert"?'<span class="src-mark">per Nachricht</span>':""}</span><small>${esc(when)}</small></h4>${o.nr?`<div class="nr-tag">Rechnungsnr. <b data-noi18n>${esc(o.nr)}</b></div>`:""}
   ${o.edited?`<div class="meta ed-mark">Geändert am ${esc(fmtDT(o.edited))}</div>`:""}<div class="meta">${esc(o.mail)}${o.phone?" · "+esc(o.phone):""}${o.lang&&o.lang!=="de"?" · Sprache: "+esc(({fr:"Französisch",it:"Italienisch",en:"Englisch"})[o.lang]||o.lang):""}</div>
@@ -2100,8 +2103,8 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
  const tot=(+o.goods||0)-(+o.discAmt||0)+(shipCost||0),totT=shipCost==null&&sk!=="none"?(o.total||F(tot)):F(tot);
  const nm=(o.first||"").trim()||"zusammen",nrT=o.nr?" – Nr. "+o.nr:"";
  const addr=()=>{const a=[[o.first,o.last].filter(Boolean).join(" "),o.street||""];if(o.extra)a.push(o.extra);a.push(`${o.zip||""} ${o.city||""}`.trim());if(o.country&&o.country!=="Schweiz")a.push(o.country);return a.filter(Boolean)};
- const items=()=>{(o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}: ${F((+i.price||0)*(+i.qty||0))}`));
-  if(+o.discAmt)L.push(`Rabatt${o.disc?" "+pctTxt(o.disc):""}: − ${F(+o.discAmt)}`);
+ const items=()=>{(o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}: ${F((+i.price||0)*(+i.qty||0))}${itemDiscTag(o,i)}`));
+  if(+o.discAmt)L.push(`Rabatt${o.disc?" "+pctTxt(o.disc):""}${(DSCOPE[o.discOn]||DSCOPE.parf)[1]}: − ${F(+o.discAmt)}`);
   if(sk!=="none")L.push(`${({post:"Versand per Post",personal:"Persönliche Lieferung",underway:"Übergabe unterwegs",friend:"Übergabe unterwegs"})[sk]}: ${shipCost==null?"Preis folgt":shipCost===0?"gratis":F(shipCost)}`);
   L.push("—————————————",`Total: ${totT}`)};
  const head=t=>{L.push(`Hallo ${nm}`,"",t,"",`Bestellung vom ${d}`);if(o.nr)L.push(`Rechnungsnummer: ${o.nr}`);L.push("")};
@@ -2232,11 +2235,17 @@ function shipLine(o,ship){const ov=o.shipOv||(o.noShip?"none":"");if(!ov)return 
  if(ov==="none")return `Lieferung: <span class="pr">entfällt – persönlich übergeben</span>`;return `${SHIP_OV[ov][0]}: <span class="pr">${esc(fmtC(shipOvCost(o),o.cur))}</span>`}
 /* Rabatt nur auf Parfüms – Etuis bleiben zum vollen Preis */
 const isEtuiItem=i=>/^TCOV/i.test(i&&i.code||"")||/^Etui\b/i.test(i&&i.name||"");
-function discBase(o,g){if(!Array.isArray(o.items)||!o.items.length)return g;return Math.max(0,g-o.items.filter(isEtuiItem).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0),0))}
+/* Rabatt gilt für: "parf" = nur Düfte (Standard), "etui" = nur Etuis, "all" = Düfte + Etuis. Lieferung nie. */
+function inDiscScope(o,i){const sc=o.discOn||"parf",e=isEtuiItem(i);return sc==="all"||(sc==="etui"?e:!e)}
+function itemDiscTag(o,i){return o.disc?(inDiscScope(o,i)?" (mit Rabatt)":" (ohne Rabatt)"):""}
+const DSCOPE={parf:["Parfüms",""],etui:["Etuis"," auf Etuis"],all:["Alles"," auf Parfüms und Etuis"]};
+function discBase(o,g){const sc=o.discOn||"parf";if(sc==="all"||!Array.isArray(o.items)||!o.items.length)return sc==="etui"?0:g;
+ const et=o.items.filter(isEtuiItem).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0),0);return sc==="etui"?Math.min(g,et):Math.max(0,g-et)}
 function ordCalc(o){const cur=o.cur||"CHF",g=+o.goods||0,da=o.disc?r05(discBase(o,g)*o.disc/100,cur):0,ov=shipOvCost(o),s=ov!=null?ov:(o.shipCost==null?null:+o.shipCost);
  return {da,total:s==null?fmtC(g-da,cur)+" + Lieferung":fmtC(g-da+(ov!=null||(o.shipCur||cur)===cur?s:0),cur)}}
 function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.abs(d-50)<0.01,isQ=Math.abs(d-25)<0.01,own=d&&!isT&&!isH&&!isQ;const c=ordCalc(o);
- return `<div class="adj"><div class="adj-l">Rabatt auf die Parfüms <small style="opacity:.7">(Etuis ohne Rabatt)</small></div><div class="adj-chips">
+ return `<div class="adj"><div class="adj-l">Rabatt gilt für <small style="opacity:.7">(Lieferung nie)</small></div><div class="adj-chips">${Object.entries(DSCOPE).map(([v,[l]])=>`<button type="button" data-dscope="${v}" data-dsk="${k}"${(o.discOn||"parf")===v?' class="on"':""}>${l}</button>`).join("")}</div>
+ <div class="adj-l" style="margin-top:12px">Rabatt</div><div class="adj-chips">
  <button type="button" data-dk="${k}" data-dv="0"${!d?' class="on"':""}>Kein</button><button type="button" data-dk="${k}" data-dv="25"${isQ?' class="on"':""}>¼</button><button type="button" data-dk="${k}" data-dv="${100/3}"${isT?' class="on"':""}>⅓</button><button type="button" data-dk="${k}" data-dv="50"${isH?' class="on"':""}>½</button>
  <span class="adj-own${own?" on":""}"><input class="input" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="eigene" value="${own?esc(String(Math.round(d*100)/100)):""}" data-dk-in="${k}"><span>%</span><button type="button" data-dk-ok="${k}">OK</button></span></div>
  <div class="adj-l" style="margin-top:16px">Lieferung</div><div class="adj-chips adj-ship">${(()=>{const cur=o.shipOv||(o.noShip?"none":"post");const pc=o.shipCost==null?"–":fmtC(+o.shipCost,o.shipCur||o.cur);
@@ -2245,9 +2254,10 @@ function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.ab
  <div class="adj-sum">Zu bezahlen: <span class="gold">${esc(c.total)}</span>${c.da?` <small>(Rabatt − ${esc(fmtC(c.da,o.cur))})</small>`:""}</div></div>`}
 async function saveAdj(k,patch,msg){const o=ORD.list[k];if(!o||!ORD.db)return;const ref=ORD.db.doc("orders/"+o._doc);
  try{const cur=await ref.get();const list=(cur.data().list||[]).slice();const ix=list.findIndex(x=>x.ts===o.ts);if(ix<0)throw 0;const x={...list[ix],...patch};
-  if(!x.disc){delete x.disc;delete x.discAmt}if(!x.noShip)delete x.noShip;if(!x.shipOv)delete x.shipOv;const c=ordCalc(x);if(x.disc)x.discAmt=c.da;x.total=c.total;list[ix]=x;await ref.set({list});toast(msg)}catch(err){toast("Konnte nicht gespeichert werden.")}}
+  if(!x.disc){delete x.disc;delete x.discAmt}if(!x.discOn)delete x.discOn;if(!x.noShip)delete x.noShip;if(!x.shipOv)delete x.shipOv;const c=ordCalc(x);if(x.disc)x.discAmt=c.da;x.total=c.total;list[ix]=x;await ref.set({list});toast(msg)}catch(err){toast("Konnte nicht gespeichert werden.")}}
 $("dash-list").addEventListener("click",e=>{
  const t=e.target.closest("[data-adj]");if(t){const o=ORD.list[+t.dataset.adj];const key=edKey(o);ORD.adjOpen.has(key)?ORD.adjOpen.delete(key):ORD.adjOpen.add(key);renderDash();return}
+ const sc=e.target.closest("[data-dscope]");if(sc){const v=sc.dataset.dscope;saveAdj(+sc.dataset.dsk,{discOn:v==="parf"?null:v},"Rabatt gilt für: "+DSCOPE[v][0]);return}
  const b=e.target.closest("[data-dk]");if(b){const v=+b.dataset.dv;saveAdj(+b.dataset.dk,{disc:v},v?"Rabatt "+pctTxt(v)+" gespeichert":"Rabatt entfernt");return}
  const ok=e.target.closest("[data-dk-ok]");if(ok){const k=+ok.dataset.dkOk;const inp=document.querySelector(`[data-dk-in="${k}"]`);const v=Math.max(0,Math.min(100,parseFloat(String(inp.value).replace(",","."))||0));saveAdj(k,{disc:v},v?"Rabatt "+pctTxt(v)+" gespeichert":"Rabatt entfernt")}});
 $("dash-list").addEventListener("keydown",e=>{const inp=e.target.closest("[data-dk-in]");if(inp&&e.key==="Enter"){e.preventDefault();document.querySelector(`[data-dk-ok="${inp.dataset.dkIn}"]`).click()}});
