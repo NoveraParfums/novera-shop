@@ -1514,7 +1514,7 @@ const RES=new Set(Object.values(NEWIDX));let k=0;
 const NOIMG=new Set(["damen:Flourish","luxury:Sirocco"]);
 P.forEach(p=>{const key=p.cat+":"+p.name;if(NEWIDX[key]!=null)p.img=NEWIDX[key]+"-scene";else if(NOIMG.has(key))p.img="";else{while(RES.has(k))k++;p.img=(k++)+"-scene";}});
 const ETUIS=[["Etui Rot",10.5,"#8e2433","004"],["Etui Türkis",10.5,"#2a7f80","005"],["Etui Schwarz",10.5,"#2a2624","006"],["Etui Rosé",13,"#e3b8ae","014"],["Etui Creme",13,"#e6dccb","010"],["Etui Hellgrün",13,"#a9c7a0","012"],["Etui Lavendel",13,"#b1a3cf","011"],["Etui Taupe",13,"#9c8574","015"],["Etui Schwarz in Lederoptik",15,"#1d1b1a","009"],["Etui Bordeaux in Lederoptik",15,"#5e1a28","008"],["Etui Nachtblau",13,"#2a2f66","016"],["Etui Rosa-Braun",13,"#b77a6b","017"],["Etui Rot-Pink",13,"#d22a55","018"]];
-const NEW_ETUIS=["Etui Nachtblau","Etui Rosa-Braun","Etui Rot-Pink"];
+const NEW_ETUIS=["Etui Nachtblau","Etui Rosa-Braun","Etui Rot-Pink","Etui Rosé","Etui Taupe"];
 ETUIS.forEach(([n,p,t,c])=>P.push({id:P.length,cat:"etuis",name:n,ref:"",sizes:[["Stück",p]],isNew:NEW_ETUIS.includes(n),tone:t,img:"etui-"+c+"-scene"}));
 [["Baby Boy","#5f7894","045"],["Baby Girl","#a3707e","058"],["Baby Joy","#9c8648","059"]].forEach(([n,t,c])=>P.push({id:P.length,cat:"baby",name:n,ref:"",sizes:[["30 ml",29]],tone:t,img:"baby-"+c+"-scene"}));
 
