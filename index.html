@@ -306,6 +306,15 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .fav.pop svg{animation:favpop .35s}
 @keyframes favpop{40%{transform:scale(1.35)}}
 .pickwrap{position:relative}
+/* Breite Bildschirme (Laptop/PC): Bild links, Angaben rechts – kein riesiges Bild */
+@media (min-width:900px){
+ #pick{width:min(940px,calc(100vw - 48px));bottom:auto;max-height:calc(100vh - 32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-content:start;padding-top:30px}
+ html.dock #pick{width:min(940px,calc(100vw - 348px));left:calc(50% + 150px)}
+ #pick>*{grid-column:2}
+ #pick>.pickwrap{grid-column:1;grid-row:1/span 40;align-self:start;position:sticky;top:0}
+ #pick>.x{grid-column:2;grid-row:1;justify-self:end;float:none;margin:-14px -14px -30px 0}
+ #pick .pv{margin:0;height:auto;aspect-ratio:4/5;max-height:calc(100vh - 96px)}
+}
 #p-fav{top:12px;left:12px;right:auto}
 .drawer .grp .fn{display:inline-flex;align-items:center;gap:10px}
 .drawer #m-fav{max-height:2400px}
