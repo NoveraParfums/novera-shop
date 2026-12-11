@@ -1555,14 +1555,14 @@ $("news").innerHTML=news.map(p=>card(p,true)).join("");
  items.forEach(c=>track.appendChild(c));box.appendChild(track);
  const dots=document.createElement("div");dots.className="dots";box.after(dots);
  dots.innerHTML=items.map((_,i)=>`<button type="button" aria-label="Neuheit ${i+1}"></button>`).join("");
- const SEC_PER_CARD=3,WAIT=2500;
- let pos=0,step=1,setW=1,state="run",t0=0,last=null,from=0,vel=0,snapTo=0;
+ const WAIT=3200,SLIDE=650;
+ let pos=0,step=1,setW=1,state="hold",t0=0,last=null,from=0,vel=0,snapTo=0;
  const wrap=x=>((x%setW)+setW)%setW;
  const addClones=()=>{const need=Math.ceil((box.clientWidth+setW)/setW)+1;let sets=Math.round(track.children.length/n);
   while(sets<need){items.forEach(c=>{const k=c.cloneNode(true);k.removeAttribute("data-card");k.setAttribute("aria-hidden","true");k.querySelectorAll("button,a").forEach(b=>b.tabIndex=-1);track.appendChild(k)});sets++}
   try{favSync&&favSync()}catch(_){}};
  const measure=()=>{const c=track.children[0],g=parseFloat(getComputedStyle(track).columnGap)||0;step=c.getBoundingClientRect().width+g;setW=Math.max(1,step*n);addClones();pos=wrap(pos)};
- const draw=()=>{track.style.transform=`translate3d(${-pos}px,0,0)`;const a=Math.round(pos/step)%n;[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===a))};
+ const draw=()=>{track.style.transform=`translate3d(${-Math.round(pos)}px,0,0)`;const a=Math.round(pos/step)%n;[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===a))};
  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
  const go=(st,t)=>{state=st;t0=t;from=pos};
  const tick=t=>{const dt=last==null?0:Math.min(t-last,100);last=t;
@@ -1570,9 +1570,9 @@ $("news").innerHTML=news.map(p=>card(p,true)).join("");
    let modal=false;try{modal=!!openEl&&openEl.id!=="menu"}catch(_){}
    if(modal){if(state!=="modal"&&state!=="drag")state="modal"}
    else if(state==="modal")go("hold",t);
-   if(state==="run")pos=wrap(pos+dt/1000*step/SEC_PER_CARD);
+   if(state==="run"){snapTo=(Math.round(pos/step)+1)*step;go("snap",t)}
    else if(state==="glide"){pos=wrap(pos+vel*dt);vel*=Math.pow(.94,dt/16);if(Math.abs(vel)<.05){snapTo=Math.round(pos/step)*step;go("snap",t)}}
-   else if(state==="snap"){const k=Math.min(1,(t-t0)/280);pos=from+(snapTo-from)*ease(k);if(k>=1){pos=wrap(pos);go("hold",t)}}
+   else if(state==="snap"){const k=Math.min(1,(t-t0)/SLIDE);pos=from+(snapTo-from)*ease(k);if(k>=1){pos=wrap(Math.round(snapTo/step)*step);go("hold",t)}}
    else if(state==="hold"&&t-t0>=WAIT)state="run";
   }
   draw();requestAnimationFrame(tick)};
