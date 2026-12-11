@@ -120,6 +120,7 @@ table.prices td:last-child{color:var(--gold)}
 .season button[data-season="W"][aria-pressed="true"]{background:linear-gradient(135deg,#c9dceb,#8fb1cb);border-color:#c9dceb}
 .season button[aria-pressed="true"] b,.season button[aria-pressed="true"] span{color:var(--on-gold)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
+.cchips{margin-bottom:12px}
 .frow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .frow .chips{flex:0 1 auto}
 .frow .fgo{margin-left:auto;width:auto;flex:0 0 auto;min-width:170px;padding:11px 28px}
@@ -667,6 +668,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
       <button type="button" data-season="S" aria-pressed="false"><b>Sommer</b><span>Für warme Tage</span></button>
       <button type="button" data-season="W" aria-pressed="false"><b>Winter</b><span>Für kühle Tage</span></button>
     </div>
+    <div class="chips cchips" id="cchips" aria-label="Kategorie"></div>
     <div class="frow"><div class="chips" id="chips"></div><button class="btn fgo" type="button" id="fgo" hidden>Suchen</button></div>
     <div class="count" id="count">138 Parfüme</div>
     <div class="nothing" id="nothing" hidden>
@@ -1048,6 +1050,7 @@ const I18N={
 "Preis":["Prix","Prezzo","Price"],
 "Taschenetuis":["Étuis de poche","Astucci da borsetta","Pocket cases"],
 "Alle Düfte":["Tous les parfums","Tutti i profumi","All fragrances"],
+"Alle Kategorien":["Toutes les catégories","Tutte le categorie","All categories"],
 "Frisch":["Frais","Fresco","Fresh"],
 "Süss":["Sucré","Dolce","Sweet"],
 "Holzig":["Boisé","Legnoso","Woody"],
@@ -1598,6 +1601,8 @@ $("news").innerHTML=news.map(p=>card(p,true)).join("");
 document.addEventListener("contextmenu",e=>{if(e.target.closest(".visual,img"))e.preventDefault()});
 
 const PCATS=["herren","damen","unisex","luxury"];
+$("cchips").innerHTML=[["","Alle Kategorien"],...PCATS.map(c=>[c,LABEL[c]])].map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${k===""}">${l}</button>`).join("");
+$("cchips").onclick=e=>{const b=e.target.closest("button");if(!b)return;fCat=b.dataset.cat;document.querySelectorAll("#cchips button").forEach(x=>x.setAttribute("aria-pressed",x===b));applyFilter()};
 const SEC=[["herren","Herren","70 ml · 30 ml · 15 ml"],["damen","Damen","70 ml · 30 ml · 15 ml"],["unisex","Unisex","70 ml · 30 ml · 15 ml"],["luxury","Luxury","50 ml & 15 ml"],["etuis","Etuis","Taschenetuis"],["baby","Baby-Kollektion","30 ml"]];
 $("sections").innerHTML=SEC.map(([c,t,s])=>{
   let items=P.filter(p=>p.cat===c);
@@ -1608,7 +1613,7 @@ $("sections").innerHTML=SEC.map(([c,t,s])=>{
 
 /* ===== Filter ===== */
 const FAM=[["","Alle Düfte",""],["f","Frisch","var(--c-f)"],["s","Süss","var(--c-s)"],["h","Holzig","var(--c-h)"],["b","Blumig","var(--c-b)"],["w","Würzig","var(--c-w)"]];
-let fFam="",fSeason="",fText="";
+let fFam="",fSeason="",fText="",fCat="";
 $("chips").innerHTML=FAM.map(([k,l,c])=>`<button type="button" data-fam="${k}" aria-pressed="${k===""}" ${c?`style="--chip:${c}"`:""}>${l}</button>`).join("");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const ALIAS=[[/Rabanne/,"paco rabanne"],[/\(Dior\)/,"christian dior"],[/Ferragamo/,"salvatore ferragamo"],[/Mugler/,"thierry mugler"],[/Dolce&Gabbana/,"dolce & gabbana dolce gabbana d&g"],[/Profvmvm/,"profumum acqua di sale"],[/Bulgari/,"bvlgari"],[/Giorgio Armani/,"armani"],[/Kilian/,"by kilian"]];
@@ -1623,14 +1628,14 @@ function applyFilter(){
   let total=0;const per={};
   for(const c of PCATS){
     let n=0;
-    P.filter(p=>p.cat===c).forEach(p=>{const ok=match(p);n+=ok;document.querySelector(`#${c} [data-card="${p.id}"]`).hidden=!ok;});
-    $("n-"+c).textContent="/ "+n;$("e-"+c).hidden=n>0;per[c]=n;total+=n;
+    const off=!!fCat&&c!==fCat;P.filter(p=>p.cat===c).forEach(p=>{const ok=!off&&match(p);n+=ok;document.querySelector(`#${c} [data-card="${p.id}"]`).hidden=!ok;});
+    $("n-"+c).textContent="/ "+n;$("e-"+c).hidden=n>0;document.getElementById(c).hidden=off;per[c]=n;total+=n;
   }
   const word=total===1?"Parfüm":"Parfüme";
   $("count").textContent=total+" "+word+(fSeason==="S"?" für den Sommer":fSeason==="W"?" für den Winter":"");
   $("nothing").hidden=total>0;
   $("catgrid").innerHTML=PCATS.map(c=>`<a href="#${c}"><b>${LABEL[c]}</b><span>${per[c]}</span></a>`).join("");
-  $("fgo").hidden=!(fFam||fSeason||fText)||!total;$("fgo").dataset.to=PCATS.find(c=>per[c]>0)||"";
+  $("fgo").hidden=!(fFam||fSeason||fText||fCat)||!total;$("fgo").dataset.to=PCATS.find(c=>per[c]>0)||"";
 }
 function goResults(){const c=$("fgo").dataset.to;if(!c)return;if(document.activeElement)document.activeElement.blur();
  const el=document.getElementById(c);if(!el)return;scrollTo({top:el.getBoundingClientRect().top+scrollY-64,behavior:"smooth"})}
@@ -1640,7 +1645,7 @@ $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;fFam=b.da
 document.querySelectorAll(".season button").forEach(b=>b.onclick=()=>{const v=b.dataset.season;fSeason=fSeason===v?"":v;document.querySelectorAll(".season button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.season===fSeason));applyFilter();});
 $("finder-q").oninput=e=>{fText=norm(e.target.value.trim());applyFilter();};
 $("finder-q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}};
-$("reset").onclick=()=>{fFam="";fSeason="";fText="";$("finder-q").value="";document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fam===""));document.querySelectorAll(".season button").forEach(x=>x.setAttribute("aria-pressed","false"));applyFilter();};
+$("reset").onclick=()=>{fFam="";fSeason="";fText="";fCat="";document.querySelectorAll("#cchips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===""));$("finder-q").value="";document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fam===""));document.querySelectorAll(".season button").forEach(x=>x.setAttribute("aria-pressed","false"));applyFilter();};
 applyFilter();
 
 /* ===== Fenster ===== */
