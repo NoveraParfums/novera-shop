@@ -20,6 +20,26 @@ main>.tag::before{content:"❄ ";color:#c9dceb}main>.tag::after{content:" ❄";c
 @keyframes xs-fall{to{transform:translate3d(0,calc(100vh + 24px),0);transform:translate3d(0,calc(100lvh + 24px),0)}}
 @keyframes xs-sway{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(14px,0,0)}}
 </style>
+<style id="xmas-css2">
+.xmas-lights{position:relative;height:30px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 6px;overflow:hidden;pointer-events:none}
+.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:14px;border-bottom:1.5px solid rgba(196,152,108,.45);border-radius:0 0 50% 50%/0 0 100% 100%}
+.xmas-lights span{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 6px}
+.xmas-lights i{width:8px;height:12px;border-radius:50% 50% 45% 45%;margin-top:12px;position:relative;animation:xl-tw 2.4s ease-in-out infinite;will-change:opacity}
+.xmas-lights i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#5b4a38;border-radius:1px}
+.xmas-lights i:nth-child(4n+1){background:#e8414f;box-shadow:0 0 10px 2px rgba(232,65,79,.7)}
+.xmas-lights i:nth-child(4n+2){background:#f2c65a;box-shadow:0 0 10px 2px rgba(242,198,90,.7);animation-delay:.6s}
+.xmas-lights i:nth-child(4n+3){background:#4cc47a;box-shadow:0 0 10px 2px rgba(76,196,122,.7);animation-delay:1.2s}
+.xmas-lights i:nth-child(4n){background:#6fb4ff;box-shadow:0 0 10px 2px rgba(111,180,255,.7);animation-delay:1.8s}
+.xmas-lights i:nth-child(odd){margin-top:15px}
+@keyframes xl-tw{0%,100%{opacity:1}50%{opacity:.35}}
+#thanks.thanks .tk-ic{background:linear-gradient(135deg,#b3202f,#7a141e);color:#f3ede4;box-shadow:0 0 0 3px rgba(212,166,74,.5)}
+.xmas-tk{margin:-4px 0 18px;color:#e0b46a;font-size:15px}
+#thanks.thanks{border-color:#b3202f;box-shadow:0 0 0 1px rgba(212,166,74,.35),0 0 40px rgba(179,32,47,.25)}
+#thanks.thanks .ea-t{color:#f3ede4}
+.xmas-foot{text-align:center;color:var(--gold);font-family:var(--display);font-size:22px;margin:28px 0 6px}
+main h2::before{content:"❄ ";color:#c9dceb;font-size:.6em;vertical-align:.25em}
+#cart .xmas-hat{display:inline-block;margin-left:6px}
+</style>
 <!-- XMAS-END css -->
 </head>
 <body>
@@ -672,6 +692,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
 </header>
 
 <main class="wrap" id="top">
+<!-- XMAS-START lights --><div class="xmas-lights" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><!-- XMAS-END lights -->
   <div class="tag">Die Duftkollektion</div>
   <div class="brand">
     <a class="logo-img" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409"></a>
@@ -718,6 +739,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="wrap">
     <p class="fine"><strong style="color:var(--fg)">Hinweis zu den Duftreferenzen</strong><br>Alle Preise in CHF. Die genannten Markennamen zeigen nur, an welchen bekannten Duft unser Parfüm erinnert. Es sind keine Originalprodukte dieser Marken, und Novera steht in keiner Verbindung zu ihnen.<br><br><strong style="color:var(--fg)">Herkunft unserer Produkte</strong><br>Novera Parfums verkauft ausschliesslich Originalprodukte von Chogan (Parfüms der Marke Olfazeta).</p>
     <nav class="legal-nav" aria-label="Rechtliches"><a href="#" data-legal="imp">Impressum</a><a href="#" data-legal="ds">Datenschutz</a><a href="#" data-legal="agb">AGB</a></nav>
+    <!-- XMAS-START foot --><p class="xmas-foot">Frohe Festtage wünscht dir Novera ✦</p><!-- XMAS-END foot -->
     <div class="foot"><a class="logo-img foot-logo" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409" loading="lazy"></a><span class="fine">Die Duftkollektion · Dezember 2026</span></div>
   </div>
 </footer>
@@ -892,6 +914,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2 class="ea-t" id="thanks-t">Bestellung erfolgreich!</h2>
   <p class="ea-p" id="thanks-p">Danke! Deine Bestellung ist bei uns angekommen. Wir melden uns per E-Mail.</p>
+  <!-- XMAS-START thanks --><p class="xmas-tk">🎄 Frohe Weihnachten und viel Freude mit deinem Duft!</p><!-- XMAS-END thanks -->
   <button class="btn" type="button" data-close id="thanks-ok">Weiter einkaufen</button>
   <button class="btn2" type="button" id="thanks-copy">Bestellung kopieren</button>
 </div>
@@ -1021,6 +1044,8 @@ const I18N={
 "Die Duftkollektion":["La collection de parfums","La collezione di profumi","The fragrance collection"],
 "Die Duftkollektion · Dezember 2026":["La collection de parfums · décembre 2026","La collezione di profumi · dicembre 2026","The fragrance collection · December 2026"],
 "Frohe Weihnachten":["Joyeux Noël","Buon Natale","Merry Christmas"],
+"🎄 Frohe Weihnachten und viel Freude mit deinem Duft!":["🎄 Joyeux Noël et profite bien de ton parfum !","🎄 Buon Natale e goditi il tuo profumo!","🎄 Merry Christmas – enjoy your fragrance!"],
+"Frohe Festtage wünscht dir Novera ✦":["Novera te souhaite de joyeuses fêtes ✦","Novera ti augura buone feste ✦","Happy holidays from Novera ✦"],
 "Verschenke einen Duft – das perfekte Geschenk":["Offrez un parfum – le cadeau parfait","Regala un profumo – il regalo perfetto","Give a fragrance – the perfect gift"],
 "Neuheiten entdecken.":["Découvrir les nouveautés.","Scopri le novità.","Discover what's new."],
 "Neue Duftreferenzen aus der Kollektion.":["Nouvelles références olfactives de la collection.","Nuove referenze olfattive della collezione.","New fragrance references from the collection."],
