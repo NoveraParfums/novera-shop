@@ -106,9 +106,16 @@ table.prices td:last-child{color:var(--gold)}
 .quals li{border:1px solid var(--gold-dim);background:var(--surface2);padding:14px 16px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .quals b{color:var(--gold);font-weight:600;font-size:16px}
 .quals span{color:var(--muted);font-size:14px}
+@media (max-width:899px){.quals{grid-template-columns:repeat(2,minmax(0,1fr))}.quals li{padding:12px 12px}.quals b{font-size:15px}.quals span{font-size:13px}}
+@media (min-width:900px){.quals{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}}
 .pqual{border-left:2px solid var(--gold);padding:6px 0 6px 12px;margin:12px 0 0;font-size:14.5px;color:var(--fg)}
 .finder{border:1px solid var(--gold-dim);background:var(--surface);padding:26px clamp(18px,4vw,30px) 30px;display:grid;gap:20px;margin-top:8px}
 .finder .lbl{color:var(--gold);font-size:18px}
+.ftog{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;cursor:pointer}
+.ftog-r{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold-dim);padding:7px 12px}
+.ftog-r svg{width:18px;height:18px;transition:transform .25s}
+.ftog[aria-expanded="true"] .ftog-r svg{transform:rotate(180deg)}
+.fopts{display:grid;gap:20px}
 .field{width:100%;font-size:17px;padding:18px 20px;border:1px solid var(--gold-dim);background:var(--surface2);color:var(--fg);border-radius:0;-webkit-appearance:none;appearance:none}
 .field::placeholder{color:var(--muted)}
 .input::placeholder{color:rgba(243,237,228,.32);font-style:italic}
@@ -662,9 +669,10 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
     <p>Alle Grössen und Preise auf einen Blick. Die genannten Markendüfte dienen als Duftreferenz. Nicht jedes Parfüm, das du kennst, gibt es bei uns.</p>
     <ul class="quals"><li><b>Ohne Wasser</b><span>Nur Duft und Bio-Alkohol</span></li><li><b>Intensiver</b><span>Mehr Duft in jedem Sprühstoss</span></li><li><b>Länger haltbar</b><span>Bleibt länger auf der Haut</span></li><li><b>Original Chogan</b><span>Alle Produkte sind von Chogan</span></li></ul>
   </section>
-  <div class="finder">
-    <label class="lbl" for="finder-q">Deinen Duft finden</label>
-    <input class="field" id="finder-q" type="search" placeholder="Parfüm, Marke oder Nummer" autocomplete="off">
+  <div class="finder" id="finder">
+    <button type="button" class="ftog" id="ftog" aria-expanded="false" aria-controls="fopts"><span class="lbl">Deinen Duft finden</span><span class="ftog-r"><span>Filter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+    <input class="field" id="finder-q" type="search" placeholder="Parfüm, Marke oder Nummer" autocomplete="off" aria-label="Parfüm, Marke oder Nummer">
+    <div class="fopts" id="fopts" hidden>
     <div class="season">
       <button type="button" data-season="S" aria-pressed="false"><b>Sommer</b><span>Für warme Tage</span></button>
       <button type="button" data-season="W" aria-pressed="false"><b>Winter</b><span>Für kühle Tage</span></button>
@@ -672,6 +680,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
     <div class="chips cchips" id="cchips" aria-label="Kategorie"></div>
     <div class="frow"><div class="chips" id="chips"></div><div class="fbtns" id="fbtns" hidden><button class="btn fgo" type="button" id="fgo">Suchen</button><button class="btn-line fclr" type="button" id="fclr">Zurücksetzen</button></div></div>
     <div class="count" id="count">138 Parfüme</div>
+    </div>
     <div class="nothing" id="nothing" hidden>
       <p>Kein passender Duft gefunden. Versuche einen anderen Namen oder Filter.</p>
       <button class="btn-line" type="button" id="reset">Alle Parfüme anzeigen</button>
@@ -1051,7 +1060,7 @@ const I18N={
 "Preis":["Prix","Prezzo","Price"],
 "Taschenetuis":["Étuis de poche","Astucci da borsetta","Pocket cases"],
 "Alle Düfte":["Tous les parfums","Tutti i profumi","All fragrances"],
-"Zurücksetzen":["Réinitialiser","Reimposta","Reset"],
+"Filter":["Filtres","Filtri","Filters"],
 "Alle Kategorien":["Toutes les catégories","Tutte le categorie","All categories"],
 "Frisch":["Frais","Fresco","Fresh"],
 "Süss":["Sucré","Dolce","Sweet"],
@@ -1556,7 +1565,7 @@ function card(p,compact){
   const meta=(p.isNew?"Neu · ":"")+LABEL[p.cat];
   const btn=p.sizes.length>1?"Grösse & Menge wählen":"Menge wählen";
   let info;
-  if(compact) info=p.notes?`<div class="ref">${esc(p.notes)}</div>`:(p.sizes.length===1?`<div class="ref">${chf(p.sizes[0][1])}</div>`:"");
+  if(compact) info=p.ref?`<div class="ref">${esc(p.ref)}</div>`:p.notes?`<div class="ref">${esc(p.notes)}</div>`:(p.sizes.length===1?`<div class="ref">${chf(p.sizes[0][1])}</div>`:"");
   else info=(p.ref?`<div class="ref">${esc(p.ref)}</div>`:"")+(p.main?famHTML(p,"fam"):"")+priceTable(p);
   return `<article class="card" data-card="${p.id}" data-pid="${p.id}">${p.perfume||p.cat==="baby"||p.cat==="etuis"?`<button class="fav" type="button" data-fav="${p.id}" aria-pressed="false" aria-label="Auf die Merkliste"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`:""}${visual(p)}<div class="body"><div class="meta">${meta}</div><h3>${esc(p.name)}</h3>${info}<button class="pick" type="button" data-pid="${p.id}">${btn}</button></div></article>`;
 }
@@ -1643,6 +1652,7 @@ function goResults(){const c=$("fgo").dataset.to;if(!c)return;if(document.active
  const el=document.getElementById(c);if(!el)return;scrollTo({top:el.getBoundingClientRect().top+scrollY-64,behavior:"smooth"})}
 $("fgo").onclick=goResults;
 $("fclr").onclick=()=>$("reset").click();
+$("ftog").onclick=()=>{const o=$("fopts").hidden;$("fopts").hidden=!o;$("ftog").setAttribute("aria-expanded",String(o))};
 $("finder-q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilter();goResults()}});
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;fFam=b.dataset.fam;document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));applyFilter();};
 document.querySelectorAll(".season button").forEach(b=>b.onclick=()=>{const v=b.dataset.season;fSeason=fSeason===v?"":v;document.querySelectorAll(".season button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.season===fSeason));applyFilter();});
