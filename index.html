@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<!-- XMAS-START css -->
+<style id="xmas-css">
+.xmas-band{position:relative;margin:6px auto 26px;max-width:720px;text-align:center;padding:14px 18px 15px;border:1px solid rgba(196,152,108,.55);background:linear-gradient(135deg,rgba(122,20,30,.55),rgba(23,21,19,.9) 55%,rgba(28,60,40,.45));overflow:hidden}
+.xmas-band::before,.xmas-band::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#b3202f 0 8px,#f3ede4 8px 16px)}
+.xmas-band::before{left:0}.xmas-band::after{right:0}
+.xmas-band b{display:block;font-family:var(--display);font-size:clamp(22px,4.5vw,30px);font-weight:600;color:#f3ede4;line-height:1.15}
+.xmas-band span{display:block;margin-top:4px;color:var(--gold);font-size:14px;letter-spacing:.04em}
+.xmas-band i{font-style:normal;color:#e0b46a}
+.hero h1::after{content:" ✦";color:#d4a64a;font-size:.6em;vertical-align:.35em}
+main>.tag::before{content:"❄ ";color:#c9dceb}main>.tag::after{content:" ❄";color:#c9dceb}
+#xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:5;width:100vw;height:100vh}
+</style>
+<!-- XMAS-END css -->
 </head>
 <body>
 <title>Novera Parfums</title>
@@ -659,6 +672,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="brand">
     <a class="logo-img" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409"></a>
   </div>
+<!-- XMAS-START band --><div class="xmas-band"><b>Frohe Weihnachten</b><span>Verschenke einen Duft – das perfekte Geschenk</span></div><!-- XMAS-END band -->
 
   <section class="hero" id="neuheiten">
     <h1>Neuheiten entdecken.</h1>
@@ -1001,6 +1015,8 @@ const I18N={
 "Warenkorb":["Panier","Carrello","Cart"],
 "Die Duftkollektion":["La collection de parfums","La collezione di profumi","The fragrance collection"],
 "Die Duftkollektion · Dezember 2026":["La collection de parfums · décembre 2026","La collezione di profumi · dicembre 2026","The fragrance collection · December 2026"],
+"Frohe Weihnachten":["Joyeux Noël","Buon Natale","Merry Christmas"],
+"Verschenke einen Duft – das perfekte Geschenk":["Offrez un parfum – le cadeau parfait","Regala un profumo – il regalo perfetto","Give a fragrance – the perfect gift"],
 "Neuheiten entdecken.":["Découvrir les nouveautés.","Scopri le novità.","Discover what's new."],
 "Neue Duftreferenzen aus der Kollektion.":["Nouvelles références olfactives de la collection.","Nuove referenze olfattive della collezione.","New fragrance references from the collection."],
 "Direkt auswählen und deine Menge bestimmen.":["Choisis directement et indique la quantité.","Scegli direttamente e indica la quantità.","Choose directly and set your quantity."],
@@ -2563,5 +2579,11 @@ $("cb-ok").onclick=()=>{const p={...SEL.pend},o=SEL.orig;SEL.done=true;
 })();
 </script>
 
+<!-- XMAS-START js --><canvas id="xmas-snow" aria-hidden="true"></canvas>
+<script>(function(){var c=document.getElementById('xmas-snow');if(!c)return;var x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2),F=[];
+function sz(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}sz();addEventListener('resize',sz);
+var n=W<700?28:55;for(var i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,v:.25+Math.random()*.6,s:Math.random()*6.28});
+(function t(){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.s+=.01;f.x+=Math.sin(f.s)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+x.globalAlpha=.35+f.r/6;x.fillStyle='#f3ede4';x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()}requestAnimationFrame(t)})()})();</script><!-- XMAS-END js -->
 </body>
 </html>
