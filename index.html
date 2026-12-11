@@ -2230,10 +2230,13 @@ const SHIP_OV={post:["Per Post",o=>CONFIG.postPrice[o.country]??10],personal:["P
 function shipOvCost(o){if(o.shipOv&&SHIP_OV[o.shipOv])return SHIP_OV[o.shipOv][1](o);if(o.noShip)return 0;return null}
 function shipLine(o,ship){const ov=o.shipOv||(o.noShip?"none":"");if(!ov)return `${esc(o.ship)}: <span class="pr">${esc(ship)}</span>`;
  if(ov==="none")return `Lieferung: <span class="pr">entfällt – persönlich übergeben</span>`;return `${SHIP_OV[ov][0]}: <span class="pr">${esc(fmtC(shipOvCost(o),o.cur))}</span>`}
-function ordCalc(o){const cur=o.cur||"CHF",g=+o.goods||0,da=o.disc?r05(g*o.disc/100,cur):0,ov=shipOvCost(o),s=ov!=null?ov:(o.shipCost==null?null:+o.shipCost);
+/* Rabatt nur auf Parfüms – Etuis bleiben zum vollen Preis */
+const isEtuiItem=i=>/^TCOV/i.test(i&&i.code||"")||/^Etui\b/i.test(i&&i.name||"");
+function discBase(o,g){if(!Array.isArray(o.items)||!o.items.length)return g;return Math.max(0,g-o.items.filter(isEtuiItem).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0),0))}
+function ordCalc(o){const cur=o.cur||"CHF",g=+o.goods||0,da=o.disc?r05(discBase(o,g)*o.disc/100,cur):0,ov=shipOvCost(o),s=ov!=null?ov:(o.shipCost==null?null:+o.shipCost);
  return {da,total:s==null?fmtC(g-da,cur)+" + Lieferung":fmtC(g-da+(ov!=null||(o.shipCur||cur)===cur?s:0),cur)}}
 function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.abs(d-50)<0.01,isQ=Math.abs(d-25)<0.01,own=d&&!isT&&!isH&&!isQ;const c=ordCalc(o);
- return `<div class="adj"><div class="adj-l">Rabatt auf die Parfüms</div><div class="adj-chips">
+ return `<div class="adj"><div class="adj-l">Rabatt auf die Parfüms <small style="opacity:.7">(Etuis ohne Rabatt)</small></div><div class="adj-chips">
  <button type="button" data-dk="${k}" data-dv="0"${!d?' class="on"':""}>Kein</button><button type="button" data-dk="${k}" data-dv="25"${isQ?' class="on"':""}>¼</button><button type="button" data-dk="${k}" data-dv="${100/3}"${isT?' class="on"':""}>⅓</button><button type="button" data-dk="${k}" data-dv="50"${isH?' class="on"':""}>½</button>
  <span class="adj-own${own?" on":""}"><input class="input" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="eigene" value="${own?esc(String(Math.round(d*100)/100)):""}" data-dk-in="${k}"><span>%</span><button type="button" data-dk-ok="${k}">OK</button></span></div>
  <div class="adj-l" style="margin-top:16px">Lieferung</div><div class="adj-chips adj-ship">${(()=>{const cur=o.shipOv||(o.noShip?"none":"post");const pc=o.shipCost==null?"–":fmtC(+o.shipCost,o.shipCur||o.cur);
@@ -2287,7 +2290,7 @@ function edPrice(p,si,cur){let v=+p.sizes[si][1];const lux=p.cat==="luxury"&&p.s
 function edStart(o){const d=JSON.parse(JSON.stringify(o));delete d._doc;delete d._i;d.items=(d.items||[]).map(i=>({...i,code:i.code||itemCode(i)}));
  if(d.shipCost==null)d.shipCost="";ORD.edit={key:edKey(o),doc:o._doc,ts:o.ts,d};renderDash()}
 function edSum(d){const g=d.items.reduce((s,i)=>s+(+i.price||0)*(+i.qty||0),0);const s=d.shipCost===""||d.shipCost==null?null:+d.shipCost;
- const da=d.disc?r05(g*d.disc/100,d.cur):0,ov=shipOvCost(d),sx=ov!=null?ov:s;return {g,s,da,total:sx==null?fmtC(g-da,d.cur)+" + Lieferung":fmtC(g-da+sx,d.cur)}}
+ const da=d.disc?r05(discBase(d,g)*d.disc/100,d.cur):0,ov=shipOvCost(d),sx=ov!=null?ov:s;return {g,s,da,total:sx==null?fmtC(g-da,d.cur)+" + Lieferung":fmtC(g-da+sx,d.cur)}}
 function edCard(){const d=ORD.edit.d,cur=d.cur||"CHF";const f=(k,l,t="text")=>`<label class="ed-f"><span>${l}</span><input class="input" type="${t}" data-ef="${k}" value="${esc(d[k]==null?"":String(d[k]))}"></label>`;
  const items=d.items.map((i,n)=>{const p=edProd(i);const sz=p?`<select class="input" data-ei="size" data-n="${n}">${p.sizes.map(([z],k)=>`<option value="${k}"${z===i.size?" selected":""}>${esc(z)}</option>`).join("")}</select>`:`<span class="ed-sz">${esc(i.size)}</span>`;
   return `<div class="ed-it"><div class="ed-in"><span class="rc">${esc(i.code||"–")}</span><b>${esc(i.name)}</b>${i.ref?` <small>(${esc(i.ref)})</small>`:""}</div>
