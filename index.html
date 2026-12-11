@@ -916,6 +916,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <p class="ea-p" id="thanks-p">Danke! Deine Bestellung ist bei uns angekommen. Wir melden uns per E-Mail.</p>
   <!-- XMAS-START thanks --><p class="xmas-tk">🎄 Frohe Weihnachten und viel Freude mit deinem Duft!</p><!-- XMAS-END thanks -->
   <button class="btn" type="button" data-close id="thanks-ok">Weiter einkaufen</button>
+  <button class="btn2" type="button" id="thanks-hist">Mein Bestellverlauf</button>
   <button class="btn2" type="button" id="thanks-copy">Bestellung kopieren</button>
 </div>
 <!-- Bestellung kopieren (wenn Speichern nicht moeglich) -->
@@ -1242,6 +1243,7 @@ const I18N={
 "Kopieren nicht möglich":["Copie impossible","Copia non riuscita","Copying not possible"],
 "Problem melden":["Signaler un problème","Segnala un problema","Report a problem"],
 "Meine Bestellungen":["Mes commandes","I miei ordini","My orders"],
+"Mein Bestellverlauf":["Mon historique de commandes","La mia cronologia ordini","My order history"],
 "Dein Verlauf":["Ton historique","La tua cronologia","Your history"],
 "Hier siehst du die Bestellungen, die du auf diesem Gerät gemacht hast.":["Tu vois ici les commandes passées sur cet appareil.","Qui vedi gli ordini effettuati su questo dispositivo.","Here you can see the orders you placed on this device."],
 "Wird geladen …":["Chargement …","Caricamento …","Loading …"],
@@ -2116,6 +2118,7 @@ let lastOrderText="";
 function copyText(t,btn,label){const ok=()=>{btn.classList.add("done");btn.textContent=trS(label);toast(trS("Bestellung kopiert"))};
  const fb=()=>{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand("copy")}catch(e){}ta.remove();r?ok():toast(trS("Kopieren nicht möglich"))};
  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+$("thanks-hist").addEventListener("click",()=>$("m-myord").click());
 $("thanks-copy").addEventListener("click",()=>copyText(lastOrderText,$("thanks-copy"),"✓ Kopiert"));
 /* Problem melden: per WhatsApp oder E-Mail-App (direktes Senden ist auf claude.ai gesperrt) */
 const RP={imgs:[]};
