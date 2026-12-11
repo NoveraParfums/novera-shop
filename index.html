@@ -4,43 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<!-- XMAS-START css -->
-<style id="xmas-css">
-.xmas-band{position:relative;margin:6px auto 26px;max-width:720px;text-align:center;padding:14px 18px 15px;border:1px solid rgba(196,152,108,.55);background:linear-gradient(135deg,rgba(122,20,30,.55),rgba(23,21,19,.9) 55%,rgba(28,60,40,.45));overflow:hidden}
-.xmas-band::before,.xmas-band::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#b3202f 0 8px,#f3ede4 8px 16px)}
-.xmas-band::before{left:0}.xmas-band::after{right:0}
-.xmas-band b{display:block;font-family:var(--display);font-size:clamp(22px,4.5vw,30px);font-weight:600;color:#f3ede4;line-height:1.15}
-.xmas-band span{display:block;margin-top:4px;color:var(--gold);font-size:14px;letter-spacing:.04em}
-.xmas-band i{font-style:normal;color:#e0b46a}
-.hero h1::after{content:" ✦";color:#d4a64a;font-size:.6em;vertical-align:.35em}
-main>.tag::before{content:"❄ ";color:#c9dceb}main>.tag::after{content:" ❄";color:#c9dceb}
-#xmas-snow{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:5;overflow:hidden;contain:strict}
-#xmas-snow i{position:absolute;top:-12px;animation:xs-fall linear infinite;will-change:transform}
-#xmas-snow b{display:block;border-radius:50%;background:#f3ede4;animation:xs-sway ease-in-out infinite alternate;will-change:transform}
-@keyframes xs-fall{to{transform:translate3d(0,calc(100vh + 24px),0);transform:translate3d(0,calc(100lvh + 24px),0)}}
-@keyframes xs-sway{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(14px,0,0)}}
-</style>
-<style id="xmas-css2">
-.xmas-lights{position:relative;height:30px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 6px;overflow:hidden;pointer-events:none}
-.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:14px;border-bottom:1.5px solid rgba(196,152,108,.45);border-radius:0 0 50% 50%/0 0 100% 100%}
-.xmas-lights span{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 6px}
-.xmas-lights i{width:8px;height:12px;border-radius:50% 50% 45% 45%;margin-top:12px;position:relative;animation:xl-tw 2.4s ease-in-out infinite;will-change:opacity}
-.xmas-lights i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#5b4a38;border-radius:1px}
-.xmas-lights i:nth-child(4n+1){background:#e8414f;box-shadow:0 0 10px 2px rgba(232,65,79,.7)}
-.xmas-lights i:nth-child(4n+2){background:#f2c65a;box-shadow:0 0 10px 2px rgba(242,198,90,.7);animation-delay:.6s}
-.xmas-lights i:nth-child(4n+3){background:#4cc47a;box-shadow:0 0 10px 2px rgba(76,196,122,.7);animation-delay:1.2s}
-.xmas-lights i:nth-child(4n){background:#6fb4ff;box-shadow:0 0 10px 2px rgba(111,180,255,.7);animation-delay:1.8s}
-.xmas-lights i:nth-child(odd){margin-top:15px}
-@keyframes xl-tw{0%,100%{opacity:1}50%{opacity:.35}}
-#thanks.thanks .tk-ic{background:linear-gradient(135deg,#b3202f,#7a141e);color:#f3ede4;box-shadow:0 0 0 3px rgba(212,166,74,.5)}
-.xmas-tk{margin:-4px 0 18px;color:#e0b46a;font-size:15px}
-#thanks.thanks{border-color:#b3202f;box-shadow:0 0 0 1px rgba(212,166,74,.35),0 0 40px rgba(179,32,47,.25)}
+<!-- NEWYEAR-START css -->
+<style id="ny-css">
+.ny-band{position:relative;margin:6px auto 26px;max-width:720px;text-align:center;padding:14px 18px 15px;border:1px solid rgba(212,175,110,.7);background:linear-gradient(135deg,rgba(212,175,110,.28),rgba(23,21,19,.92) 50%,rgba(230,215,185,.18));overflow:hidden}
+.ny-band::before,.ny-band::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#f6e3b4,#b8893e,#f6e3b4)}
+.ny-band::before{left:0}.ny-band::after{right:0}
+.ny-band b{display:block;font-family:var(--display);font-size:clamp(22px,4.5vw,30px);font-weight:600;line-height:1.15;background:linear-gradient(90deg,#c9a45c,#f6e3b4 45%,#c9a45c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ny-band span{display:block;margin-top:4px;color:#e9dcc3;font-size:14px;letter-spacing:.04em}
+.hero h1::after{content:" ✦";color:#e6c77a;font-size:.6em;vertical-align:.35em}
+main>.tag::before{content:"✦ ";color:#e6c77a}main>.tag::after{content:" ✦";color:#e6c77a}
+main h2::before{content:"✦ ";color:#e6c77a;font-size:.6em;vertical-align:.25em}
+#ny-glitter{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:5;overflow:hidden;contain:strict}
+#ny-glitter i{position:absolute;top:-14px;animation:ny-fall linear infinite;will-change:transform}
+#ny-glitter b{display:block;animation:ny-spin ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes ny-fall{to{transform:translate3d(0,calc(100vh + 28px),0);transform:translate3d(0,calc(100lvh + 28px),0)}}
+@keyframes ny-spin{from{transform:translate3d(-10px,0,0) rotate(0);opacity:1}to{transform:translate3d(10px,0,0) rotate(200deg);opacity:.45}}
+.ny-fw{position:relative;height:74px;margin:0 0 4px;overflow:hidden;pointer-events:none}
+.ny-fw>span{position:absolute;width:0;height:0}
+.ny-fw>span>i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 0 6px 1px currentColor;opacity:0;animation:ny-burst 3.2s ease-out infinite}
+.ny-fw>span:nth-child(1){left:12%;top:34px;color:#f2d38a}
+.ny-fw>span:nth-child(2){left:32%;top:26px;color:#e9e4da}
+.ny-fw>span:nth-child(3){left:52%;top:38px;color:#e6b98f}
+.ny-fw>span:nth-child(4){left:72%;top:28px;color:#f2d38a}
+.ny-fw>span:nth-child(5){left:90%;top:36px;color:#e9e4da}
+.ny-fw>span:nth-child(2)>i{animation-delay:.9s}.ny-fw>span:nth-child(3)>i{animation-delay:1.7s}.ny-fw>span:nth-child(4)>i{animation-delay:.4s}.ny-fw>span:nth-child(5)>i{animation-delay:2.3s}
+@keyframes ny-burst{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.6)}8%{opacity:1}55%{opacity:.9;transform:rotate(var(--a)) translateY(-26px) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-32px) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.ny-fw>span>i,#ny-glitter b,#ny-glitter i{animation:none}#ny-glitter{display:none}}
+#thanks.thanks .tk-ic{background:linear-gradient(135deg,#f2d38a,#b8893e);color:#171513;box-shadow:0 0 0 3px rgba(242,211,138,.35)}
+#thanks.thanks{border-color:#c9a45c;box-shadow:0 0 0 1px rgba(242,211,138,.35),0 0 40px rgba(201,164,92,.25)}
 #thanks.thanks .ea-t{color:#f3ede4}
-.xmas-foot{text-align:center;color:var(--gold);font-family:var(--display);font-size:22px;margin:28px 0 6px}
-main h2::before{content:"❄ ";color:#c9dceb;font-size:.6em;vertical-align:.25em}
-#cart .xmas-hat{display:inline-block;margin-left:6px}
+.ny-tk{margin:-4px 0 18px;color:#e6c77a;font-size:15px}
+.ny-foot{text-align:center;color:var(--gold);font-family:var(--display);font-size:22px;margin:28px 0 6px}
 </style>
-<!-- XMAS-END css -->
+<!-- NEWYEAR-END css -->
 </head>
 <body>
 <title>Novera Parfums</title>
@@ -694,12 +690,12 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
 </header>
 
 <main class="wrap" id="top">
-<!-- XMAS-START lights --><div class="xmas-lights" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><!-- XMAS-END lights -->
+<!-- NEWYEAR-START lights --><div class="ny-fw" aria-hidden="true"><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span></div><!-- NEWYEAR-END lights -->
   <div class="tag">Die Duftkollektion</div>
   <div class="brand">
     <a class="logo-img" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409"></a>
   </div>
-<!-- XMAS-START band --><div class="xmas-band"><b>Frohe Weihnachten</b><span>Verschenke einen Duft – das perfekte Geschenk</span></div><!-- XMAS-END band -->
+<!-- NEWYEAR-START band --><div class="ny-band"><b>Frohes neues Jahr 2027</b><span>Starte mit einem neuen Duft ins neue Jahr</span></div><!-- NEWYEAR-END band -->
 
   <section class="hero" id="neuheiten">
     <h1>Neuheiten entdecken.</h1>
@@ -741,7 +737,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="wrap">
     <p class="fine"><strong style="color:var(--fg)">Hinweis zu den Duftreferenzen</strong><br>Alle Preise in CHF. Die genannten Markennamen zeigen nur, an welchen bekannten Duft unser Parfüm erinnert. Es sind keine Originalprodukte dieser Marken, und Novera steht in keiner Verbindung zu ihnen.<br><br><strong style="color:var(--fg)">Herkunft unserer Produkte</strong><br>Novera Parfums verkauft ausschliesslich Originalprodukte von Chogan (Parfüms der Marke Olfazeta).</p>
     <nav class="legal-nav" aria-label="Rechtliches"><a href="#" data-legal="imp">Impressum</a><a href="#" data-legal="ds">Datenschutz</a><a href="#" data-legal="agb">AGB</a></nav>
-    <!-- XMAS-START foot --><p class="xmas-foot">Novera Parfums wünscht dir frohe Festtage ✦</p><!-- XMAS-END foot -->
+    <!-- NEWYEAR-START foot --><p class="ny-foot">Novera Parfums wünscht dir ein gutes neues Jahr ✦</p><!-- NEWYEAR-END foot -->
     <div class="foot"><a class="logo-img foot-logo" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409" loading="lazy"></a><span class="fine">Die Duftkollektion · Dezember 2026</span></div>
   </div>
 </footer>
@@ -916,7 +912,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2 class="ea-t" id="thanks-t">Bestellung erfolgreich!</h2>
   <p class="ea-p" id="thanks-p">Danke! Deine Bestellung ist bei uns angekommen. Wir melden uns per E-Mail.</p>
-  <!-- XMAS-START thanks --><p class="xmas-tk">🎄 Frohe Weihnachten und viel Freude mit deinem Duft!</p><!-- XMAS-END thanks -->
+  <!-- NEWYEAR-START thanks --><p class="ny-tk">🥂 Ein gutes neues Jahr und viel Freude mit deinem Duft!</p><!-- NEWYEAR-END thanks -->
   <button class="btn" type="button" data-close id="thanks-ok">Weiter einkaufen</button>
   <button class="btn2" type="button" id="thanks-hist">Mein Bestellverlauf</button>
   <button class="btn2" type="button" id="thanks-copy">Bestellung kopieren</button>
@@ -1046,10 +1042,10 @@ const I18N={
 "Warenkorb":["Panier","Carrello","Cart"],
 "Die Duftkollektion":["La collection de parfums","La collezione di profumi","The fragrance collection"],
 "Die Duftkollektion · Dezember 2026":["La collection de parfums · décembre 2026","La collezione di profumi · dicembre 2026","The fragrance collection · December 2026"],
-"Frohe Weihnachten":["Joyeux Noël","Buon Natale","Merry Christmas"],
-"🎄 Frohe Weihnachten und viel Freude mit deinem Duft!":["🎄 Joyeux Noël et profite bien de ton parfum !","🎄 Buon Natale e goditi il tuo profumo!","🎄 Merry Christmas – enjoy your fragrance!"],
-"Novera Parfums wünscht dir frohe Festtage ✦":["Novera Parfums te souhaite de joyeuses fêtes ✦","Novera Parfums ti augura buone feste ✦","Happy holidays from Novera Parfums ✦"],
-"Verschenke einen Duft – das perfekte Geschenk":["Offrez un parfum – le cadeau parfait","Regala un profumo – il regalo perfetto","Give a fragrance – the perfect gift"],
+"Frohes neues Jahr 2027":["Bonne année 2027","Buon anno 2027","Happy New Year 2027"],
+"Starte mit einem neuen Duft ins neue Jahr":["Commence la nouvelle année avec un nouveau parfum","Inizia il nuovo anno con un nuovo profumo","Start the new year with a new fragrance"],
+"🥂 Ein gutes neues Jahr und viel Freude mit deinem Duft!":["🥂 Bonne année et profite bien de ton parfum !","🥂 Buon anno e goditi il tuo profumo!","🥂 Happy New Year – enjoy your fragrance!"],
+"Novera Parfums wünscht dir ein gutes neues Jahr ✦":["Novera Parfums te souhaite une bonne année ✦","Novera Parfums ti augura un felice anno nuovo ✦","Happy New Year from Novera Parfums ✦"],
 "Neuheiten entdecken.":["Découvrir les nouveautés.","Scopri le novità.","Discover what's new."],
 "Neue Duftreferenzen aus der Kollektion.":["Nouvelles références olfactives de la collection.","Nuove referenze olfattive della collezione.","New fragrance references from the collection."],
 "Direkt auswählen und deine Menge bestimmen.":["Choisis directement et indique la quantité.","Scegli direttamente e indica la quantità.","Choose directly and set your quantity."],
@@ -2642,10 +2638,10 @@ $("cb-ok").onclick=()=>{const p={...SEL.pend},o=SEL.orig;SEL.done=true;
 })();
 </script>
 
-<!-- XMAS-START js --><div id="xmas-snow" aria-hidden="true"></div>
-<script>(function(){var c=document.getElementById('xmas-snow');if(!c)return;var n=innerWidth<700?55:95,h='';
-for(var i=0;i<n;i++){var r=(1.5+Math.random()*3.5).toFixed(1),d=(9+Math.random()*12).toFixed(1),dl=(-Math.random()*20).toFixed(1),sw=(2.5+Math.random()*3).toFixed(1),o=(.45+Math.random()*.5).toFixed(2);
-h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+d+'s;animation-delay:'+dl+'s"><b style="width:'+r+'px;height:'+r+'px;opacity:'+o+';animation-duration:'+sw+'s"></b></i>'}
-c.innerHTML=h})();</script><!-- XMAS-END js -->
+<!-- NEWYEAR-START js --><div id="ny-glitter" aria-hidden="true"></div>
+<script>(function(){var c=document.getElementById('ny-glitter');if(!c)return;var n=innerWidth<700?40:70,h='',col=['#f2d38a','#e6c77a','#f6e3b4','#e9e4da','#d9a66b'];
+for(var i=0;i<n;i++){var r=(2+Math.random()*3).toFixed(1),q=Math.random()<.45,d=(10+Math.random()*12).toFixed(1),dl=(-Math.random()*22).toFixed(1),sw=(1.8+Math.random()*2.5).toFixed(1),o=(.55+Math.random()*.45).toFixed(2);
+h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+d+'s;animation-delay:'+dl+'s"><b style="width:'+(q?r*0.7:r)+'px;height:'+(q?r*1.8:r)+'px;border-radius:'+(q?'1px':'50%')+';background:'+col[i%5]+';opacity:'+o+';animation-duration:'+sw+'s"></b></i>'}
+c.innerHTML=h})();</script><!-- NEWYEAR-END js -->
 </body>
 </html>
