@@ -44,6 +44,9 @@ main h2::before{content:"❄ ";color:#c9dceb;font-size:.6em;vertical-align:.25em
 <!-- SALE-START config --><script>window.SALE={pct:25,name:"Weihnachtsaktion"};</script>
 <style>.sale-band{margin:-12px auto 26px;max-width:720px;text-align:center;padding:12px 16px;border:1px solid #c9a45c;background:linear-gradient(135deg,rgba(176,38,38,.35),rgba(23,21,19,.9));}.sale-band b{display:block;font-size:clamp(18px,4vw,22px);color:#f6e3b4}.sale-band span{display:block;font-size:13.5px;color:#e9dcc3;margin-top:3px}
 .old-p{opacity:.55;font-size:.88em;font-weight:400}.sale-p{color:#ff8a7a;font-weight:600}</style><!-- SALE-END config -->
+<style>.refby-box{margin-top:18px;padding:14px;border:1px dashed var(--gold,#c9a45c)}.refby-box .hint{margin:2px 0 8px}.dash-o .ref-line,.ref-row{padding:14px 16px;margin-bottom:10px;border:1px solid #c9a45c;background:rgba(201,164,92,.06)}.ref-top{display:flex;justify-content:space-between;gap:10px;color:#e6c77a;font-size:16.5px;font-weight:600}.ref-top b{font-weight:700}.ref-amt{white-space:nowrap;font-size:18px}.ref-sub{margin-top:6px;font-size:14px;color:var(--muted)}.ref-sub b{color:var(--muted);font-weight:600}.ref-sub b.ref-open{color:#e6c77a}.ref-sub small{opacity:.75}
+.ref-edb{margin-top:10px;background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:7px 14px;cursor:pointer}.ref-ed{margin-top:12px}.ref-ed .input{margin-bottom:8px}.ref-ed-b{display:flex;gap:8px}.ref-ed-b .btn,.ref-ed-b .btn2{flex:1;margin:0}.ref-reset{margin-top:10px;background:none;border:0;color:var(--gold,#c9a45c);text-decoration:underline;font:inherit;font-size:13.5px;cursor:pointer;padding:0;text-align:left}
+.ref-line{color:#e6c77a!important;font-weight:600;font-size:16.5px!important}.ref-line b{color:inherit;font-weight:700}.ref-cr{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin-top:10px;padding:10px 14px;min-height:46px;background:rgba(201,164,92,.08);border:1px solid #c9a45c;color:var(--gold,#c9a45c);font:inherit;font-size:15px;cursor:pointer;text-align:left}.ref-cr,.ref-cr small{color:#e6c77a}.ref-cr>span{font-size:16.5px;font-weight:600}.ref-cr small{font-size:14px!important}.ref-cr b{color:inherit}.ref-cr.on{border-color:#6fae84;color:#8fd0a5;background:rgba(111,174,132,.08)}.ref-cr small{opacity:.85;font-size:12.5px}</style>
 </head>
 <body>
 <title>Novera Parfums</title>
@@ -769,6 +772,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
         <li><a href="#dash" data-dash="ordered">Bereits bestellt <small id="m-n-ord"></small></a></li>
         <li><a href="#dash" data-dash="done">Abgeschlossene Bestellungen <small id="m-n-done"></small></a></li>
         <li><a href="#dash" data-dash="income">Einnahmen</a></li>
+        <li><a href="#dash" data-dash="refs">🎁 Empfehlungen <small id="m-n-refs"></small></a></li>
       </ul></li>
     <li><a href="#neuheiten">Neuheiten</a></li>
     <li><button class="grp" type="button" aria-expanded="false" aria-controls="m-parf">Parfüms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -865,6 +869,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
       <input type="hidden" id="o-country" name="Land" value="Schweiz">
       <label class="lab" for="o-phone">Telefonnummer für Rückfragen (optional)</label><input class="input" id="o-phone" name="Telefon" type="tel" autocomplete="tel">
       <label class="lab" for="o-msg">Mitteilung (optional)</label><textarea class="input" id="o-msg" name="Mitteilung"></textarea>
+      <div class="refby-box"><label class="lab" for="o-refby">🎁 Empfohlen von (optional)</label><p class="hint">Hat dir jemand Novera Parfums empfohlen? Schreib seinen Vor- und Nachnamen. Er bekommt CHF 5 Rabatt auf seine nächste Bestellung.</p><label class="lab" for="o-refby">Vorname</label><input class="input" id="o-refby" name="Empfohlen von Vorname" autocomplete="off" maxlength="30"><label class="lab" for="o-refby2">Nachname</label><input class="input" id="o-refby2" name="Empfohlen von Nachname" autocomplete="off" maxlength="30"><p class="fielderr" id="o-refby-msg" hidden>Bitte Vor- und Nachnamen schreiben.</p></div>
       <button class="btn" type="button" data-next="3" style="margin-top:22px">Weiter</button>
       <button class="btn2" type="button" data-go="1">Zurück</button>
       </div>
@@ -1059,6 +1064,11 @@ const I18N={
 "Die Duftkollektion · Dezember 2026":["La collection de parfums · décembre 2026","La collezione di profumi · dicembre 2026","The fragrance collection · December 2026"],
 "🎁 Weihnachtsaktion: 25 % auf alle Düfte":["🎁 Promo de Noël : −25 % sur tous les parfums","🎁 Promo di Natale: −25% su tutti i profumi","🎁 Christmas sale: 25% off all fragrances"],
 "Gilt bis Neujahr – Etuis ausgenommen":["Valable jusqu'au Nouvel An – étuis exclus","Valida fino a Capodanno – astucci esclusi","Valid until New Year – cases excluded"],
+"🎁 Empfohlen von (optional)":["🎁 Recommandé par (facultatif)","🎁 Consigliato da (facoltativo)","🎁 Referred by (optional)"],
+"Hat dir jemand Novera Parfums empfohlen? Schreib seinen Vor- und Nachnamen. Er bekommt CHF 5 Rabatt auf seine nächste Bestellung.":["Quelqu'un t'a recommandé Novera Parfums ? Écris son prénom et son nom. Il recevra CHF 5 de remise sur sa prochaine commande.","Qualcuno ti ha consigliato Novera Parfums? Scrivi nome e cognome. Riceverà CHF 5 di sconto sul suo prossimo ordine.","Did someone recommend Novera Parfums to you? Enter their first and last name. They get CHF 5 off their next order."],
+"Vorname":["Prénom","Nome","First name"],
+"Nachname":["Nom","Cognome","Last name"],
+"Bitte Vor- und Nachnamen schreiben.":["Merci d'écrire prénom et nom.","Scrivi nome e cognome.","Please enter first and last name."],
 "Frohe Weihnachten":["Joyeux Noël","Buon Natale","Merry Christmas"],
 "🎄 Frohe Weihnachten und viel Freude mit deinem Duft!":["🎄 Joyeux Noël et profite bien de ton parfum !","🎄 Buon Natale e goditi il tuo profumo!","🎄 Merry Christmas – enjoy your fragrance!"],
 "Novera Parfums wünscht dir frohe Festtage ✦":["Novera Parfums te souhaite de joyeuses fêtes ✦","Novera Parfums ti augura buone feste ✦","Happy holidays from Novera Parfums ✦"],
@@ -1935,7 +1945,7 @@ function orderText(){
   const v=id=>$(id).value.trim();
   const m=document.querySelector('input[name="ship"]:checked').value,s=shipCost(),g=goods();
   const lines=cart.map(l=>{const p=P[l.id];const [sz,pr]=p.sizes[l.s];const rc=codeOf(p,l.s);return `- ${rc?"["+rc+"] ":""}${l.q} × ${p.name}${p.ref?" ("+p.ref+")":""}, ${sz}, ${chf(pr)} = ${chf(pr*l.q)}`;}).join("\n");
-  return `Bestellung Novera Parfums\nDatum: ${new Date().toLocaleString("de-CH",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}\n\n${lines}\n\nWarenwert: ${chf(g)}${saleDisc()?"\n"+SALE.name+" −"+SALE.pct+" %: − "+chf(saleDisc()):""}\nLieferung: ${m==="post"?"Per Post":"Persönliche Lieferung"} (${s==null?"Preis folgt":money(s,shipCur())})\nGesamtbetrag: ${totalTxt(g-saleDisc(),s)}\nBezahlung: ${payTxt()}\n\nVorname: ${v("o-first")}\nNachname: ${v("o-last")}\nE-Mail: ${v("o-mail")}\nTelefon: ${v("o-phone")||"–"}\nStrasse: ${v("o-street")}\nAdresszusatz: ${v("o-extra")||"–"}\nPLZ / Ort: ${v("o-zip")} ${v("o-city")}\nLand: ${$("o-country").value}\nMitteilung: ${v("o-msg")||"–"}`;
+  return `Bestellung Novera Parfums\nDatum: ${new Date().toLocaleString("de-CH",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}\n\n${lines}\n\nWarenwert: ${chf(g)}${saleDisc()?"\n"+SALE.name+" −"+SALE.pct+" %: − "+chf(saleDisc()):""}\nLieferung: ${m==="post"?"Per Post":"Persönliche Lieferung"} (${s==null?"Preis folgt":money(s,shipCur())})\nGesamtbetrag: ${totalTxt(g-saleDisc(),s)}\nBezahlung: ${payTxt()}${refVal()?"\nEmpfohlen von: "+refVal():""}\n\nVorname: ${v("o-first")}\nNachname: ${v("o-last")}\nE-Mail: ${v("o-mail")}\nTelefon: ${v("o-phone")||"–"}\nStrasse: ${v("o-street")}\nAdresszusatz: ${v("o-extra")||"–"}\nPLZ / Ort: ${v("o-zip")} ${v("o-city")}\nLand: ${$("o-country").value}\nMitteilung: ${v("o-msg")||"–"}`;
 }
 function status(msg,ok){const s=$("o-status");s.textContent=msg;s.className="status "+(ok?"ok":"bad");}
 $("o-mailnote").textContent=CONFIG.orderEmail?"":"Die E-Mail-Adresse für Bestellungen wird noch eingetragen. Bestellen ist bald möglich.";
@@ -1946,7 +1956,12 @@ const zipRule=()=>$("o-country").value==="Deutschland"?[/^\d{5}$/,"Bitte eine 5-
 function markField(id){const bad=fieldBad(id),el=$(id);el.classList.toggle("bad",bad);el.classList.toggle("ok",!bad);el.dataset.checked=1;
  if(id==="o-mail")$("o-mail-msg").hidden=!bad||!el.value.trim();
  if(id==="o-zip"||id==="o-city")showMsg(id,bad?addrMsg(id)||(el.value.trim()?"":""):"");return !bad}
-function checkStep(n){const ids=STEPF[n]||[];let first=null;ids.forEach(id=>{if(!markField(id)&&!first)first=$(id)});
+const refNorm=v=>String(v||"").trim().replace(/\s+/g," ");const refShow=v=>refNorm(v).split(" ").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");const refKey=v=>refNorm(v).toLowerCase();
+const refVal=()=>refNorm($("o-refby").value+" "+$("o-refby2").value);
+function refBad(){const a=refNorm($("o-refby").value),b=refNorm($("o-refby2").value),ok2=w=>w.replace(/[.\-' ]/g,"").length>=2;
+ const ba=(a||b)&&!ok2(a),bb=(a||b)&&!ok2(b);$("o-refby-msg").hidden=!(ba||bb);$("o-refby").classList.toggle("bad",!!ba);$("o-refby2").classList.toggle("bad",!!bb);return !!(ba||bb)}
+["o-refby","o-refby2"].forEach(id=>{$(id).addEventListener("blur",()=>{if($("o-refby").value.trim()&&$("o-refby2").value.trim())refBad()});$(id).addEventListener("input",()=>{if(!$("o-refby-msg").hidden)refBad()})});
+function checkStep(n){if(n===2&&refBad()){$("o-refby").scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>$("o-refby").focus({preventScroll:true}),350);return false}const ids=STEPF[n]||[];let first=null;ids.forEach(id=>{if(!markField(id)&&!first)first=$(id)});
  if(first){first.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>first.focus({preventScroll:true}),350);return false}return true}
 function goStep(n){[1,2,3].forEach(k=>{$("step"+k).hidden=k!==n;$("st"+k).classList.toggle("on",k===n)});
  $("c-lines").hidden=$("c-sum").hidden=n!==1;$("o-status").textContent="";$("o-mailsug").hidden=true;document.querySelectorAll(".mailsug").forEach(b=>b.hidden=true);if(n===2)loadPlaces();
@@ -2187,7 +2202,7 @@ $("co-copy").addEventListener("click",()=>{const t=$("co-text").textContent,c=$(
  try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
 $("co-done").addEventListener("click",()=>{cart=[];save();renderCart();resetOrderForm();$("order").hidden=true;$("c-go").hidden=false;goStep(1);closeLayer()});
 function orderData(){const v=id=>$(id).value.trim();const m=document.querySelector('input[name="ship"]:checked').value,s=shipCost(),g=goods();
- return {ts:Date.now(),done:false,lang:lang,cur:CUR,first:v("o-first"),last:v("o-last"),mail:v("o-mail"),phone:v("o-phone"),zip:v("o-zip"),city:v("o-city"),street:v("o-street"),extra:v("o-extra"),country:$("o-country").value,msg:v("o-msg"),pay:payVal(),twint:payVal()==="twint"?telNorm(v("o-twint")):"",
+ return {ts:Date.now(),done:false,lang:lang,cur:CUR,first:v("o-first"),last:v("o-last"),mail:v("o-mail"),phone:v("o-phone"),zip:v("o-zip"),city:v("o-city"),street:v("o-street"),extra:v("o-extra"),country:$("o-country").value,msg:v("o-msg"),...(refVal()?{refBy:refVal()}:{}),pay:payVal(),twint:payVal()==="twint"?telNorm(v("o-twint")):"",
   items:cart.map(l=>{const p=P[l.id];const [sz,pr]=p.sizes[l.s];return {name:p.name,ref:p.ref||"",code:codeOf(p,l.s),size:sz,price:pr,qty:l.q}}),
   ship:m==="post"?"Per Post":"Persönliche Lieferung",shipCost:s,shipCur:shipCur(),goods:g,total:totalTxt(g-saleDisc(),s),...(saleDisc()?{disc:SALE.pct,discAmt:saleDisc(),sale:SALE.name}:{})}}
 async function saveOrder(){if(!ORD.db||!ORD.uid)return false;const ref=ORD.db.doc("orders/"+ORD.uid);
@@ -2208,7 +2223,8 @@ const ST_T={open:"Offene Bestellungen",ordered:"Bereits bestellt",done:"Abgeschl
 const ST_S={open:" offen.",ordered:" bestellt, warten auf Lieferung.",done:" abgeschlossen."};
 const ST_E={open:"Keine offenen Bestellungen.",ordered:"Keine Bestellungen in «Bereits bestellt». Tippe bei einer offenen Bestellung auf «Bestellt», sobald du sie beim Lieferanten bestellt hast.",done:"Noch keine abgeschlossenen Bestellungen. Tippe bei einer bestellten Bestellung auf «Übergeben», sobald der Kunde sie hat."};
 function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,ordered:0,done:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;updNew();
- const incV=ORD.view==="income";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(incV){renderIncome();return}
+ {const rk=new Set(all.filter(o=>o.refBy).map(o=>refKey(o.refBy)));$("m-n-refs").textContent=rk.size||"";}
+ const incV=ORD.view==="income"||ORD.view==="refs";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(ORD.view==="refs"){renderRefs();return}if(incV){renderIncome();return}
  const view=ST_T[ORD.view]?ORD.view:"open";$("dash-t").textContent=ST_T[view];
  const n=cnt[view];$("dash-sum").textContent=n?`${n} Bestellung${n>1?"en":""}`+ST_S[view]:"";
  const box=$("dash-list");if(!n){box.innerHTML=`<p class="dash-empty">${ST_E[view]}</p>`;return}
@@ -2223,6 +2239,8 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
   <ul>${items}</ul><div>${nItems>1?"Parfüms":"Parfüm"}: <span class="pr">${esc(fmtC(+o.goods||0,o.cur))}</span></div>${o.disc?`<div>Rabatt ${esc(pctTxt(o.disc))}: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div>${shipLine(o,ship)}</div><div class="tot">Gesamt: <span class="gold">${esc(o.total||"")}</span></div>
   ${o.pay?`<div class="meta" style="margin-top:6px">Bezahlung: <b>${o.pay==="twint"?"TWINT"+(o.twint?" · "+esc(o.twint):""):"PayPal"}</b></div>`:""}
   ${o.msg?`<div class="meta" style="margin-top:6px">Mitteilung: ${esc(o.msg)}</div>`:""}
+  ${o.refBy?`<div class="meta ref-line" style="margin-top:6px">🎁 Empfohlen von: <b>${esc(refShow(o.refBy))}</b></div>`:""}
+  ${(()=>{const c=refCred(o);if(!c.earned&&!+o.refCredit)return"";const on=+o.refCredit>0;if(!on&&(!c.avail||stOf(o)!=="open"))return c.earned?`<div class="meta ref-line" style="margin-top:6px">🎁 Hat ${c.names.length} ${c.names.length>1?"Freunde":"Freund"} gebracht – Guthaben aufgebraucht</div>`:"";return `<button class="ref-cr${on?" on":""}" type="button" data-refcr="${k}"><span>${on?"✓ Guthaben abgezogen: − "+esc(fmtC(+o.refCredit,o.cur)):"🎁 Guthaben CHF "+c.avail+" – jetzt abziehen"}</span><small>${on?"Nochmal drücken = rückgängig":"Hat gebracht: "+c.names.map(n=>"<b>"+esc(refShow(n))+"</b>").join(", ")}</small></button>`})()}
   <button class="mail-btn${ORD.mailOpen.has(edKey(o))?" on":""}" type="button" data-mail="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>E-Mail: ${({open:"Bestätigung + Zahlung",ordered:"Zahlung erhalten",done:"Versendet / übergeben"})[stOf(o)]}</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.mailOpen.has(edKey(o))?mailPanel(o,k):""}
   ${o.orderedAt?`<div class="meta st-date">Beim Lieferanten bestellt am ${esc(fmtDT(o.orderedAt))}</div>`:""}${o.done&&o.doneAt?`<div class="meta st-date">Übergeben am ${esc(fmtDT(o.doneAt))}</div>`:""}
   ${stOf(o)!=="open"?"":`<button class="adj-btn${ORD.adjOpen.has(edKey(o))?" on":""}" type="button" data-adj="${k}"><span>Rabatt &amp; Lieferung</span>${o.disc||o.noShip||o.shipOv?`<em>${[o.disc?"Rabatt "+esc(pctTxt(o.disc)):"",o.shipOv&&SHIP_OV[o.shipOv]?SHIP_OV[o.shipOv][0]+(o.shipOv==="none"?"":" "+fmtC(shipOvCost(o),o.cur)):(o.noShip?"ohne Lieferung":"")].filter(Boolean).join(" · ")}</em>`:""}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.adjOpen.has(edKey(o))?adjPanel(o,k):""}`}
@@ -2242,6 +2260,7 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
  const nm=(o.first||"").trim()||"zusammen",nrT=o.nr?" – Nr. "+o.nr:"";
  const addr=()=>{const a=[[o.first,o.last].filter(Boolean).join(" "),o.street||""];if(o.extra)a.push(o.extra);a.push(`${o.zip||""} ${o.city||""}`.trim());if(o.country&&o.country!=="Schweiz")a.push(o.country);return a.filter(Boolean)};
  const items=()=>{(o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}: ${F((+i.price||0)*(+i.qty||0))}${itemDiscTag(o,i)}`));
+  if(+o.refCredit)L.push(`Guthaben (Freund empfohlen): − ${F(+o.refCredit)}`);
   if(+o.discAmt)L.push(`Rabatt${o.disc?" "+pctTxt(o.disc):""}${(DSCOPE[o.discOn]||DSCOPE.parf)[1]}: − ${F(+o.discAmt)}`);
   if(sk!=="none")L.push(`${({post:"Versand per Post",personal:"Persönliche Lieferung",underway:"Übergabe unterwegs",friend:"Übergabe unterwegs"})[sk]}: ${shipCost==null?"Preis folgt":shipCost===0?"gratis":F(shipCost)}`);
   L.push("—————————————",`Total: ${totT}`)};
@@ -2305,13 +2324,23 @@ $("dash-list").addEventListener("click",async e=>{
   location.href=`mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(b)}`;return}
  const rs=e.target.closest("[data-mreset]");if(rs){delete ORD.mailEdit[mKey(ORD.list[+rs.dataset.mreset])];renderDash()}});
 /* Einnahmen: zaehlt ab «Bereits bestellt» (= bezahlt). Einkauf = 50 % vom Verkaufspreis. */
-function ordMoney(o){const g=+o.goods||0,da=+o.discAmt||0,ov=shipOvCost(o);
+function ordMoney(o){const g=+o.goods||0,da=(+o.discAmt||0)+(+o.refCredit||0),ov=shipOvCost(o);
  const shipIn=ov!=null?ov:(o.shipCost==null?0:+o.shipCost),post=0; /* Lieferung zaehlt ganz als Gewinn (Luca, 12.12.2026) */
  const cost=(o.items||[]).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0)*CONFIG.costRate,0);
  const isEt=i=>/^TCOV/i.test(String(i.code||""))||/^Etui/i.test(i.name||"");
  const parf=(o.items||[]).reduce((s,i)=>s+(isEt(i)?0:(+i.qty||0)),0),etuis=(o.items||[]).reduce((s,i)=>s+(isEt(i)?(+i.qty||0):0),0);
  const full=g-da-cost+(shipIn-post),koll=o.kollege&&full>0?r05(full/2,o.cur||"CHF"):0;
  return {cur:o.cur||"CHF",g,da,shipIn,post,fee:shipIn-post,cost,rev:g-da+shipIn,full,koll,profit:full-koll,parf,etuis}}
+function renderRefs(){const box=$("dash-list"),all=ORD.list||[];$("dash-t").textContent="🎁 Empfehlungen";$("dash-sum").textContent="";
+ const by={};all.filter(o=>o.refBy).sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(o=>{const k=refKey(o.refBy);(by[k]=by[k]||{name:refShow(o.refBy),friends:[]}).friends.push(o)});
+ if(!ORD.refAdj)refAdjLoad();
+ const rows=Object.entries(by).map(([k,r])=>{const mine=all.filter(x=>refKey((x.first||"")+" "+(x.last||""))===k);const earned=refEarned(k,r.friends.length),used=mine.reduce((a,x)=>a+(+x.refCredit||0),0);return {...r,k,earned,used,open:Math.max(0,earned-used),known:mine.length>0,manual:!!(ORD.refAdj&&ORD.refAdj[k]&&ORD.refAdj[k].amt!=null)}}).sort((a,b)=>b.earned-a.earned||a.name.localeCompare(b.name,"de"));
+ $("dash-sum").textContent=rows.length?rows.length+(rows.length>1?" Personen haben":" Person hat")+" weiterempfohlen.":"";
+ if(!rows.length){box.innerHTML=`<p class="hint">Noch niemand wurde als «Empfohlen von» eingetragen. Sobald ein Kunde beim Bestellen einen Namen einträgt, erscheint er hier.</p>`;return}
+ box.innerHTML=rows.map(r=>`<div class="ref-row"><div class="ref-top"><span><b>${esc(r.name)}</b> hat weiterempfohlen</span><span class="ref-amt">+ ${esc(fmtC(r.earned,"CHF"))}</span></div>
+ <div class="ref-sub">${r.friends.length} ${r.friends.length>1?"Freunde":"Freund"}: ${r.friends.map(o=>esc(refShow((o.first||"")+" "+(o.last||"")))+" <small>("+new Date(o.ts).toLocaleDateString("de-CH")+")</small>").join(", ")}</div>
+ <div class="ref-sub">${r.used?"Eingelöst: CHF "+r.used+" · ":""}<b class="${r.open?"ref-open":""}">Offen: CHF ${r.open}</b>${r.manual?" · <i>von Hand geändert</i>":""}${r.known?"":" · <i>hat selbst noch nie bestellt</i>"}</div>
+ ${ORD.refEd===r.k?`<div class="ref-ed"><label class="lab">Name (Vor- und Nachname)</label><input class="input" data-re-name value="${esc(r.name)}" maxlength="60"><label class="lab">Guthaben total (CHF)</label><input class="input" data-re-amt type="number" inputmode="decimal" min="0" step="5" value="${r.earned}"><div class="ref-ed-b"><button class="btn2" type="button" data-re-cancel>Abbrechen</button><button class="btn" type="button" data-re-save="${esc(r.k)}">Speichern</button></div>${r.manual?`<button class="ref-reset" type="button" data-re-reset="${esc(r.k)}">Guthaben wieder automatisch rechnen (CHF ${REF_CHF} pro Freund)</button>`:""}</div>`:`<button class="ref-edb" type="button" data-re="${esc(r.k)}">Bearbeiten</button>`}</div>`).join("")+`<p class="hint" style="margin-top:14px">Pro Freund CHF ${REF_CHF}. Das Guthaben ziehst du bei der nächsten Bestellung der Person mit dem Knopf «🎁 Guthaben … jetzt abziehen» ab.</p>`}
 function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnahmen";$("dash-sum").textContent="";
  const R=CONFIG.eurChf,toCHF=(v,c)=>c==="EUR"?v*R:v,FC=v=>esc(fmtC(r05(v,"CHF"),"CHF"));
  const paidAll=ORD.list.filter(o=>o.ordered||o.done).map(o=>({o,m:ordMoney(o),t:o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
@@ -2381,7 +2410,7 @@ function itemDiscTag(o,i){return o.disc?(inDiscScope(o,i)?" (mit Rabatt)":" (ohn
 const DSCOPE={parf:["Parfüms",""],etui:["Etuis"," auf Etuis"],all:["Alles"," auf Parfüms und Etuis"]};
 function discBase(o,g){const sc=o.discOn||"parf";if(sc==="all"||!Array.isArray(o.items)||!o.items.length)return sc==="etui"?0:g;
  const et=o.items.filter(isEtuiItem).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0),0);return sc==="etui"?Math.min(g,et):Math.max(0,g-et)}
-function ordCalc(o){const cur=o.cur||"CHF",g=+o.goods||0,da=o.disc?r05(discBase(o,g)*o.disc/100,cur):0,ov=shipOvCost(o),s=ov!=null?ov:(o.shipCost==null?null:+o.shipCost);
+function ordCalc(o){const cur=o.cur||"CHF",g=+o.goods||0,cr=+o.refCredit||0,da=(o.disc?r05(discBase(o,g)*o.disc/100,cur):0)+cr,ov=shipOvCost(o),s=ov!=null?ov:(o.shipCost==null?null:+o.shipCost);
  return {da,total:s==null?fmtC(g-da,cur)+" + Lieferung":fmtC(g-da+(ov!=null||(o.shipCur||cur)===cur?s:0),cur)}}
 function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.abs(d-50)<0.01,isQ=Math.abs(d-25)<0.01,own=d&&!isT&&!isH&&!isQ;const c=ordCalc(o);
  return `<div class="adj"><div class="adj-l">Rabatt gilt für <small style="opacity:.7">(Lieferung nie)</small></div><div class="adj-chips">${Object.entries(DSCOPE).map(([v,[l]])=>`<button type="button" data-dscope="${v}" data-dsk="${k}"${(o.discOn||"parf")===v?' class="on"':""}>${l}</button>`).join("")}</div>
@@ -2394,12 +2423,36 @@ function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.ab
  <div class="adj-sum">Zu bezahlen: <span class="gold">${esc(c.total)}</span>${c.da?` <small>(Rabatt − ${esc(fmtC(c.da,o.cur))})</small>`:""}</div></div>`}
 async function saveAdj(k,patch,msg){const o=ORD.list[k];if(!o||!ORD.db)return;const ref=ORD.db.doc("orders/"+o._doc);
  try{const cur=await ref.get();const list=(cur.data().list||[]).slice();const ix=list.findIndex(x=>x.ts===o.ts);if(ix<0)throw 0;const x={...list[ix],...patch};
-  if(!x.disc){delete x.disc;delete x.discAmt}if(!x.discOn)delete x.discOn;if(!x.noShip)delete x.noShip;if(!x.shipOv)delete x.shipOv;if(!x.kollege){delete x.kollege;delete x.kollegeName}if(!x.kollegeName)delete x.kollegeName;const c=ordCalc(x);if(x.disc)x.discAmt=c.da;x.total=c.total;list[ix]=x;await ref.set({list});toast(msg)}catch(err){toast("Konnte nicht gespeichert werden.")}}
+  if(!x.disc){delete x.disc;delete x.discAmt}if(!x.discOn)delete x.discOn;if(!x.noShip)delete x.noShip;if(!x.shipOv)delete x.shipOv;if(!x.kollege){delete x.kollege;delete x.kollegeName}if(!x.kollegeName)delete x.kollegeName;if(!x.refCredit)delete x.refCredit;const c=ordCalc(x);if(x.disc)x.discAmt=c.da-(+x.refCredit||0);x.total=c.total;list[ix]=x;await ref.set({list});toast(msg)}catch(err){toast("Konnte nicht gespeichert werden.")}}
 $("dash-list").addEventListener("click",e=>{
  const t=e.target.closest("[data-adj]");if(t){const o=ORD.list[+t.dataset.adj];const key=edKey(o);ORD.adjOpen.has(key)?ORD.adjOpen.delete(key):ORD.adjOpen.add(key);renderDash();return}
  const sc=e.target.closest("[data-dscope]");if(sc){const v=sc.dataset.dscope;saveAdj(+sc.dataset.dsk,{discOn:v==="parf"?null:v},"Rabatt gilt für: "+DSCOPE[v][0]);return}
  const b=e.target.closest("[data-dk]");if(b){const v=+b.dataset.dv;saveAdj(+b.dataset.dk,{disc:v},v?"Rabatt "+pctTxt(v)+" gespeichert":"Rabatt entfernt");return}
  const ok=e.target.closest("[data-dk-ok]");if(ok){const k=+ok.dataset.dkOk;const inp=document.querySelector(`[data-dk-in="${k}"]`);const v=Math.max(0,Math.min(100,parseFloat(String(inp.value).replace(",","."))||0));saveAdj(k,{disc:v},v?"Rabatt "+pctTxt(v)+" gespeichert":"Rabatt entfernt")}});
+$("dash-list").addEventListener("click",async e=>{if(ORD.view!=="refs")return;
+ const ed=e.target.closest("[data-re]");if(ed){ORD.refEd=ed.dataset.re;renderDash();return}
+ if(e.target.closest("[data-re-cancel]")){ORD.refEd=null;renderDash();return}
+ const rs=e.target.closest("[data-re-reset]");if(rs){const k=rs.dataset.reReset;if(ORD.refAdj)delete ORD.refAdj[k];try{await refAdjSave();toast("Guthaben wird wieder automatisch gerechnet")}catch(x){toast("Konnte nicht gespeichert werden.")}ORD.refEd=null;renderDash();return}
+ const sv=e.target.closest("[data-re-save]");if(!sv)return;const k=sv.dataset.reSave,box=sv.closest(".ref-ed");
+ const nm=refShow(box.querySelector("[data-re-name]").value),amt=Math.max(0,Math.round((parseFloat(String(box.querySelector("[data-re-amt]").value).replace(",","."))||0)*20)/20);
+ if(nm.split(" ").length<2){toast("Bitte Vor- und Nachnamen schreiben.");return}
+ const nk=refKey(nm),list=ORD.list||[],n=list.filter(o=>o.refBy&&refKey(o.refBy)===k).length;ORD.refAdj=ORD.refAdj||{};
+ if(nk!==k)delete ORD.refAdj[k];if(amt!==n*REF_CHF)ORD.refAdj[nk]={amt};else delete ORD.refAdj[nk];
+ try{await refAdjSave();if(nk!==k||list.some(o=>o.refBy&&refKey(o.refBy)===k&&o.refBy!==nm)){for(let i=0;i<list.length;i++){const o=list[i];if(o.refBy&&refKey(o.refBy)===k)await saveAdj(i,{refBy:nm},"Gespeichert")}}else toast("Gespeichert")}catch(x){toast("Konnte nicht gespeichert werden.")}
+ ORD.refEd=null;renderDash()});
+/* Freunde-Guthaben: CHF 5 pro gebrachtem Freund (Name = Vor- und Nachname, Gross/Klein egal) */
+const REF_CHF=5;
+function refCred(o){const me=refKey((o.first||"")+" "+(o.last||""));const all=ORD.list||[];
+ const names=all.filter(x=>x!==o&&x.refBy&&refKey(x.refBy)===me&&(x.ts||0)<(o.ts||0)).map(x=>((x.first||"")+" "+(x.last||"")).trim());
+ const used=all.filter(x=>x!==o&&refKey((x.first||"")+" "+(x.last||""))===me).reduce((a,x)=>a+(+x.refCredit||0),0);
+ const earned=refEarned(me,names.length);return {names,earned,avail:Math.max(0,earned-used)}}
+/* Von Hand geaenderte Guthaben (nur Inhaber), gespeichert in settings/refs */
+ORD.refAdj=null;
+function refEarned(k,n){const a=ORD.refAdj&&ORD.refAdj[k];return a&&a.amt!=null?+a.amt:n*REF_CHF}
+async function refAdjLoad(){if(!ORD.db||ORD.refAdj)return;try{const d=await ORD.db.doc("settings/refs").get();ORD.refAdj=(d.exists&&d.data()&&d.data().adj)||{}}catch(e){ORD.refAdj={}}renderDash()}
+async function refAdjSave(){await ORD.db.doc("settings/refs").set({adj:ORD.refAdj||{}})}
+$("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-refcr]");if(!b)return;const k=+b.dataset.refcr,o=ORD.list[k];if(!o)return;
+ if(+o.refCredit)saveAdj(k,{refCredit:0},"Guthaben wieder entfernt");else{const c=refCred(o);if(c.avail)saveAdj(k,{refCredit:c.avail},"Guthaben CHF "+c.avail+" abgezogen")}});
 $("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-koll]");if(!b)return;const o=ORD.list[+b.dataset.koll];if(!o)return;saveAdj(+b.dataset.koll,{kollege:!o.kollege},o.kollege?"Kollege entfernt":"🤝 Von Kollege – jetzt Namen eingeben")});
 /* Kollegen-Namen: gleiche Namen zusammenfassen (Gross/Klein, Leerzeichen egal) */
 const kollKey=n=>String(n||"").trim().replace(/\s+/g," ").toLowerCase();
