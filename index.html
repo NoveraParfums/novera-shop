@@ -41,6 +41,9 @@ main h2::before{content:"❄ ";color:#c9dceb;font-size:.6em;vertical-align:.25em
 #cart .xmas-hat{display:inline-block;margin-left:6px}
 </style>
 <!-- XMAS-END css -->
+<!-- SALE-START config --><script>window.SALE={pct:25,name:"Weihnachtsaktion"};</script>
+<style>.sale-band{margin:-12px auto 26px;max-width:720px;text-align:center;padding:12px 16px;border:1px solid #c9a45c;background:linear-gradient(135deg,rgba(176,38,38,.35),rgba(23,21,19,.9));}.sale-band b{display:block;font-size:clamp(18px,4vw,22px);color:#f6e3b4}.sale-band span{display:block;font-size:13.5px;color:#e9dcc3;margin-top:3px}
+.old-p{opacity:.55;font-size:.88em;font-weight:400}.sale-p{color:#ff8a7a;font-weight:600}</style><!-- SALE-END config -->
 </head>
 <body>
 <title>Novera Parfums</title>
@@ -706,6 +709,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
     <a class="logo-img" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409"></a>
   </div>
 <!-- XMAS-START band --><div class="xmas-band"><b>Frohe Weihnachten</b><span>Verschenke einen Duft – das perfekte Geschenk</span></div><!-- XMAS-END band -->
+<!-- SALE-START banner --><div class="sale-band"><b>🎁 Weihnachtsaktion: 25 % auf alle Düfte</b><span>Gilt bis Neujahr – Etuis ausgenommen</span></div><!-- SALE-END banner -->
 
   <section class="hero" id="neuheiten">
     <h1>Neuheiten entdecken.</h1>
@@ -889,6 +893,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
 
       <div class="total">
         <span class="k" id="t-goods">Warenwert: CHF 0.00</span>
+        <span class="k sale-p" id="t-sale" hidden></span>
         <span class="k" id="t-ship">Lieferkosten: CHF 10.00</span>
         <span class="v" id="t-total">Gesamtbetrag: CHF 0.00</span>
       </div>
@@ -1052,6 +1057,8 @@ const I18N={
 "Warenkorb":["Panier","Carrello","Cart"],
 "Die Duftkollektion":["La collection de parfums","La collezione di profumi","The fragrance collection"],
 "Die Duftkollektion · Dezember 2026":["La collection de parfums · décembre 2026","La collezione di profumi · dicembre 2026","The fragrance collection · December 2026"],
+"🎁 Weihnachtsaktion: 25 % auf alle Düfte":["🎁 Promo de Noël : −25 % sur tous les parfums","🎁 Promo di Natale: −25% su tutti i profumi","🎁 Christmas sale: 25% off all fragrances"],
+"Gilt bis Neujahr – Etuis ausgenommen":["Valable jusqu'au Nouvel An – étuis exclus","Valida fino a Capodanno – astucci esclusi","Valid until New Year – cases excluded"],
 "Frohe Weihnachten":["Joyeux Noël","Buon Natale","Merry Christmas"],
 "🎄 Frohe Weihnachten und viel Freude mit deinem Duft!":["🎄 Joyeux Noël et profite bien de ton parfum !","🎄 Buon Natale e goditi il tuo profumo!","🎄 Merry Christmas – enjoy your fragrance!"],
 "Novera Parfums wünscht dir frohe Festtage ✦":["Novera Parfums te souhaite de joyeuses fêtes ✦","Novera Parfums ti augura buone feste ✦","Happy holidays from Novera Parfums ✦"],
@@ -1353,6 +1360,7 @@ const I18P=[
  (m,n,s)=>n+(n==="1"?" parfum":" parfums")+(s?(s.includes("Sommer")?" pour l'été":" pour l'hiver"):""),
  (m,n,s)=>n+(n==="1"?" profumo":" profumi")+(s?(s.includes("Sommer")?" per l'estate":" per l'inverno"):""),
  (m,n,s)=>n+(n==="1"?" perfume":" perfumes")+(s?(s.includes("Sommer")?" for summer":" for winter"):"")]],
+[/^Weihnachtsaktion −(\d+) %: − (.+)$/,["Promo de Noël −$1 % : − $2","Promo di Natale −$1%: − $2","Christmas sale −$1%: − $2"]],
 [/^Warenwert: (.+)$/,["Valeur des articles : $1","Valore della merce: $1","Subtotal: $1"]],
 [/^Lieferkosten: Preis folgt$/,["Frais de livraison : prix à venir","Spese di consegna: prezzo in arrivo","Delivery: price to follow"]],
 [/^Lieferkosten: (.+)$/,["Frais de livraison : $1","Spese di consegna: $1","Delivery: $1"]],
@@ -1636,6 +1644,13 @@ const EUR_LUX={59:52,69:65};
 if(CUR==="EUR")P.forEach(p=>{p.sizes=p.sizes.map(([s,v])=>[s,(p.cat==="luxury"&&s==="50 ml"&&EUR_LUX[v])?EUR_LUX[v]:v])});
 const fmtC=(v,c)=>((c||"CHF")==="EUR"?"EUR ":"CHF ")+(+v).toFixed(2);
 const chf=(v,whole)=>(CUR==="EUR"?"EUR ":"CHF ")+(whole&&Number.isInteger(v)?String(v):v.toFixed(2));
+/* Aktion (Rabatt auf alle Duefte, Etuis nie). SALE wird nur im SALE-Block gesetzt; ohne Block = keine Aktion */
+var SALE=window.SALE||null;
+const saleOn=p=>!!(SALE&&p&&p.cat!=="etuis");
+const r05c=v=>CUR==="EUR"?Math.round(v*100)/100:Math.round(v*20)/20;
+const saleP=(p,v)=>saleOn(p)?r05c(v*(1-SALE.pct/100)):v;
+const priceH=(p,v,whole)=>saleOn(p)?`<s class="old-p">${chf(v,whole)}</s> <span class="sale-p">${chf(saleP(p,v),whole)}</span>`:chf(v,whole);
+const saleDisc=()=>SALE?r05c(cart.reduce((a,l)=>a+(saleOn(P[l.id])?P[l.id].sizes[l.s][1]*l.q:0),0)*SALE.pct/100):0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=id=>document.getElementById(id);
 function visual(p){
@@ -1645,15 +1660,15 @@ function visual(p){
   return `<div class="visual" style="--tone:${p.tone||TONE[p.cat]}" role="img" aria-label="${esc(alt)}"><div class="plinth"></div><div class="bottle"><i>${esc(p.name.toUpperCase())}</i></div></div>`;
 }
 function priceTable(p){
-  if(p.sizes.length===1) return `<div class="ref" style="color:var(--gold);font-size:15px">${p.cat==="baby"?"30 ml · ":""}${chf(p.sizes[0][1])}</div>`;
-  return `<table class="prices"><thead><tr><th>Grösse</th><th>Preis</th></tr></thead><tbody>${p.sizes.map(([s,v])=>`<tr><td>${s}</td><td>${chf(v,s==="50 ml")}</td></tr>`).join("")}</tbody></table>`;
+  if(p.sizes.length===1) return `<div class="ref" style="color:var(--gold);font-size:15px">${p.cat==="baby"?"30 ml · ":""}${priceH(p,p.sizes[0][1])}</div>`;
+  return `<table class="prices"><thead><tr><th>Grösse</th><th>Preis</th></tr></thead><tbody>${p.sizes.map(([s,v])=>`<tr><td>${s}</td><td>${priceH(p,v,s==="50 ml")}</td></tr>`).join("")}</tbody></table>`;
 }
 function famHTML(p,cls){if(!p.main)return"";const [l]=FAMTXT[p.main];return `<div class="${cls} fam-${p.main}">${l}</div>`;}
 function card(p,compact){
   const meta=(p.isNew?"Neu · ":"")+LABEL[p.cat];
   const btn=p.sizes.length>1?"Grösse & Menge wählen":"Menge wählen";
   let info;
-  if(compact) info=p.ref?`<div class="ref">${esc(p.ref)}</div>`:p.notes?`<div class="ref">${esc(p.notes)}</div>`:(p.sizes.length===1?`<div class="ref">${chf(p.sizes[0][1])}</div>`:"");
+  if(compact) info=p.ref?`<div class="ref">${esc(p.ref)}</div>`:p.notes?`<div class="ref">${esc(p.notes)}</div>`:(p.sizes.length===1?`<div class="ref">${priceH(p,p.sizes[0][1])}</div>`:"");
   else info=(p.ref?`<div class="ref">${esc(p.ref)}</div>`:"")+(p.main?famHTML(p,"fam"):"")+priceTable(p);
   return `<article class="card" data-card="${p.id}" data-pid="${p.id}">${p.perfume||p.cat==="baby"||p.cat==="etuis"?`<button class="fav" type="button" data-fav="${p.id}" aria-pressed="false" aria-label="Auf die Merkliste"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`:""}${visual(p)}<div class="body"><div class="meta">${meta}</div><h3>${esc(p.name)}</h3>${info}<button class="pick" type="button" data-pid="${p.id}">${btn}</button></div></article>`;
 }
@@ -1765,7 +1780,7 @@ function qtyVal(){const v=$("p-qty").value.trim();const n=Number(v);return /^\d+
 function updPick(){
   const q=qtyVal();const v=cur.sizes[+$("p-size").value][1];
   $("p-err").hidden=q!==null;$("p-qty").classList.toggle("bad",q===null);$("add").disabled=q===null;
-  $("p-total").textContent=chf(v*(q||1));
+  $("p-total").textContent=chf(saleP(cur,v)*(q||1));
   {const c=codeOf(cur,+$("p-size").value||0);$("p-code").hidden=!c;$("p-code").innerHTML=c?"Referenznummer: <b>"+esc(c)+"</b>":"";}
 }
 
@@ -1798,7 +1813,7 @@ function openPick(id){
   if(cur.main){$("p-fam").className="pfam fam-"+cur.main;$("p-fam").textContent=FAMTXT[cur.main][0];$("p-desc").textContent=FAMTXT[cur.main][1];}
   $("p-fam").hidden=$("p-desc").hidden=!cur.main;
   $("p-note").hidden=!cur.perfume;$("p-qual").hidden=!cur.perfume;$("p-note").textContent=(IMG[cur.img]||"").includes("olfazeta")?"Abgebildet ist der olfazeta-Flakon. Die Bildwelt zeigt den Charakter des Dufts.":(IMG[cur.img]?"Die Abbildung zeigt vorläufig die Duftreferenz, nicht den gelieferten Flakon.":"Das Produktbild für diesen Duft folgt.");
-  $("p-size").innerHTML=cur.sizes.map(([s,v],i)=>`<option value="${i}">${s==="Stück"?"Stückpreis":s} · ${chf(v)}</option>`).join("");
+  $("p-size").innerHTML=cur.sizes.map(([s,v],i)=>`<option value="${i}">${s==="Stück"?"Stückpreis":s} · ${chf(saleP(cur,v))}${saleOn(cur)?" (−"+SALE.pct+" %)":""}</option>`).join("");
   $("p-size-wrap").hidden=cur.sizes.length<2;
   {const one=cur.sizes.length===1,sz=cur.sizes[0][0];const t=one?(sz==="Stück"?(cur.cat==="etuis"?"Für den 15-ml-Nachfüllflakon":""):sz):"";$("p-size-one").hidden=!t;$("p-size-txt").textContent=t;$("p-size-one").querySelector(".lab").textContent=cur.cat==="etuis"?"Passend":"Flakongrösse";}
   $("p-qty").value=1;typeof stepSync==="function"&&stepSync($("p-qty").closest(".qstep"));updPick();renderSim();
@@ -1828,12 +1843,13 @@ function renderTotals(){updPost();
   const g=goods(),m=document.querySelector('input[name="ship"]:checked').value,s=shipCost();
   $("c-sum").textContent="Warenwert: "+chf(g);$("t-goods").textContent="Warenwert: "+chf(g);
   $("t-ship").textContent="Lieferkosten: "+(s==null?"Preis folgt":money(s,shipCur()));
-  $("t-total").textContent="Gesamtbetrag: "+totalTxt(g,s);
+  const da=saleDisc();$("t-sale").hidden=!da;if(da){$("t-sale").textContent=SALE.name+" −"+SALE.pct+" %: − "+chf(da);$("c-sum").textContent="Warenwert: "+chf(g-da)}
+  $("t-total").textContent="Gesamtbetrag: "+totalTxt(g-da,s);
 }
 function renderCart(){if(typeof favCartMarks==="function")setTimeout(favCartMarks,0);
   $("cart-n").textContent=cart.reduce((a,l)=>a+l.q,0);
   $("c-empty").hidden=cart.length>0;$("c-full").hidden=cart.length===0;
-  $("c-lines").innerHTML=cart.map((l,i)=>{const p=P[l.id];const [s,v]=p.sizes[l.s];return `<div class="line"><div class="th">${visual(p)}</div><div class="info"><div class="t">${esc(p.name)}</div><div class="s">${s==="Stück"?LABEL[p.cat]:s} · ${chf(v)} / Stück</div><div class="row"><div class="qstep"><button type="button" data-step="-1" aria-label="Weniger"${l.q<=1?" disabled":""}>−</button><input class="input" type="number" inputmode="numeric" min="1" max="99" value="${l.q}" data-q="${i}" aria-label="Stückzahl ${esc(p.name)}"><button type="button" data-step="1" aria-label="Mehr"${l.q>=99?" disabled":""}>+</button></div></div><div class="lt">${chf(v*l.q)}</div></div><button class="rmx" type="button" data-rm="${i}" aria-label="${esc(p.name)} entfernen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2a1.2 1.2 0 0 1 1.2-1.2h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6 7l.9 12.1a1.6 1.6 0 0 0 1.6 1.4h7a1.6 1.6 0 0 0 1.6-1.4L18 7"/><path d="M10 11v6M14 11v6"/></svg></button></div>`}).join("");
+  $("c-lines").innerHTML=cart.map((l,i)=>{const p=P[l.id];const [s,v]=p.sizes[l.s];return `<div class="line"><div class="th">${visual(p)}</div><div class="info"><div class="t">${esc(p.name)}</div><div class="s">${s==="Stück"?LABEL[p.cat]:s} · ${priceH(p,v)} / Stück</div><div class="row"><div class="qstep"><button type="button" data-step="-1" aria-label="Weniger"${l.q<=1?" disabled":""}>−</button><input class="input" type="number" inputmode="numeric" min="1" max="99" value="${l.q}" data-q="${i}" aria-label="Stückzahl ${esc(p.name)}"><button type="button" data-step="1" aria-label="Mehr"${l.q>=99?" disabled":""}>+</button></div></div><div class="lt">${chf(saleP(p,v)*l.q)}</div></div><button class="rmx" type="button" data-rm="${i}" aria-label="${esc(p.name)} entfernen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2a1.2 1.2 0 0 1 1.2-1.2h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6 7l.9 12.1a1.6 1.6 0 0 0 1.6 1.4h7a1.6 1.6 0 0 0 1.6-1.4L18 7"/><path d="M10 11v6M14 11v6"/></svg></button></div>`}).join("");
   renderTotals();
 }
 $("c-lines").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cart.splice(+b.dataset.rm,1);save();renderCart();});
@@ -1919,7 +1935,7 @@ function orderText(){
   const v=id=>$(id).value.trim();
   const m=document.querySelector('input[name="ship"]:checked').value,s=shipCost(),g=goods();
   const lines=cart.map(l=>{const p=P[l.id];const [sz,pr]=p.sizes[l.s];const rc=codeOf(p,l.s);return `- ${rc?"["+rc+"] ":""}${l.q} × ${p.name}${p.ref?" ("+p.ref+")":""}, ${sz}, ${chf(pr)} = ${chf(pr*l.q)}`;}).join("\n");
-  return `Bestellung Novera Parfums\nDatum: ${new Date().toLocaleString("de-CH",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}\n\n${lines}\n\nWarenwert: ${chf(g)}\nLieferung: ${m==="post"?"Per Post":"Persönliche Lieferung"} (${s==null?"Preis folgt":money(s,shipCur())})\nGesamtbetrag: ${totalTxt(g,s)}\nBezahlung: ${payTxt()}\n\nVorname: ${v("o-first")}\nNachname: ${v("o-last")}\nE-Mail: ${v("o-mail")}\nTelefon: ${v("o-phone")||"–"}\nStrasse: ${v("o-street")}\nAdresszusatz: ${v("o-extra")||"–"}\nPLZ / Ort: ${v("o-zip")} ${v("o-city")}\nLand: ${$("o-country").value}\nMitteilung: ${v("o-msg")||"–"}`;
+  return `Bestellung Novera Parfums\nDatum: ${new Date().toLocaleString("de-CH",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}\n\n${lines}\n\nWarenwert: ${chf(g)}${saleDisc()?"\n"+SALE.name+" −"+SALE.pct+" %: − "+chf(saleDisc()):""}\nLieferung: ${m==="post"?"Per Post":"Persönliche Lieferung"} (${s==null?"Preis folgt":money(s,shipCur())})\nGesamtbetrag: ${totalTxt(g-saleDisc(),s)}\nBezahlung: ${payTxt()}\n\nVorname: ${v("o-first")}\nNachname: ${v("o-last")}\nE-Mail: ${v("o-mail")}\nTelefon: ${v("o-phone")||"–"}\nStrasse: ${v("o-street")}\nAdresszusatz: ${v("o-extra")||"–"}\nPLZ / Ort: ${v("o-zip")} ${v("o-city")}\nLand: ${$("o-country").value}\nMitteilung: ${v("o-msg")||"–"}`;
 }
 function status(msg,ok){const s=$("o-status");s.textContent=msg;s.className="status "+(ok?"ok":"bad");}
 $("o-mailnote").textContent=CONFIG.orderEmail?"":"Die E-Mail-Adresse für Bestellungen wird noch eingetragen. Bestellen ist bald möglich.";
@@ -2173,7 +2189,7 @@ $("co-done").addEventListener("click",()=>{cart=[];save();renderCart();resetOrde
 function orderData(){const v=id=>$(id).value.trim();const m=document.querySelector('input[name="ship"]:checked').value,s=shipCost(),g=goods();
  return {ts:Date.now(),done:false,lang:lang,cur:CUR,first:v("o-first"),last:v("o-last"),mail:v("o-mail"),phone:v("o-phone"),zip:v("o-zip"),city:v("o-city"),street:v("o-street"),extra:v("o-extra"),country:$("o-country").value,msg:v("o-msg"),pay:payVal(),twint:payVal()==="twint"?telNorm(v("o-twint")):"",
   items:cart.map(l=>{const p=P[l.id];const [sz,pr]=p.sizes[l.s];return {name:p.name,ref:p.ref||"",code:codeOf(p,l.s),size:sz,price:pr,qty:l.q}}),
-  ship:m==="post"?"Per Post":"Persönliche Lieferung",shipCost:s,shipCur:shipCur(),goods:g,total:totalTxt(g,s)}}
+  ship:m==="post"?"Per Post":"Persönliche Lieferung",shipCost:s,shipCur:shipCur(),goods:g,total:totalTxt(g-saleDisc(),s),...(saleDisc()?{disc:SALE.pct,discAmt:saleDisc(),sale:SALE.name}:{})}}
 async function saveOrder(){if(!ORD.db||!ORD.uid)return false;const ref=ORD.db.doc("orders/"+ORD.uid);
  try{const cur=await ref.get();const list=cur.exists&&Array.isArray(cur.data().list)?cur.data().list.slice():[];list.push(orderData());await ref.set({list});return true}catch(err){return false}}
 ORD.view="open";
