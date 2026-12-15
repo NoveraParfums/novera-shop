@@ -2273,7 +2273,7 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
 const fmtDT=t=>new Date(t).toLocaleDateString("de-CH",{timeZone:"Europe/Zurich"});
 /* Bestaetigungs-E-Mail: passende Vorlage pro Bestellung, mit einem Klick kopieren */
 ORD.mailOpen=new Set();ORD.mailEdit={};ORD.mailKind={};
-const MAIL_K={open:["Bestätigung + Zahlung","open"],remind:["Zahlungserinnerung","remind"],unpaid:["Nicht bezahlt – nächster Termin","unpaid"],ordered:["Zahlung erhalten","ordered"],postponed:["Sammelbestellung verschoben","postponed"],delay:["Lieferung verzögert","delay"],done:["Versendet / übergeben","done"],cancel:["Storniert (Kundenwunsch)","cancel"],cancelsb:["Storniert (Sammelbestellung ausgefallen)","cancelsb"]};
+const MAIL_K={open:["Bestätigung + Zahlung","open"],remind:["Zahlungserinnerung","remind"],unpaid:["Nicht bezahlt – nächster Termin","unpaid"],ordered:["Zahlung erhalten","ordered"],postponed:["Sammelbestellung verschoben","postponed"],delay:["Lieferung verzögert","delay"],done:["Versendet / übergeben","done"],cancel:["Storniert (Kundenwunsch)","cancel"],cancelsb:["Storniert (Sammelbestellung ausgefallen)","cancelsb"],selfref:["Keine Gutschrift (sich selbst empfohlen)","selfref"]};
 const mailKind=o=>ORD.mailKind[edKey(o)]||({asked:"open",paid:"ordered"}[stOf(o)]||stOf(o));
 const STORNO_FEE=5; /* Bearbeitungsgebuehr bei Storno einer bereits bezahlten Bestellung (AGB 6); unbezahlt = gratis */
 function sbFor(o){const t=new Date(o.ts||Date.now());if(typeof sbAuto!=="function")return null;if(SB_NEXT&&new Date(SB_NEXT)>t)return new Date(SB_NEXT);return sbAuto(t)}
@@ -2332,6 +2332,9 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
   head("Deine Bestellung ist bestellt, aber die Lieferung von unserem Lieferanten verzögert sich leider etwas.");
   L.push("Betroffen:");(o.items||[]).forEach(i=>L.push(`${i.qty} × ${i.name}${i.size?", "+i.size:""}`));
   L.push("","Sobald die Ware bei uns ist, "+(sk==="post"?"schicken wir dein Paket sofort los.":"melden wir uns bei dir."),"","Entschuldige die Verzögerung und danke für deine Geduld!")}
+ else if(kind==="selfref"){subj="Gutschrift abgelehnt – Bestellung Novera Parfums"+nrT;
+  head("Deine Gutschrift wurde abgelehnt, weil du dich selbst empfohlen hast.");
+  L.push("Bei «Empfohlen von» steht dein eigener Name. Eine Gutschrift gibt es nur, wenn eine andere Person dich empfohlen hat.")}
  else if(kind==="cancelsb"){subj="Bestellung storniert – Novera Parfums"+nrT;
   head("Da die Sammelbestellung ausgefallen ist, haben wir deine Bestellung wie gewünscht storniert. Die Stornierung ist für dich kostenlos.");items();
   L.push("",isPaid(o)?`Den bezahlten Betrag von ${totT} erstatten wir dir vollständig zurück. Du bekommst ihn in den nächsten Tagen${o.pay==="paypal"?" über PayPal":o.pay==="twint"?" per TWINT":""}.`:"Da noch keine Zahlung eingegangen ist, musst du nichts weiter tun.","","Entschuldige die Umstände – wir freuen uns, wenn du ein anderes Mal wieder bei uns bestellst!")}
