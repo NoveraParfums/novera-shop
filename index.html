@@ -485,7 +485,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .mail-pp b{color:#c00000}
 #mo-list{display:grid;gap:12px}
 .mo-o h4 .mo-st{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid var(--line);padding:2px 8px}
-.mo-o .mo-st.st-open{color:var(--muted)}.mo-o .mo-st.st-ordered{color:var(--gold);border-color:currentColor}.mo-o .mo-st.st-done{color:var(--ok);border-color:currentColor}
+.mo-o .mo-st.st-open{color:var(--muted)}.mo-o .mo-st.st-asked{color:#e8b86a;border-color:currentColor}.mo-o .mo-st.st-paid{color:#9ccf8a;border-color:currentColor}.mo-o .mo-st.st-ordered{color:var(--gold);border-color:currentColor}.mo-o .mo-st.st-done{color:var(--ok);border-color:currentColor}
 .dtag{margin-left:8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);border:1px solid currentColor;padding:0 5px;white-space:nowrap}
 .mo-o .mo-note{color:var(--muted);font-size:13.5px;margin-top:2px}
 .dash-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
@@ -778,7 +778,9 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
     <li id="m-dash-li" hidden><button class="grp" type="button" aria-expanded="false" aria-controls="m-dashg"><span class="dl">Dashboard<span class="nb" id="m-new-dash" hidden></span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
       <ul class="sub" id="m-dashg" data-closed>
         <li><a href="#dash" data-dash="open">Offene Bestellungen <span class="fn"><span class="nb nb-neu" id="m-new-open" hidden data-noi18n>Neu</span><small id="m-n-open"></small></span></a></li>
-        <li><a href="#dash" data-dash="ordered">Bereits bestellt <small id="m-n-ord"></small></a></li>
+        <li><a href="#dash" data-dash="asked">Bezahlung angefragt <small id="m-n-ask"></small></a></li>
+        <li><a href="#dash" data-dash="paid">Bezahlt <small id="m-n-paid"></small></a></li>
+        <li><a href="#dash" data-dash="ordered">Bestellt <small id="m-n-ord"></small></a></li>
         <li><a href="#dash" data-dash="done">Abgeschlossene Bestellungen <small id="m-n-done"></small></a></li>
         <li><a href="#dash" data-dash="income">Einnahmen</a></li>
         <li><a href="#dash" data-dash="sb">📦 Sammelbestellung</a></li>
@@ -1289,6 +1291,10 @@ const I18N={
 "Noch keine Bestellungen auf diesem Gerät.":["Aucune commande sur cet appareil pour l’instant.","Ancora nessun ordine su questo dispositivo.","No orders on this device yet."],
 "Bestellungen konnten nicht geladen werden. Bitte später nochmals versuchen.":["Impossible de charger les commandes. Réessaie plus tard.","Impossibile caricare gli ordini. Riprova più tardi.","Orders could not be loaded. Please try again later."],
 "Eingegangen":["Reçue","Ricevuto","Received"],
+"Zahlung angefragt":["Paiement demandé","Pagamento richiesto","Payment requested"],
+"Bezahlt":["Payé","Pagato","Paid"],
+"Danke! Deine Zahlung ist bei uns angekommen.":["Merci ! Ton paiement est bien arrivé.","Grazie! Il tuo pagamento è arrivato.","Thank you! Your payment has arrived."],
+"Wir haben dir die Zahlungsanfrage geschickt.":["Nous t'avons envoyé la demande de paiement.","Ti abbiamo inviato la richiesta di pagamento.","We have sent you the payment request."],
 "Bestellt":["Commandée","Ordinato","Ordered"],
 "Abgeschlossen":["Terminée","Completato","Completed"],
 "Wir haben deine Bestellung erhalten.":["Nous avons bien reçu ta commande.","Abbiamo ricevuto il tuo ordine.","We have received your order."],
@@ -2188,7 +2194,7 @@ function rpUpd(){const ok=!!$("rp-text").value.trim()&&!!rpCat();const t=rpText(
 function rpThumbs(){$("rp-imgs").innerHTML=RP.imgs.map((u,i)=>`<div class="rp-th"><img src="${u}" alt=""><button type="button" data-rpdel="${i}" aria-label="Bild entfernen">×</button></div>`).join("");rpUpd()}
 function rpReset(){RP.imgs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});RP.imgs=[];$("rp-text").value="";$("rp-name").value="";$("rp-nr").value="";document.querySelectorAll("#rp-cats [data-rpc]").forEach(x=>x.setAttribute("aria-checked","false"));$("rp-err").hidden=true;rpThumbs()}
 /* Meine Bestellungen (Verlauf dieses Geraets) */
-const MY_ST={open:["Eingegangen","Wir haben deine Bestellung erhalten."],ordered:["Bestellt","Deine Parfüms sind bestellt und unterwegs zu uns."],done:["Abgeschlossen","Deine Bestellung ist abgeschlossen."]};
+const MY_ST={open:["Eingegangen","Wir haben deine Bestellung erhalten."],asked:["Zahlung angefragt","Wir haben dir die Zahlungsanfrage geschickt."],paid:["Bezahlt","Danke! Deine Zahlung ist bei uns angekommen."],ordered:["Bestellt","Deine Parfüms sind bestellt und unterwegs zu uns."],done:["Abgeschlossen","Deine Bestellung ist abgeschlossen."]};
 const LOCALE={de:"de-CH",fr:"fr-CH",it:"it-CH",en:"en-GB"};
 async function myOrdLoad(){const box=$("mo-list");box.innerHTML='<p class="dash-empty">Wird geladen …</p>';let list=[];
  try{if(ORD.db&&ORD.uid){const c=await ORD.db.doc("orders/"+ORD.uid).get();if(c.exists&&Array.isArray(c.data().list))list=c.data().list.slice()}}
@@ -2228,17 +2234,18 @@ const CODE_NEW={"068":"167M","368":"3167M","T068":"T167M","084":"168M","384":"31
 const NAME_NEW={"Glory|Aventus (Creed)":"Glory For Him","Glory|Aventus for Her (Creed)":"Glory For Her","Night Gem|Crystal Noir (Versace)":"Obsidian","Frozen Crest|Silver Mountain Water (Creed)":"Glacier","Scarlet Fire|Baccarat Rouge 540 (Maison Francis Kurkdjian)":"Scarlet"};
 const newCode=c=>CODE_NEW[c]||c;
 function itemCode(i){if(i.code)return newCode(i.code);const nn=NAME_NEW[i.name+"|"+(i.ref||"")];if(nn)i={...i,name:nn};const p=Object.values(P).find(p=>p.name===i.name&&(p.ref||"")===(i.ref||""));if(!p)return "";const k=p.sizes.findIndex(s=>s[0]===i.size);return k<0?"":codeOf(p,k)}
-const stOf=o=>o.done?"done":o.ordered?"ordered":"open";
+const stOf=o=>o.done?"done":o.ordered?"ordered":o.paid?"paid":o.asked?"asked":"open";
+const isPaid=o=>!!(o.paid||o.ordered||o.done);
 /* Neue Bestellungen: rote Markierung bei «Dashboard» und «Offene Bestellungen», bis «Offene Bestellungen» angetippt wird */
 function seenTs(){try{return +localStorage.getItem("novera-seen-open")||0}catch(e){return 0}}
 function updNew(){const seen=seenTs(),n=ORD.owner?ORD.list.filter(o=>stOf(o)==="open"&&(o.ts||0)>seen).length:0;
  const d=$("m-new-dash"),o=$("m-new-open");d.textContent=n;d.hidden=!n;o.hidden=!n;
  $("m-dash-li").querySelector(".grp").setAttribute("aria-label","Dashboard"+(n?`, ${n} neue Bestellung${n>1?"en":""}`:""))}
 function markOpenSeen(){const mx=ORD.list.reduce((m,o)=>Math.max(m,o.ts||0),seenTs());try{localStorage.setItem("novera-seen-open",String(mx))}catch(e){}updNew()}
-const ST_T={open:"Offene Bestellungen",ordered:"Bereits bestellt",done:"Abgeschlossene Bestellungen"};
-const ST_S={open:" offen.",ordered:" bestellt, warten auf Lieferung.",done:" abgeschlossen."};
-const ST_E={open:"Keine offenen Bestellungen.",ordered:"Keine Bestellungen in «Bereits bestellt». Tippe bei einer offenen Bestellung auf «Bestellt», sobald du sie beim Lieferanten bestellt hast.",done:"Noch keine abgeschlossenen Bestellungen. Tippe bei einer bestellten Bestellung auf «Übergeben», sobald der Kunde sie hat."};
-function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,ordered:0,done:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;updNew();
+const ST_T={open:"Offene Bestellungen",asked:"Bezahlung angefragt",paid:"Bezahlt",ordered:"Bestellt",done:"Abgeschlossene Bestellungen"};
+const ST_S={open:" offen.",asked:" – Bezahlung angefragt, warten auf Zahlung.",paid:" bezahlt, noch nicht beim Lieferanten bestellt.",ordered:" bestellt, warten auf Lieferung.",done:" abgeschlossen."};
+const ST_E={open:"Keine offenen Bestellungen.",asked:"Keine Bestellungen in «Bezahlung angefragt». Tippe bei einer offenen Bestellung auf «Bezahlung angefragt», sobald du die Zahlungsanfrage geschickt hast.",paid:"Keine Bestellungen in «Bezahlt». Tippe bei «Bezahlung angefragt» auf «Bezahlt», sobald das Geld da ist.",ordered:"Keine Bestellungen in «Bestellt». Tippe bei «Bezahlt» auf «Bestellt», sobald du sie beim Lieferanten bestellt hast.",done:"Noch keine abgeschlossenen Bestellungen. Tippe bei einer bestellten Bestellung auf «Übergeben», sobald der Kunde sie hat."};
+function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,asked:0,paid:0,ordered:0,done:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ask").textContent=cnt.asked||"";$("m-n-paid").textContent=cnt.paid||"";$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;updNew();
  {const rk=new Set(all.filter(o=>o.refBy).map(o=>refKey(o.refBy)));$("m-n-refs").textContent=rk.size||"";}
  const incV=ORD.view==="income"||ORD.view==="refs"||ORD.view==="sb";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(ORD.view==="refs"){renderRefs();return}if(ORD.view==="sb"){renderSb();return}if(incV){renderIncome();return}
  const view=ST_T[ORD.view]?ORD.view:"open";$("dash-t").textContent=ST_T[view];
@@ -2256,18 +2263,18 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
   ${o.pay?`<div class="meta" style="margin-top:6px">Bezahlung: <b>${o.pay==="twint"?"TWINT"+(o.twint?" · "+esc(o.twint):""):"PayPal"}</b></div>`:""}
   ${o.msg?`<div class="meta" style="margin-top:6px">Mitteilung: ${esc(o.msg)}</div>`:""}
   ${o.refBy?`<div class="meta ref-line" style="margin-top:6px">🎁 Empfohlen von: <b>${esc(refShow(o.refBy))}</b></div>`:""}
-  ${(()=>{const c=refCred(o);if(!c.earned&&!+o.refCredit)return"";const on=+o.refCredit>0;if(!on&&(!c.avail||stOf(o)!=="open"))return c.earned?`<div class="meta ref-line" style="margin-top:6px">🎁 Hat ${c.names.length} ${c.names.length>1?"Freunde":"Freund"} gebracht – Guthaben aufgebraucht</div>`:"";return `<button class="ref-cr${on?" on":""}" type="button" data-refcr="${k}"><span>${on?"✓ Guthaben abgezogen: − "+esc(fmtC(+o.refCredit,o.cur)):"🎁 Guthaben CHF "+c.avail+" – jetzt abziehen"}</span><small>${on?"Nochmal drücken = rückgängig":"Hat gebracht: "+c.names.map(n=>"<b>"+esc(refShow(n))+"</b>").join(", ")}</small></button>`})()}
+  ${(()=>{const c=refCred(o);if(!c.earned&&!+o.refCredit)return"";const on=+o.refCredit>0;if(!on&&(!c.avail||isPaid(o)))return c.earned?`<div class="meta ref-line" style="margin-top:6px">🎁 Hat ${c.names.length} ${c.names.length>1?"Freunde":"Freund"} gebracht – Guthaben aufgebraucht</div>`:"";return `<button class="ref-cr${on?" on":""}" type="button" data-refcr="${k}"><span>${on?"✓ Guthaben abgezogen: − "+esc(fmtC(+o.refCredit,o.cur)):"🎁 Guthaben CHF "+c.avail+" – jetzt abziehen"}</span><small>${on?"Nochmal drücken = rückgängig":"Hat gebracht: "+c.names.map(n=>"<b>"+esc(refShow(n))+"</b>").join(", ")}</small></button>`})()}
   <button class="mail-btn${ORD.mailOpen.has(edKey(o))?" on":""}" type="button" data-mail="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>E-Mail: ${({open:"Bestätigung + Zahlung",ordered:"Zahlung erhalten",done:"Versendet / übergeben"})[stOf(o)]}</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.mailOpen.has(edKey(o))?mailPanel(o,k):""}
   ${o.orderedAt?`<div class="meta st-date">Beim Lieferanten bestellt am ${esc(fmtDT(o.orderedAt))}</div>`:""}${o.done&&o.doneAt?`<div class="meta st-date">Übergeben am ${esc(fmtDT(o.doneAt))}</div>`:""}
-  ${stOf(o)!=="open"?"":`<button class="adj-btn${ORD.adjOpen.has(edKey(o))?" on":""}" type="button" data-adj="${k}"><span>Rabatt &amp; Lieferung</span>${o.disc||o.noShip||o.shipOv?`<em>${[o.disc?"Rabatt "+esc(pctTxt(o.disc)):"",o.shipOv&&SHIP_OV[o.shipOv]?SHIP_OV[o.shipOv][0]+(o.shipOv==="none"?"":" "+fmtC(shipOvCost(o),o.cur)):(o.noShip?"ohne Lieferung":"")].filter(Boolean).join(" · ")}</em>`:""}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.adjOpen.has(edKey(o))?adjPanel(o,k):""}`}
+  ${isPaid(o)?"":`<button class="adj-btn${ORD.adjOpen.has(edKey(o))?" on":""}" type="button" data-adj="${k}"><span>Rabatt &amp; Lieferung</span>${o.disc||o.noShip||o.shipOv?`<em>${[o.disc?"Rabatt "+esc(pctTxt(o.disc)):"",o.shipOv&&SHIP_OV[o.shipOv]?SHIP_OV[o.shipOv][0]+(o.shipOv==="none"?"":" "+fmtC(shipOvCost(o),o.cur)):(o.noShip?"ohne Lieferung":"")].filter(Boolean).join(" · ")}</em>`:""}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>${ORD.adjOpen.has(edKey(o))?adjPanel(o,k):""}`}
   <button class="koll-btn${o.kollege?" on":""}" type="button" data-koll="${k}" aria-pressed="${!!o.kollege}"><span>🤝 Von Kollege – Gewinn 50/50</span><small>${o.kollege?(m=>"Anteil "+(o.kollegeName?esc(o.kollegeName):"Kollege")+" "+esc(fmtC(m.koll,m.cur))+" · Nur intern")(ordMoney(o)):"Aus"}</small></button>${o.kollege?`<div class="koll-name"><input class="input" type="text" data-kn="${k}" value="${esc(o.kollegeName||"")}" placeholder="Name des Kollegen" maxlength="40" autocomplete="off" list="koll-names"><button class="btn2" type="button" data-kn-ok="${k}">Speichern</button></div>`:""}
-  <div class="st-flow">${stOf(o)==="open"?`<button class="st-btn" type="button" data-st="${k}" data-to="ordered">Bestellt – zu «Bereits bestellt»</button>`:stOf(o)==="ordered"?`<button class="st-btn" type="button" data-st="${k}" data-to="done">Übergeben – abschliessen</button><button class="st-back" type="button" data-st="${k}" data-to="open">↩ Zurück zu «Offen»</button>`:`<button class="st-back" type="button" data-st="${k}" data-to="ordered">↩ Zurück zu «Bereits bestellt»</button>`}</div>
+  <div class="st-flow">${{open:`<button class="st-btn" type="button" data-st="${k}" data-to="asked">Bezahlung angefragt – weiter</button>`,asked:`<button class="st-btn" type="button" data-st="${k}" data-to="paid">Bezahlt – weiter</button><button class="st-back" type="button" data-st="${k}" data-to="open">↩ Zurück zu «Offen»</button>`,paid:`<button class="st-btn" type="button" data-st="${k}" data-to="ordered">Beim Lieferanten bestellt – weiter</button><button class="st-back" type="button" data-st="${k}" data-to="asked">↩ Zurück zu «Bezahlung angefragt»</button>`,ordered:`<button class="st-btn" type="button" data-st="${k}" data-to="done">Übergeben – abschliessen</button><button class="st-back" type="button" data-st="${k}" data-to="paid">↩ Zurück zu «Bezahlt»</button>`,done:`<button class="st-back" type="button" data-st="${k}" data-to="ordered">↩ Zurück zu «Bestellt»</button>`}[stOf(o)]}</div>
   <div class="dash-foot">${o.done?"":`<button class="ed-btn" type="button" data-ed="${k}">Bearbeiten</button>`}<button class="rmx dash-del" type="button" data-del="${k}" aria-label="Bestellung löschen">×</button></div></div>`}).join("")}
 const fmtDT=t=>new Date(t).toLocaleDateString("de-CH",{timeZone:"Europe/Zurich"});
 /* Bestaetigungs-E-Mail: passende Vorlage pro Bestellung, mit einem Klick kopieren */
 ORD.mailOpen=new Set();ORD.mailEdit={};ORD.mailKind={};
 const MAIL_K={open:["Bestätigung + Zahlung","open"],remind:["Zahlungserinnerung","remind"],unpaid:["Nicht bezahlt – nächster Termin","unpaid"],ordered:["Zahlung erhalten","ordered"],postponed:["Sammelbestellung verschoben","postponed"],delay:["Lieferung verzögert","delay"],done:["Versendet / übergeben","done"],cancel:["Storniert (Kundenwunsch)","cancel"],cancelsb:["Storniert (Sammelbestellung ausgefallen)","cancelsb"]};
-const mailKind=o=>ORD.mailKind[edKey(o)]||stOf(o);
+const mailKind=o=>ORD.mailKind[edKey(o)]||({asked:"open",paid:"ordered"}[stOf(o)]||stOf(o));
 const STORNO_FEE=5; /* Bearbeitungsgebuehr bei Storno einer bereits bezahlten Bestellung (AGB 6); unbezahlt = gratis */
 function sbFor(o){const t=new Date(o.ts||Date.now());if(typeof sbAuto!=="function")return null;if(SB_NEXT&&new Date(SB_NEXT)>t)return new Date(SB_NEXT);return sbAuto(t)}
 function sbAfter(d){return typeof sbAuto==="function"?sbAuto(new Date(+d+6e4)):null}
@@ -2327,10 +2334,10 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
   L.push("","Sobald die Ware bei uns ist, "+(sk==="post"?"schicken wir dein Paket sofort los.":"melden wir uns bei dir."),"","Entschuldige die Verzögerung und danke für deine Geduld!")}
  else if(kind==="cancelsb"){subj="Bestellung storniert – Novera Parfums"+nrT;
   head("Da die Sammelbestellung ausgefallen ist, haben wir deine Bestellung wie gewünscht storniert. Die Stornierung ist für dich kostenlos.");items();
-  L.push("",stOf(o)!=="open"?`Den bezahlten Betrag von ${totT} erstatten wir dir vollständig zurück. Du bekommst ihn in den nächsten Tagen${o.pay==="paypal"?" über PayPal":o.pay==="twint"?" per TWINT":""}.`:"Da noch keine Zahlung eingegangen ist, musst du nichts weiter tun.","","Entschuldige die Umstände – wir freuen uns, wenn du ein anderes Mal wieder bei uns bestellst!")}
+  L.push("",isPaid(o)?`Den bezahlten Betrag von ${totT} erstatten wir dir vollständig zurück. Du bekommst ihn in den nächsten Tagen${o.pay==="paypal"?" über PayPal":o.pay==="twint"?" per TWINT":""}.`:"Da noch keine Zahlung eingegangen ist, musst du nichts weiter tun.","","Entschuldige die Umstände – wir freuen uns, wenn du ein anderes Mal wieder bei uns bestellst!")}
  else if(kind==="cancel"){subj="Bestellung storniert – Novera Parfums"+nrT;
   head("Wie gewünscht haben wir deine Bestellung storniert.");items();
-  L.push("",stOf(o)!=="open"?`Den bezahlten Betrag von ${totT} erstatten wir dir abzüglich CHF ${STORNO_FEE} Bearbeitungsgebühr (gemäss unseren AGB) zurück, also ${F(Math.max(0,tot-STORNO_FEE))}. Du bekommst ihn in den nächsten Tagen${o.pay==="paypal"?" über PayPal":o.pay==="twint"?" per TWINT":""}.`:"Da noch keine Zahlung eingegangen ist, musst du nichts weiter tun – die Stornierung ist kostenlos.","","Schade – vielleicht klappt es ja ein anderes Mal. Wir freuen uns, wenn du wieder vorbeischaust!")}
+  L.push("",isPaid(o)?`Den bezahlten Betrag von ${totT} erstatten wir dir abzüglich CHF ${STORNO_FEE} Bearbeitungsgebühr (gemäss unseren AGB) zurück, also ${F(Math.max(0,tot-STORNO_FEE))}. Du bekommst ihn in den nächsten Tagen${o.pay==="paypal"?" über PayPal":o.pay==="twint"?" per TWINT":""}.`:"Da noch keine Zahlung eingegangen ist, musst du nichts weiter tun – die Stornierung ist kostenlos.","","Schade – vielleicht klappt es ja ein anderes Mal. Wir freuen uns, wenn du wieder vorbeischaust!")}
  else{subj="Bestellung Novera Parfums"+nrT;
   head("Vielen Dank für deine Bestellung bei Novera Parfums! Wir haben sie erhalten.");items();L.push("","Bezahlung");
   if(o.pay==="paypal")L.push(`Bitte bezahle ${totT} über diesen PayPal-Link:`,"👉 "+PP_PH);
@@ -2373,7 +2380,7 @@ $("dash-list").addEventListener("click",async e=>{
  const op=e.target.closest("[data-mopen]");if(op){const o=ORD.list[+op.dataset.mopen],m=confMail(o),b=(ORD.mailEdit[mKey(o)]??m.body).replace(/\n/g,"\r\n");
   location.href=`mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(b)}`;return}
  const rs=e.target.closest("[data-mreset]");if(rs){delete ORD.mailEdit[mKey(ORD.list[+rs.dataset.mreset])];renderDash()}});
-/* Einnahmen: zaehlt ab «Bereits bestellt» (= bezahlt). Einkauf = 50 % vom Verkaufspreis. */
+/* Einnahmen: zaehlt ab «Bezahlt». Einkauf = 50 % vom Verkaufspreis. */
 function ordMoney(o){const g=+o.goods||0,da=(+o.discAmt||0)+(+o.refCredit||0),ov=shipOvCost(o);
  const shipIn=ov!=null?ov:(o.shipCost==null?0:+o.shipCost),post=0; /* Lieferung zaehlt ganz als Gewinn (Luca, 12.12.2026) */
  const cost=(o.items||[]).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0)*CONFIG.costRate,0);
@@ -2432,8 +2439,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-sb]"
  else{const v=$("sb-in").value;if(!v){toast("Bitte Datum und Uhrzeit wählen.");return}await sbSave(new Date(v).toISOString());toast("Gespeichert")}}catch(x){toast("Konnte nicht gespeichert werden.")}});
 function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnahmen";$("dash-sum").textContent="";
  const R=CONFIG.eurChf,toCHF=(v,c)=>c==="EUR"?v*R:v,FC=v=>esc(fmtC(r05(v,"CHF"),"CHF"));
- const paidAll=ORD.list.filter(o=>o.ordered||o.done).map(o=>({o,m:ordMoney(o),t:o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
- if(!paidAll.length){box.innerHTML='<p class="dash-empty">Noch keine Einnahmen. Sobald du eine Bestellung auf «Bestellt» setzt, erscheint sie hier.</p>';return}
+ const paidAll=ORD.list.filter(isPaid).map(o=>({o,m:ordMoney(o),t:o.paidAt||o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
+ if(!paidAll.length){box.innerHTML='<p class="dash-empty">Noch keine Einnahmen. Sobald du eine Bestellung auf «Bezahlt» setzt, erscheint sie hier.</p>';return}
  const sum=list=>list.reduce((a,{m})=>{for(const k of ["g","da","shipIn","post","fee","cost","rev","full","koll","profit","parf","etuis"])a[k]+=m[k];a.revC+=toCHF(m.rev,m.cur);a.profitC+=toCHF(m.profit,m.cur);a.kollC+=toCHF(m.koll,m.cur);a.n++;return a},{n:0,g:0,da:0,shipIn:0,post:0,fee:0,cost:0,rev:0,full:0,koll:0,profit:0,parf:0,etuis:0,revC:0,profitC:0,kollC:0});
  /* Zeitraum */
  const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),mStart=(y,m)=>new Date(y,m,1).getTime();
@@ -2448,7 +2455,7 @@ function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnah
  const avg=s.n?s.revC/s.n:0;
  h+=`<div class="inc-kpis3"><div><b>${s.n}</b><small>Bestellungen</small></div><div><b>${s.parf}</b><small>Parfüms${s.etuis?` · ${s.etuis} Etui${s.etuis>1?"s":""}`:""}</small></div><div><b>${s.n?Math.round(avg):"–"}</b><small>CHF Ø pro Bestellung</small></div></div>`;
  /* Noch offen (nicht bezahlt) */
- const op=ORD.list.filter(o=>stOf(o)==="open");if(op.length){const ov=op.reduce((a,o)=>{const m=ordMoney(o);return a+toCHF(m.rev,m.cur)},0);
+ const op=ORD.list.filter(o=>!isPaid(o));if(op.length){const ov=op.reduce((a,o)=>{const m=ordMoney(o);return a+toCHF(m.rev,m.cur)},0);
   h+=`<a href="#dash" class="inc-open" data-incgo="open"><span>Noch offen, nicht bezahlt</span><b>${op.length} Best. · ≈ ${FC(ov)}</b></a>`}
  /* Letzte 6 Monate */
  const MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],bars=[];
@@ -2475,7 +2482,7 @@ function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnah
   <div class="inc-row profit"><span>= Gewinn</span><b class="gold">${F(t.profit)}</b></div>
   ${c==="EUR"?`<div class="inc-row"><span>in Franken</span><span>≈ ${FC(t.profitC)}</span></div>`:""}`};
  h+=`<details class="inc-det"><summary>So setzt sich das zusammen</summary><div class="inc-box">${hasCHF?block("CHF"):""}${hasEUR?block("EUR"):""}</div>
-  <p class="hint inc-note">Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (verkauft für CHF 18 → Einkauf CHF 9). Die Lieferung (Post oder persönlich) zählt ganz als Gewinn. Abgezogen werden nur Einkauf und Rabatt.${hasEUR?` Euro: 1 EUR = ${R.toFixed(3)} CHF.`:""} Bei «🤝 Von Kollege» wird der Gewinn halbiert, die andere Hälfte gehört dem Kollegen. Eine Bestellung zählt ab «Bereits bestellt».</p></details>`;
+  <p class="hint inc-note">Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (verkauft für CHF 18 → Einkauf CHF 9). Die Lieferung (Post oder persönlich) zählt ganz als Gewinn. Abgezogen werden nur Einkauf und Rabatt.${hasEUR?` Euro: 1 EUR = ${R.toFixed(3)} CHF.`:""} Bei «🤝 Von Kollege» wird der Gewinn halbiert, die andere Hälfte gehört dem Kollegen. Eine Bestellung zählt ab «Bezahlt».</p></details>`;
  /* Einzelne Bestellungen */
  h+=`<h5 class="inc-h">Bestellungen · ${pl}</h5><ul class="inc-list">${paid.map(({o,m,t})=>{const eu=m.cur==="EUR";
   return `<li><div class="l"><b>${esc(((o.first||"")+" "+(o.last||"")).trim()||"Ohne Name")}</b><small>${esc(new Date(t).toLocaleDateString("de-CH",{day:"numeric",month:"short"}))} · ${[m.parf?`${m.parf} Parfüm${m.parf===1?"":"s"}`:"",m.etuis?`${m.etuis} Etui${m.etuis>1?"s":""}`:""].filter(Boolean).join(" + ")||"–"} · <span class="${o.done?"ok":"wait"}">${o.done?"übergeben":"bestellt"}</span>${m.koll?` · <span class="inc-koll">🤝 ${o.kollegeName?esc(o.kollegeName):"Kollege"} − ${esc(fmtC(m.koll,m.cur))}</span>`:""}</small></div>
@@ -2564,8 +2571,8 @@ $("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-sk]"
 $("dash-list").addEventListener("click",async e=>{const b=e.target.closest("[data-st]");if(!b||!ORD.db)return;const o=ORD.list[+b.dataset.st];if(!o)return;const to=b.dataset.to;
  const ref=ORD.db.doc("orders/"+o._doc);b.disabled=true;
  try{const cur=await ref.get();const list=(cur.data().list||[]).slice();const ix=list.findIndex(x=>x.ts===o.ts);if(ix<0)throw 0;const x={...list[ix]};
-  x.ordered=to!=="open";x.done=to==="done";if(to==="ordered"&&!x.orderedAt)x.orderedAt=Date.now();if(to==="open")delete x.orderedAt;if(to==="done")x.doneAt=Date.now();else delete x.doneAt;
-  list[ix]=x;await ref.set({list});toast(to==="ordered"?"Zu «Bereits bestellt» verschoben":to==="done"?"Zu «Abgeschlossen» verschoben":"Zu «Offen» verschoben")}
+  const rk={open:0,asked:1,paid:2,ordered:3,done:4}[to];[["asked",1,"askedAt"],["paid",2,"paidAt"],["ordered",3,"orderedAt"],["done",4,"doneAt"]].forEach(([f,r,t])=>{if(rk>=r){x[f]=true;if(!x[t]||f==="done")x[t]=Date.now()}else{delete x[f];delete x[t]}});
+  list[ix]=x;await ref.set({list});toast(to==="asked"?"Zu «Bezahlung angefragt» verschoben":to==="paid"?"Zu «Bezahlt» verschoben":to==="ordered"?"Zu «Bestellt» verschoben":to==="done"?"Zu «Abgeschlossen» verschoben":"Zu «Offen» verschoben")}
  catch(err){b.disabled=false;toast("Konnte nicht gespeichert werden.")}});
 $("dash-list").addEventListener("change",async e=>{const c=e.target.closest("[data-done]");if(!c||!ORD.db)return;const o=ORD.list[+c.dataset.done];
  const ref=ORD.db.doc("orders/"+o._doc);try{const cur=await ref.get();const list=(cur.data().list||[]).slice();if(list[o._i]){list[o._i]={...list[o._i],done:c.checked};await ref.set({list});toast(c.checked?"Zu «Abgeschlossen» verschoben":"Zu «Offen» verschoben")}}catch(err){c.checked=!c.checked;toast("Konnte nicht gespeichert werden.")}});
