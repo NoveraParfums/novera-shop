@@ -45,8 +45,10 @@ main h2::before{content:"❄ ";color:#c9dceb;font-size:.6em;vertical-align:.25em
 <style>.sale-band{margin:-12px auto 26px;max-width:720px;text-align:center;padding:12px 16px;border:1px solid #c9a45c;background:linear-gradient(135deg,rgba(176,38,38,.35),rgba(23,21,19,.9));}.sale-band b{display:block;font-size:clamp(18px,4vw,22px);color:#f6e3b4}.sale-band span{display:block;font-size:13.5px;color:#e9dcc3;margin-top:3px}
 .old-p{opacity:.55;font-size:.88em;font-weight:400}.sale-p{color:#ff8a7a;font-weight:600}</style><!-- SALE-END config -->
 <style>.refby-box{margin-top:18px;padding:14px;border:1px dashed var(--gold,#c9a45c)}.refby-box .hint{margin:2px 0 8px}.dash-o .ref-line,.ref-row{padding:14px 16px;margin-bottom:10px;border:1px solid #c9a45c;background:rgba(201,164,92,.06)}.ref-top{display:flex;justify-content:space-between;gap:10px;color:#e6c77a;font-size:16.5px;font-weight:600}.ref-top b{font-weight:700}.ref-amt{white-space:nowrap;font-size:18px}.ref-sub{margin-top:6px;font-size:14px;color:var(--muted)}.ref-sub b{color:var(--muted);font-weight:600}.ref-sub b.ref-open{color:#e6c77a}.ref-sub small{opacity:.75}
-.ref-edb{margin-top:10px;background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:7px 14px;cursor:pointer}.ref-ed{margin-top:12px}.ref-ed .input{margin-bottom:8px}.ref-ed-b{display:flex;gap:8px}.ref-ed-b .btn,.ref-ed-b .btn2{flex:1;margin:0}.ref-reset{margin-top:10px;background:none;border:0;color:var(--gold,#c9a45c);text-decoration:underline;font:inherit;font-size:13.5px;cursor:pointer;padding:0;text-align:left}
+.ref-q{margin-bottom:12px}.ref-edb{margin-top:10px;background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:7px 14px;cursor:pointer}.ref-ed{margin-top:12px}.ref-ed .input{margin-bottom:8px}.ref-ed-b{display:flex;gap:8px}.ref-ed-b .btn,.ref-ed-b .btn2{flex:1;margin:0}.ref-reset{margin-top:10px;background:none;border:0;color:var(--gold,#c9a45c);text-decoration:underline;font:inherit;font-size:13.5px;cursor:pointer;padding:0;text-align:left}
 .ref-line{color:#e6c77a!important;font-weight:600;font-size:16.5px!important}.ref-line b{color:inherit;font-weight:700}.ref-cr{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin-top:10px;padding:10px 14px;min-height:46px;background:rgba(201,164,92,.08);border:1px solid #c9a45c;color:var(--gold,#c9a45c);font:inherit;font-size:15px;cursor:pointer;text-align:left}.ref-cr,.ref-cr small{color:#e6c77a}.ref-cr>span{font-size:16.5px;font-weight:600}.ref-cr small{font-size:14px!important}.ref-cr b{color:inherit}.ref-cr.on{border-color:#6fae84;color:#8fd0a5;background:rgba(111,174,132,.08)}.ref-cr small{opacity:.85;font-size:12.5px}</style>
+<style>.sb-bar{margin:-12px auto 26px;max-width:720px;text-align:center;padding:11px 16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.sb-bar b{display:block;font-size:16px;color:var(--fg)}.sb-bar span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}.sb-bar .sb-left{color:#e6c77a;font-weight:600}.sb-hint{color:#e6c77a!important}
+.sb-ed{padding:16px;border:1px solid var(--line);margin-bottom:12px}.sb-ed .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sb-ed .row .btn,.sb-ed .row .btn2{flex:1 1 140px;margin:0}</style>
 </head>
 <body>
 <title>Novera Parfums</title>
@@ -713,6 +715,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   </div>
 <!-- XMAS-START band --><div class="xmas-band"><b>Frohe Weihnachten</b><span>Verschenke einen Duft – das perfekte Geschenk</span></div><!-- XMAS-END band -->
 <!-- SALE-START banner --><div class="sale-band"><b>🎁 Weihnachtsaktion: 25 % auf alle Düfte</b><span>Gilt bis Neujahr – Etuis ausgenommen</span></div><!-- SALE-END banner -->
+<div class="sb-bar" id="sb-bar" data-noi18n hidden></div>
 
   <section class="hero" id="neuheiten">
     <h1>Neuheiten entdecken.</h1>
@@ -772,7 +775,8 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
         <li><a href="#dash" data-dash="ordered">Bereits bestellt <small id="m-n-ord"></small></a></li>
         <li><a href="#dash" data-dash="done">Abgeschlossene Bestellungen <small id="m-n-done"></small></a></li>
         <li><a href="#dash" data-dash="income">Einnahmen</a></li>
-        <li><a href="#dash" data-dash="refs">🎁 Empfehlungen <small id="m-n-refs"></small></a></li>
+        <li><a href="#dash" data-dash="sb">📦 Sammelbestellung</a></li>
+        <li><a href="#dash" data-dash="refs">🎁 Gutschriften <small id="m-n-refs"></small></a></li>
       </ul></li>
     <li><a href="#neuheiten">Neuheiten</a></li>
     <li><button class="grp" type="button" aria-expanded="false" aria-controls="m-parf">Parfüms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -884,7 +888,8 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
         <label class="opt"><input type="radio" name="ship" value="post" checked><span><b>Per Post</b><small id="post-price"></small></span></label>
         <label class="opt" hidden><input type="radio" name="ship" value="personal"><span><b>Persönliche Lieferung</b><small id="pers-price"></small><small id="pers-note"></small></span></label>
       </div>
-      <p class="hint" id="o-lieferzeit">Lieferzeit: ca. 1 bis 3 Wochen ab Zahlungseingang. Wir bestellen gesammelt bei unserem Lieferanten und versenden sofort, sobald die Ware bei uns ist.</p>
+      <p class="hint sb-hint" id="sb-hint" data-noi18n hidden></p>
+      <p class="hint" id="o-lieferzeit">Lieferzeit: ca. 1 bis 3 Wochen ab unserer Bestellung beim Lieferanten (ohne Gewähr). Wir bestellen gesammelt bei unserem Lieferanten und versenden sofort, sobald die Ware bei uns ist.</p>
       <p class="err" id="ship-err" hidden></p>
 
       <h3>Bezahlung</h3>
@@ -1252,7 +1257,7 @@ const I18N={
 "Wir melden uns per E-Mail bei dir und besprechen die Bezahlung persönlich. Auf der Website wird nichts bezahlt.":["Nous te contacterons par e-mail pour convenir du paiement. Rien n'est payé sur le site.","Ti contatteremo via e-mail per concordare il pagamento. Sul sito non si paga nulla.","We will contact you by email to arrange payment. Nothing is paid on the website."],
 "Bitte fülle alle Pflichtfelder korrekt aus.":["Remplis correctement tous les champs obligatoires.","Compila correttamente tutti i campi obbligatori.","Please fill in all required fields correctly."],
 "Jetzt bestellen":["Commander maintenant","Ordina ora","Order now"],
-"Lieferzeit: ca. 1 bis 3 Wochen ab Zahlungseingang. Wir bestellen gesammelt bei unserem Lieferanten und versenden sofort, sobald die Ware bei uns ist.":["Délai de livraison : environ 1 à 3 semaines après réception du paiement. Nous commandons de façon groupée auprès de notre fournisseur et expédions dès que la marchandise est arrivée.","Tempi di consegna: circa 1–3 settimane dal ricevimento del pagamento. Ordiniamo in modo cumulativo dal nostro fornitore e spediamo appena la merce arriva da noi.","Delivery time: approx. 1 to 3 weeks after payment. We place collective orders with our supplier and ship as soon as the goods arrive."],
+"Lieferzeit: ca. 1 bis 3 Wochen ab unserer Bestellung beim Lieferanten (ohne Gewähr). Wir bestellen gesammelt bei unserem Lieferanten und versenden sofort, sobald die Ware bei uns ist.":["Délai de livraison : environ 1 à 3 semaines après notre commande auprès du fournisseur (sans garantie). Nous commandons de façon groupée auprès de notre fournisseur et expédions dès que la marchandise est arrivée.","Tempi di consegna: circa 1–3 settimane dal nostro ordine al fornitore (senza garanzia). Ordiniamo in modo cumulativo dal nostro fornitore e spediamo appena la merce arriva da noi.","Delivery time: approx. 1 to 3 weeks from when we order from our supplier (not guaranteed). We place collective orders with our supplier and ship as soon as the goods arrive."],
 "Ohne Wasser":["Sans eau","Senza acqua","No water"],
 "Original Chogan":["Original Chogan","Originale Chogan","Genuine Chogan"],
 "Alle Produkte sind von Chogan":["Tous les produits sont de Chogan","Tutti i prodotti sono di Chogan","All products are from Chogan"],
@@ -1442,7 +1447,7 @@ const trObs=new MutationObserver(recs=>{for(const r of recs){if(r.type==="childL
 function setLang(l,save){lang=LANGS.some(x=>x[0]===l)?l:"de";document.documentElement.lang=lang;if(save){try{localStorage.setItem("novera-lang",lang)}catch(e){}}
  trTree(document.body);
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
- const mv=document.getElementById("m-lang-v");if(mv)mv.textContent=(LANGS.find(x=>x[0]===lang)||LANGS[0])[1]}
+ const mv=document.getElementById("m-lang-v");if(mv)mv.textContent=(LANGS.find(x=>x[0]===lang)||LANGS[0])[1];if(typeof sbRender==="function")sbRender()}
 
 /* ===== Einstellungen: hier später eintragen ===== */
 const CONFIG={
@@ -2224,7 +2229,7 @@ const ST_S={open:" offen.",ordered:" bestellt, warten auf Lieferung.",done:" abg
 const ST_E={open:"Keine offenen Bestellungen.",ordered:"Keine Bestellungen in «Bereits bestellt». Tippe bei einer offenen Bestellung auf «Bestellt», sobald du sie beim Lieferanten bestellt hast.",done:"Noch keine abgeschlossenen Bestellungen. Tippe bei einer bestellten Bestellung auf «Übergeben», sobald der Kunde sie hat."};
 function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,ordered:0,done:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;updNew();
  {const rk=new Set(all.filter(o=>o.refBy).map(o=>refKey(o.refBy)));$("m-n-refs").textContent=rk.size||"";}
- const incV=ORD.view==="income"||ORD.view==="refs";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(ORD.view==="refs"){renderRefs();return}if(incV){renderIncome();return}
+ const incV=ORD.view==="income"||ORD.view==="refs"||ORD.view==="sb";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(ORD.view==="refs"){renderRefs();return}if(ORD.view==="sb"){renderSb();return}if(incV){renderIncome();return}
  const view=ST_T[ORD.view]?ORD.view:"open";$("dash-t").textContent=ST_T[view];
  const n=cnt[view];$("dash-sum").textContent=n?`${n} Bestellung${n>1?"en":""}`+ST_S[view]:"";
  const box=$("dash-list");if(!n){box.innerHTML=`<p class="dash-empty">${ST_E[view]}</p>`;return}
@@ -2269,10 +2274,10 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
  if(kind==="ordered"){subj="Zahlung erhalten – Bestellung Novera Parfums"+nrT;
   head(`Deine Zahlung von ${totT} ist angekommen. Vielen Dank! Wir haben deine Düfte jetzt bei unserem Lieferanten bestellt.`);items();
   L.push("","Wie geht es weiter?");
-  if(sk==="post")L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, schicken wir dein Paket per Post an:`,...addr(),"","Wir geben dir Bescheid, sobald es unterwegs ist.");
-  else if(sk==="personal")L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, melden wir uns und bringen dir dein Paket persönlich vorbei.`);
-  else if(unterwegs)L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, melden wir uns, und wir machen ab, wann und wo wir sie dir geben.`);
-  else L.push(`Die Lieferzeit beträgt ca. ${lz}. Sobald die Ware bei uns ist, melden wir uns bei dir.`)}
+  if(sk==="post")L.push(`Die Lieferzeit beträgt ca. ${lz} ab unserer Bestellung beim Lieferanten (ohne Gewähr). Sobald die Ware bei uns ist, schicken wir dein Paket per Post an:`,...addr(),"","Wir geben dir Bescheid, sobald es unterwegs ist.");
+  else if(sk==="personal")L.push(`Die Lieferzeit beträgt ca. ${lz} ab unserer Bestellung beim Lieferanten (ohne Gewähr). Sobald die Ware bei uns ist, melden wir uns und bringen dir dein Paket persönlich vorbei.`);
+  else if(unterwegs)L.push(`Die Lieferzeit beträgt ca. ${lz} ab unserer Bestellung beim Lieferanten (ohne Gewähr). Sobald die Ware bei uns ist, melden wir uns, und wir machen ab, wann und wo wir sie dir geben.`);
+  else L.push(`Die Lieferzeit beträgt ca. ${lz} ab unserer Bestellung beim Lieferanten (ohne Gewähr). Sobald die Ware bei uns ist, melden wir uns bei dir.`)}
  else if(kind==="done"){
   if(sk==="post"){subj="Dein Paket ist unterwegs – Bestellung Novera Parfums"+nrT;
    head("Gute Nachricht: Deine Düfte sind bei uns angekommen, und wir haben dein Paket soeben per Post verschickt.");
@@ -2287,7 +2292,7 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
   if(o.pay==="paypal")L.push(`Bitte bezahle ${totT} über diesen PayPal-Link:`,"👉 "+PP_PH);
   else if(o.pay==="twint")L.push(`Du bekommst in den nächsten Stunden eine TWINT-Zahlungsanfrage über ${totT} von +41 77 451 45 97${o.twint||o.phone?" an deine Nummer "+(o.twint||o.phone):""}. Bitte bestätige sie in der TWINT-App.`);
   else L.push(`Wir schicken dir in den nächsten Stunden die Angaben zur Bezahlung von ${totT}.`);
-  L.push("","Lieferung");const pre=`Sobald deine Zahlung da ist, bestellen wir deine Düfte. Die Lieferzeit beträgt ca. ${lz}.`;
+  L.push("","Lieferung");const pre=`Sobald deine Zahlung da ist, bestellen wir deine Düfte. Die Lieferzeit beträgt ca. ${lz} ab unserer Bestellung beim Lieferanten (ohne Gewähr).`;
   if(sk==="post")L.push(pre+" Wir schicken dein Paket per Post an:",...addr(),"","Sobald es unterwegs ist, geben wir dir Bescheid.");
   else if(sk==="personal")L.push(pre+" Wir bringen dir dein Paket persönlich vorbei und melden uns vorher, um einen Termin abzumachen.");
   else if(unterwegs)L.push(pre+" Wenn sie da sind, melden wir uns, und wir machen ab, wann und wo wir sie dir geben.");
@@ -2331,16 +2336,55 @@ function ordMoney(o){const g=+o.goods||0,da=(+o.discAmt||0)+(+o.refCredit||0),ov
  const parf=(o.items||[]).reduce((s,i)=>s+(isEt(i)?0:(+i.qty||0)),0),etuis=(o.items||[]).reduce((s,i)=>s+(isEt(i)?(+i.qty||0):0),0);
  const full=g-da-cost+(shipIn-post),koll=o.kollege&&full>0?r05(full/2,o.cur||"CHF"):0;
  return {cur:o.cur||"CHF",g,da,shipIn,post,fee:shipIn-post,cost,rev:g-da+shipIn,full,koll,profit:full-koll,parf,etuis}}
-function renderRefs(){const box=$("dash-list"),all=ORD.list||[];$("dash-t").textContent="🎁 Empfehlungen";$("dash-sum").textContent="";
+function renderRefs(){const box=$("dash-list"),all=ORD.list||[];$("dash-t").textContent="🎁 Gutschriften";$("dash-sum").textContent="";
  const by={};all.filter(o=>o.refBy).sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(o=>{const k=refKey(o.refBy);(by[k]=by[k]||{name:refShow(o.refBy),friends:[]}).friends.push(o)});
  if(!ORD.refAdj)refAdjLoad();
  const rows=Object.entries(by).map(([k,r])=>{const mine=all.filter(x=>refKey((x.first||"")+" "+(x.last||""))===k);const earned=refEarned(k,r.friends.length),used=mine.reduce((a,x)=>a+(+x.refCredit||0),0);return {...r,k,earned,used,open:Math.max(0,earned-used),known:mine.length>0,manual:!!(ORD.refAdj&&ORD.refAdj[k]&&ORD.refAdj[k].amt!=null)}}).sort((a,b)=>b.earned-a.earned||a.name.localeCompare(b.name,"de"));
  $("dash-sum").textContent=rows.length?rows.length+(rows.length>1?" Personen haben":" Person hat")+" weiterempfohlen.":"";
  if(!rows.length){box.innerHTML=`<p class="hint">Noch niemand wurde als «Empfohlen von» eingetragen. Sobald ein Kunde beim Bestellen einen Namen einträgt, erscheint er hier.</p>`;return}
- box.innerHTML=rows.map(r=>`<div class="ref-row"><div class="ref-top"><span><b>${esc(r.name)}</b> hat weiterempfohlen</span><span class="ref-amt">+ ${esc(fmtC(r.earned,"CHF"))}</span></div>
+ const q=refKey(ORD.refQ||""),shown=q?rows.filter(r=>refKey(r.name).includes(q)||r.friends.some(o=>refKey((o.first||"")+" "+(o.last||"")).includes(q))):rows;
+ const keepFocus=document.activeElement&&document.activeElement.id==="ref-q";
+ box.innerHTML=`<input class="input ref-q" id="ref-q" type="search" placeholder="🔍 Name suchen …" value="${esc(ORD.refQ||"")}" autocomplete="off">`+(shown.length?"":`<p class="hint">Kein Name gefunden.</p>`)+shown.map(r=>`<div class="ref-row"><div class="ref-top"><span><b>${esc(r.name)}</b> hat weiterempfohlen</span><span class="ref-amt">+ ${esc(fmtC(r.earned,"CHF"))}</span></div>
  <div class="ref-sub">${r.friends.length} ${r.friends.length>1?"Freunde":"Freund"}: ${r.friends.map(o=>esc(refShow((o.first||"")+" "+(o.last||"")))+" <small>("+new Date(o.ts).toLocaleDateString("de-CH")+")</small>").join(", ")}</div>
  <div class="ref-sub">${r.used?"Eingelöst: CHF "+r.used+" · ":""}<b class="${r.open?"ref-open":""}">Offen: CHF ${r.open}</b>${r.manual?" · <i>von Hand geändert</i>":""}${r.known?"":" · <i>hat selbst noch nie bestellt</i>"}</div>
- ${ORD.refEd===r.k?`<div class="ref-ed"><label class="lab">Name (Vor- und Nachname)</label><input class="input" data-re-name value="${esc(r.name)}" maxlength="60"><label class="lab">Guthaben total (CHF)</label><input class="input" data-re-amt type="number" inputmode="decimal" min="0" step="5" value="${r.earned}"><div class="ref-ed-b"><button class="btn2" type="button" data-re-cancel>Abbrechen</button><button class="btn" type="button" data-re-save="${esc(r.k)}">Speichern</button></div>${r.manual?`<button class="ref-reset" type="button" data-re-reset="${esc(r.k)}">Guthaben wieder automatisch rechnen (CHF ${REF_CHF} pro Freund)</button>`:""}</div>`:`<button class="ref-edb" type="button" data-re="${esc(r.k)}">Bearbeiten</button>`}</div>`).join("")+`<p class="hint" style="margin-top:14px">Pro Freund CHF ${REF_CHF}. Das Guthaben ziehst du bei der nächsten Bestellung der Person mit dem Knopf «🎁 Guthaben … jetzt abziehen» ab.</p>`}
+ ${ORD.refEd===r.k?`<div class="ref-ed"><label class="lab">Name (Vor- und Nachname)</label><input class="input" data-re-name value="${esc(r.name)}" maxlength="60"><label class="lab">Guthaben total (CHF)</label><input class="input" data-re-amt type="number" inputmode="decimal" min="0" step="5" value="${r.earned}"><div class="ref-ed-b"><button class="btn2" type="button" data-re-cancel>Abbrechen</button><button class="btn" type="button" data-re-save="${esc(r.k)}">Speichern</button></div>${r.manual?`<button class="ref-reset" type="button" data-re-reset="${esc(r.k)}">Guthaben wieder automatisch rechnen (CHF ${REF_CHF} pro Freund)</button>`:""}</div>`:`<button class="ref-edb" type="button" data-re="${esc(r.k)}">Bearbeiten</button>`}</div>`).join("")+`<p class="hint" style="margin-top:14px">Pro Freund CHF ${REF_CHF}. Das Guthaben ziehst du bei der nächsten Bestellung der Person mit dem Knopf «🎁 Guthaben … jetzt abziehen» ab.</p>`;
+ if(keepFocus){const i=$("ref-q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+document.addEventListener("input",e=>{if(e.target.id!=="ref-q")return;ORD.refQ=e.target.value;renderDash()});
+/* ---- Sammelbestellung: Frist (settings/public, oeffentlich lesbar) ---- */
+let SB_NEXT=null,SB_OFF=false;
+/* Automatische Termine (Luca, 15.12.2026): heute 15.12., Ausnahme 31.12., danach immer am 25. des Monats – jeweils bis 23:59 */
+const SB_SPECIAL=[[2026,11,15],[2026,11,31]];
+function sbAuto(now){now=now||new Date();const c=SB_SPECIAL.map(([y,m,d])=>new Date(y,m,d,23,59));
+ for(let i=0;i<36;i++){const d=new Date(2027,i,25,23,59);c.push(d)}return c.find(d=>d>now)||null}
+function sbNext(){const now=new Date();if(SB_OFF)return null;if(SB_NEXT&&new Date(SB_NEXT)>now)return new Date(SB_NEXT);return sbAuto(now)}
+const SB_T={de:{t:"📦 Nächste Sammelbestellung",until:"Bestell bis",today:"heute",tomorrow:"morgen",left:"noch",h:"Std.",m:"Min.",clock:"Uhr",del:"Lieferung ca. 1–3 Wochen danach, voraussichtlich",ng:"ohne Gewähr"},
+ fr:{t:"📦 Prochaine commande groupée",until:"Commande jusqu'à",today:"aujourd'hui",tomorrow:"demain",left:"encore",h:"h",m:"min",clock:"",del:"Livraison env. 1 à 3 semaines après, prévue",ng:"sans garantie"},
+ it:{t:"📦 Prossimo ordine cumulativo",until:"Ordina entro",today:"oggi",tomorrow:"domani",left:"ancora",h:"h",m:"min",clock:"",del:"Consegna circa 1–3 settimane dopo, prevista",ng:"senza garanzia"},
+ en:{t:"📦 Next group order",until:"Order by",today:"today",tomorrow:"tomorrow",left:"",h:"h",m:"min",clock:"",del:"Delivery approx. 1–3 weeks later, expected",ng:"not guaranteed"}};
+function sbFmt(){const d=sbNext();if(!d)return null;const now=new Date(),ms=d-now;if(!(ms>0))return null;const T=SB_T[lang]||SB_T.de,L=lang==="de"?"de-CH":lang;
+ const day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-day0)/864e5);
+ const tm=d.toLocaleTimeString(L,{hour:"2-digit",minute:"2-digit"})+(T.clock?" "+T.clock:"");const day=dd===0?T.today:dd===1?T.tomorrow:d.toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long"});
+ const mins=Math.floor(ms/6e4),hh=Math.floor(mins/60),mm=mins%60,left=(hh?hh+" "+T.h+" ":"")+mm+" "+T.m+(lang==="en"?" left":"");
+ const f=x=>x.toLocaleDateString(L,{day:"numeric",month:"short"});const a=new Date(+d+7*864e5),b=new Date(+d+21*864e5);
+ return {head:`${T.t}: ${day}, ${tm}`,left:(T.left?T.left+" ":"")+left,del:`${T.del} ${f(a)} – ${f(b)} (${T.ng}).`}}
+function sbRender(){const x=sbFmt(),bar=$("sb-bar"),h=$("sb-hint");if(!bar)return;bar.hidden=!x;h.hidden=!x;if(!x)return;
+ bar.innerHTML=`<b>${esc(x.head)} · <span class="sb-left" style="display:inline">${esc(x.left)}</span></b><span>${esc(x.del)}</span>`;h.textContent=x.head+" ("+x.left+"). "+x.del}
+async function sbLoad(){try{const d=await WEBDB.doc("settings/public").get();const x=(d.exists&&d.data())||{};SB_NEXT=x.next||null;SB_OFF=!!x.off}catch(e){}sbRender()}
+setInterval(sbRender,30000);window.addEventListener("load",()=>{try{if(typeof WEBDB!=="undefined")sbLoad()}catch(e){}});
+function renderSb(){const box=$("dash-list");$("dash-t").textContent="📦 Sammelbestellung";$("dash-sum").textContent="Kunden sehen auf der Website und beim Bestellen, bis wann die nächste Sammelbestellung läuft.";
+ const v=sbNext(),loc=v?new Date(v-v.getTimezoneOffset()*6e4).toISOString().slice(0,16):"",x=sbFmt(),man=!!(SB_NEXT&&new Date(SB_NEXT)>new Date())||SB_OFF;
+ box.innerHTML=`<div class="sb-ed"><p class="meta">${x?"Aktuell sichtbar: <b>"+esc(x.head)+"</b> ("+esc(x.left)+")":"Aktuell nichts sichtbar."} ${man?"<i>(von Hand eingestellt)</i>":"<i>(automatisch)</i>"}</p>
+ <p class="hint">Automatisch: 15.12. und 31.12.2026, danach immer am 25. des Monats bis 23:59 Uhr. Hier kannst du einen Termin von Hand setzen; danach geht es automatisch weiter.</p>
+ <label class="lab" for="sb-in">Frist (Datum und Uhrzeit)</label><input class="input" type="datetime-local" id="sb-in" value="${loc}">
+ <div class="row"><button class="btn2" type="button" data-sb="today">Heute 23:59</button><button class="btn2" type="button" data-sb="off">Ausblenden</button></div>${man?'<div class="row"><button class="btn2" type="button" data-sb="auto">Wieder automatisch</button></div>':""}
+ <div class="row"><button class="btn" type="button" data-sb="save">Speichern</button></div></div>
+ `}
+async function sbSave(iso,off){await WEBDB.doc("settings/public").set({list:[],next:iso||null,off:!!off});SB_NEXT=iso||null;SB_OFF=!!off;sbRender();renderDash()}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-sb]");if(!b||!$("dash").contains(b))return;const k=b.dataset.sb;
+ try{if(k==="today"){const d=new Date();d.setHours(23,59,0,0);await sbSave(d.toISOString());toast("Frist: heute 23:59")}
+ else if(k==="off"){await sbSave(null,true);toast("Hinweis ausgeblendet")}
+ else if(k==="auto"){await sbSave(null,false);toast("Termine wieder automatisch")}
+ else{const v=$("sb-in").value;if(!v){toast("Bitte Datum und Uhrzeit wählen.");return}await sbSave(new Date(v).toISOString());toast("Gespeichert")}}catch(x){toast("Konnte nicht gespeichert werden.")}});
 function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnahmen";$("dash-sum").textContent="";
  const R=CONFIG.eurChf,toCHF=(v,c)=>c==="EUR"?v*R:v,FC=v=>esc(fmtC(r05(v,"CHF"),"CHF"));
  const paidAll=ORD.list.filter(o=>o.ordered||o.done).map(o=>({o,m:ordMoney(o),t:o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
@@ -2450,7 +2494,7 @@ function refCred(o){const me=refKey((o.first||"")+" "+(o.last||""));const all=OR
 ORD.refAdj=null;
 function refEarned(k,n){const a=ORD.refAdj&&ORD.refAdj[k];return a&&a.amt!=null?+a.amt:n*REF_CHF}
 async function refAdjLoad(){if(!ORD.db||ORD.refAdj)return;try{const d=await ORD.db.doc("settings/refs").get();ORD.refAdj=(d.exists&&d.data()&&d.data().adj)||{}}catch(e){ORD.refAdj={}}renderDash()}
-async function refAdjSave(){await ORD.db.doc("settings/refs").set({adj:ORD.refAdj||{}})}
+async function refAdjSave(){await ORD.db.doc("settings/refs").set({list:[],adj:ORD.refAdj||{}})}
 $("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-refcr]");if(!b)return;const k=+b.dataset.refcr,o=ORD.list[k];if(!o)return;
  if(+o.refCredit)saveAdj(k,{refCredit:0},"Guthaben wieder entfernt");else{const c=refCred(o);if(c.avail)saveAdj(k,{refCredit:c.avail},"Guthaben CHF "+c.avail+" abgezogen")}});
 $("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-koll]");if(!b)return;const o=ORD.list[+b.dataset.koll];if(!o)return;saveAdj(+b.dataset.koll,{kollege:!o.kollege},o.kollege?"Kollege entfernt":"🤝 Von Kollege – jetzt Namen eingeben")});
@@ -2595,7 +2639,7 @@ const LEGAL_INFO={
  uid:"",            /* z. B. "CHE-123.456.789" – leer lassen, wenn keine */
  mwst:false,        /* true, wenn MWST-pflichtig */
  stand:"Dezember 2026",
- lieferzeit:"1 bis 3 Wochen"   /* Gesamt-Lieferzeit ab Zahlungseingang (Sammelbestellung) */
+ lieferzeit:"1 bis 3 Wochen"   /* Lieferzeit ab unserer Bestellung beim Lieferanten (ohne Gewaehr) */
 };
 function lgDec(v){if(v[0]!=="~")return v;try{return decodeURIComponent(escape(atob(v.slice(1).split("").reverse().join(""))))}catch(e){return ""}}
 function lgV(k){const v=lgDec(LEGAL_INFO[k]||"");return /^\[/.test(v)?`<mark class="todo">${esc(v)}</mark>`:esc(v)}
@@ -2632,7 +2676,7 @@ agb:["Allgemeine Geschäftsbedingungen (AGB)",()=>`
 <h4>4. Preise und Lieferkosten</h4><p>Alle Preise sind in CHF. Alle Preise sind Endpreise${LEGAL_INFO.mwst?" inklusive Mehrwertsteuer":""}. Dazu kommen die Lieferkosten:</p>
 <ul><li>Per Post in die Schweiz: CHF 10.00</li><li>Per Post nach Liechtenstein: CHF 15.00</li><li>Persönliche Lieferung in Baden, Wettingen, Neuenhof und Würenlos: CHF 5.00</li></ul>
 <h4>5. Zahlung</h4><p>Du kannst mit TWINT oder PayPal bezahlen. Nach deiner Bestellung senden wir dir die Zahlungsanfrage (TWINT aufs Handy, PayPal per E-Mail). Bitte bezahle innert 7 Tagen. Geht die Zahlung nicht ein, dürfen wir vom Vertrag zurücktreten.</p>
-<h4>6. Lieferung und Lieferzeit</h4><p>Wir bestellen die Ware nach Eingang deiner Zahlung im Rahmen einer Sammelbestellung bei unserem Lieferanten. Sobald die Ware bei uns eingetroffen ist, versenden wir sie umgehend an dich. Die Lieferzeit beträgt deshalb in der Regel ${esc(LEGAL_INFO.lieferzeit)} ab Zahlungseingang. Verzögert sich die Lieferung, informieren wir dich per E-Mail. Bei persönlicher Lieferung vereinbaren wir den Termin mit dir.</p>
+<h4>6. Lieferung und Lieferzeit</h4><p>Wir bestellen die Ware nach Eingang deiner Zahlung im Rahmen einer Sammelbestellung bei unserem Lieferanten. Sobald die Ware bei uns eingetroffen ist, versenden wir sie umgehend an dich. Die Lieferzeit beträgt deshalb in der Regel ${esc(LEGAL_INFO.lieferzeit)} ab unserer Bestellung beim Lieferanten. Diese Angabe ist unverbindlich und ohne Gewähr, da sie von unserem Lieferanten abhängt. Verzögert sich die Lieferung, informieren wir dich per E-Mail. Bei persönlicher Lieferung vereinbaren wir den Termin mit dir.</p>
 <h4>7. Rückgabe</h4><p>Du kannst Produkte innert 14 Tagen ab dem Tag, an dem du die Ware erhalten hast, zurückgeben, wenn sie unbenutzt sind (nicht gesprüht) und vollständig in der unbeschädigten Originalschachtel zurückkommen. Melde die Rückgabe vorher per E-Mail an ${lgV("mail")}. Die Kosten der Rücksendung trägst du. Nach Erhalt und Prüfung der Ware erstatten wir den Kaufpreis innert 14 Tagen über das ursprüngliche Zahlungsmittel. Die ursprünglichen Lieferkosten werden nicht erstattet.</p>
 <h4>8. Beschädigte, fehlerhafte oder falsche Ware</h4><p>Ist ein Flakon bei der Lieferung beschädigt oder zerbrochen (zum Beispiel durch den Transport), hat ein Produkt einen Herstellungsfehler oder hast du ein falsches Produkt erhalten, melde uns dies bitte <b>innert 14 Tagen ab Erhalt der Ware</b> per E-Mail an ${lgV("mail")}.</p><p>Bitte schick uns in der E-Mail:</p><ul><li><b>ein Foto</b> des Schadens bzw. des Problems,</li><li><b>eine kurze Beschreibung</b>, was nicht stimmt,</li><li>deine <b>Rechnungsnummer</b> (z. B. NP-2026-0001, steht in deiner Bestätigungs-E-Mail und unter «Meine Bestellungen»).</li></ul><p>Wir prüfen deine Meldung und senden dir kostenlos Ersatz oder erstatten dir den Kaufpreis. Den Schaden klären wir danach selbst mit der Post bzw. unserem Lieferanten; du musst dich darum nicht kümmern.</p><p>Die 14-tägige Frist beginnt an dem Tag, an dem du die Ware erhalten hast, nicht am Tag der Bestellung. Deine gesetzlichen Gewährleistungsrechte bleiben in jedem Fall unberührt.</p>
 <h4>9. Haftung</h4><p>Wir haften nach den gesetzlichen Bestimmungen. Für leichte Fahrlässigkeit haften wir nur, soweit dies gesetzlich nicht ausgeschlossen werden kann.</p>

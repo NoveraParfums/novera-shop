@@ -40,7 +40,7 @@ async function api(req,env,url){
     return J({docs:docs.map(({id,data,updated})=>({id,data,updated}))})}
   if(p==="/api/doc"){
     if(!ANY.test(path))return J({error:"bad_path"},400);
-    if(!admin&&!OWN.test(path))return J({error:"forbidden"},403);
+    if(!admin&&!OWN.test(path)&&!(req.method==="GET"&&path==="settings/public"))return J({error:"forbidden"},403); // settings/public: Sammelbestellungs-Frist, fuer alle lesbar
     if(req.method==="GET"){const r=await env.DB.prepare("SELECT data FROM docs WHERE path=?1").bind(path).first();
       return J(r?{exists:true,data:JSON.parse(r.data)}:{exists:false})}
     if(req.method==="PUT"){const t=await req.text();if(t.length>200000)return J({error:"too_large"},413);
