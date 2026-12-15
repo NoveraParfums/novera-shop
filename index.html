@@ -192,7 +192,7 @@ table.prices td:last-child{color:var(--gold)}
 .nothing{display:grid;gap:14px;justify-items:start}
 .nothing p{margin:0}
 .btn-line{border:1px solid var(--gold-dim);color:var(--gold);padding:11px 16px;font-size:14px}
-.catgrid{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-top:1px solid var(--line)}
+.catgrid[hidden]{display:none!important}.catgrid{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-top:1px solid var(--line)}
 .catgrid a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:24px 18px;border-bottom:1px solid var(--line)}
 .catgrid a:nth-child(odd){border-right:1px solid var(--line)}
 .catgrid b{font-family:var(--display);font-weight:600;font-size:clamp(30px,6vw,44px);line-height:1}
@@ -756,7 +756,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
       <button class="btn-line" type="button" id="reset">Alle Parfüme anzeigen</button>
     </div>
   </div>
-  <div class="catgrid" id="catgrid"></div>
+  <div class="catgrid" id="catgrid" hidden></div>
 
   <div id="sections"></div>
 </main>
@@ -2429,18 +2429,18 @@ const SB_SPECIAL=[[2026,11,15],[2026,11,31]];
 function sbAuto(now){now=now||new Date();const c=SB_SPECIAL.map(([y,m,d])=>new Date(y,m,d,23,59));
  for(let i=0;i<36;i++){const d=new Date(2027,i,25,23,59);c.push(d)}return c.find(d=>d>now)||null}
 function sbNext(){const now=new Date();if(SB_OFF)return null;if(SB_NEXT&&new Date(SB_NEXT)>now)return new Date(SB_NEXT);return sbAuto(now)}
-const SB_T={de:{t:"📦 Nächste Sammelbestellung",until:"Bestell bis",today:"heute",tomorrow:"morgen",left:"noch",h:"Std.",m:"Min.",clock:"Uhr",del:"Lieferung ca. 1–3 Wochen danach, voraussichtlich",ng:"ohne Gewähr"},
- fr:{t:"📦 Prochaine commande groupée",until:"Commande jusqu'à",today:"aujourd'hui",tomorrow:"demain",left:"encore",h:"h",m:"min",clock:"",del:"Livraison env. 1 à 3 semaines après, prévue",ng:"sans garantie"},
- it:{t:"📦 Prossimo ordine cumulativo",until:"Ordina entro",today:"oggi",tomorrow:"domani",left:"ancora",h:"h",m:"min",clock:"",del:"Consegna circa 1–3 settimane dopo, prevista",ng:"senza garanzia"},
- en:{t:"📦 Next group order",until:"Order by",today:"today",tomorrow:"tomorrow",left:"",h:"h",m:"min",clock:"",del:"Delivery approx. 1–3 weeks later, expected",ng:"not guaranteed"}};
+const SB_T={de:{t:"📦 Nächste Sammelbestellung",until:"Bestell bis",today:"heute",tomorrow:"morgen",left:"noch",d1:"Tag",d:"Tage",h:"Std.",m:"Min.",clock:"Uhr",del:"Lieferung ca. 1–3 Wochen danach, voraussichtlich",ng:"ohne Gewähr"},
+ fr:{t:"📦 Prochaine commande groupée",until:"Commande jusqu'à",today:"aujourd'hui",tomorrow:"demain",left:"encore",d1:"jour",d:"jours",h:"h",m:"min",clock:"",del:"Livraison env. 1 à 3 semaines après, prévue",ng:"sans garantie"},
+ it:{t:"📦 Prossimo ordine cumulativo",until:"Ordina entro",today:"oggi",tomorrow:"domani",left:"ancora",d1:"giorno",d:"giorni",h:"h",m:"min",clock:"",del:"Consegna circa 1–3 settimane dopo, prevista",ng:"senza garanzia"},
+ en:{t:"📦 Next group order",until:"Order by",today:"today",tomorrow:"tomorrow",left:"",d1:"day",d:"days",h:"h",m:"min",clock:"",del:"Delivery approx. 1–3 weeks later, expected",ng:"not guaranteed"}};
 function sbFmt(){const d=sbNext();if(!d)return null;const now=new Date(),ms=d-now;if(!(ms>0))return null;const T=SB_T[lang]||SB_T.de,L=lang==="de"?"de-CH":lang;
  const day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-day0)/864e5);
  const tm=d.toLocaleTimeString(L,{hour:"2-digit",minute:"2-digit"})+(T.clock?" "+T.clock:"");const day=dd===0?T.today:dd===1?T.tomorrow:d.toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long"});
- const mins=Math.floor(ms/6e4),hh=Math.floor(mins/60),mm=mins%60,left=(hh?hh+" "+T.h+" ":"")+mm+" "+T.m+(lang==="en"?" left":"");
+ const mins=Math.floor(ms/6e4),dy=Math.floor(mins/1440),hh=Math.floor(mins%1440/60),mm=mins%60,left=(dy?dy+" "+(dy===1?T.d1:T.d)+" ":"")+(dy||hh?hh+" "+T.h+" ":"")+mm+" "+T.m+(lang==="en"?" left":"");
  const f=x=>x.toLocaleDateString(L,{day:"numeric",month:"short"});const a=new Date(+d+7*864e5),b=new Date(+d+21*864e5);
  return {head:`${T.t}: ${day}, ${tm}`,left:(T.left?T.left+" ":"")+left,del:`${T.del} ${f(a)} – ${f(b)} (${T.ng}).`}}
 function sbRender(){const x=sbFmt(),bar=$("sb-bar"),h=$("sb-hint");if(!bar)return;bar.hidden=!x;h.hidden=!x;if(!x)return;
- bar.innerHTML=`<b>${esc(x.head)} · <span class="sb-left" style="display:inline">${esc(x.left)}</span></b><span>${esc(x.del)}</span>`;h.textContent=x.head+" ("+x.left+"). "+x.del}
+ bar.innerHTML=`<b>${esc(x.head)} · <span class="sb-left" style="display:inline-block;white-space:nowrap">${esc(x.left)}</span></b><span>${esc(x.del)}</span>`;h.textContent=x.head+" ("+x.left+"). "+x.del}
 async function sbLoad(){try{const d=await WEBDB.doc("settings/public").get();const x=(d.exists&&d.data())||{};SB_NEXT=x.next||null;SB_OFF=!!x.off}catch(e){}sbRender()}
 setInterval(sbRender,30000);window.addEventListener("load",()=>{try{if(typeof WEBDB!=="undefined")sbLoad()}catch(e){}});
 function renderSb(){const box=$("dash-list");$("dash-t").textContent="📦 Sammelbestellung";$("dash-sum").textContent="Kunden sehen auf der Website und beim Bestellen, bis wann die nächste Sammelbestellung läuft.";
