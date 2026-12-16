@@ -27,7 +27,14 @@ async function numberList(env,list,stored,skip){const byTs=new Map();(stored||[]
   for(const o of list){if(!o||typeof o!=="object")continue;const keep=byTs.get(String(o.ts));
     if(keep&&!used.has(keep)){if(o.nr!==keep)changed=true;o.nr=keep}else{o.nr=await nextNr(env,o.ts,{skip,used});changed=true}used.add(o.nr)}
   return changed}
+/* Euro-Kurs (EUR -> CHF) von der Europaeischen Zentralbank, offizieller Referenzkurs, werktags ca. 16 Uhr aktualisiert. 6 Std. zwischengespeichert. */
+let FX=null;
+function parseEcb(xml){const d=(xml.match(/time=['"](\d{4}-\d{2}-\d{2})['"]/)||[])[1],r=(xml.match(/currency=['"]CHF['"]\s+rate=['"]([\d.]+)['"]/)||[])[1];return r?{rate:+r,date:d||null,src:"EZB"}:null}
+async function getFx(){if(FX&&Date.now()-FX.at<6*3600e3)return FX.v;
+  try{const r=await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",{cf:{cacheTtl:3600}});const v=parseEcb(await r.text());if(v){FX={at:Date.now(),v};return v}}catch(e){}
+  return FX?FX.v:null}
 async function api(req,env,url){
+  if(url.pathname==="/api/fx"){const v=await getFx();return v?J(v):J({error:"fx_unavailable"},503)}
   if(!env.DB)return J({error:"db_missing"},500);
   const p=url.pathname,path=url.searchParams.get("path")||"",admin=isAdmin(req,env);
   if(p==="/api/admin/check")return J({ok:admin},admin?200:401);
