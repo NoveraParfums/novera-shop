@@ -347,6 +347,9 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .drawer .grp[aria-expanded="false"] svg{transform:rotate(-90deg)}
 .drawer .sub{overflow:hidden;transition:max-height .3s ease;max-height:1200px}
 .drawer .sub[data-closed]{max-height:0}
+.drawer .grp2{padding-left:20px;font-size:20px;min-height:46px;color:var(--fg)}.drawer .grp2 .fn{display:inline-flex;align-items:center;gap:10px}.drawer .grp2 .fn small{margin-left:0}
+.drawer .sub2 a{padding-left:40px;font-size:18px;min-height:42px}.drawer .sub2{border-left:1px solid var(--gold-dim);margin-left:20px}.drawer .sub2 a{padding-left:18px}
+
 .drawer .sub a{padding-left:20px;font-size:20px;min-height:46px;line-height:1.25;padding-top:6px;padding-bottom:6px;box-sizing:border-box}.drawer .sub li{flex-shrink:0}
 .one-size{font-size:18px;color:var(--fg);padding:10px 0 4px;border-bottom:1px solid var(--line);margin-bottom:6px}
 
@@ -820,13 +823,16 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <ul>
     <li id="m-dash-li" hidden><button class="grp" type="button" aria-expanded="false" aria-controls="m-dashg"><span class="dl">Dashboard<span class="nb" id="m-new-dash" hidden></span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
       <ul class="sub" id="m-dashg" data-closed>
-        <li><a href="#dash" data-dash="open">Offene Bestellungen <span class="fn"><span class="nb nb-neu" id="m-new-open" hidden data-noi18n>Neu</span><small id="m-n-open"></small></span></a></li>
-        <li><a href="#dash" data-dash="asked">Bezahlung angefragt <small id="m-n-ask"></small></a></li>
-        <li><a href="#dash" data-dash="paid">Bezahlt <small id="m-n-paid"></small></a></li>
-        <li><a href="#dash" data-dash="cart">Im Warenkorb <small id="m-n-cart"></small></a></li>
-        <li><a href="#dash" data-dash="ordered">Bestellt <small id="m-n-ord"></small></a></li>
-        <li><a href="#dash" data-dash="done">Abgeschlossene Bestellungen <small id="m-n-done"></small></a></li>
-        <li><a href="#dash" data-dash="cancelled">Stornierte Bestellungen <small id="m-n-canc"></small></a></li>
+        <li class="m-ord-li"><button class="grp grp2" type="button" aria-expanded="false" aria-controls="m-ordg"><span class="dl">📋 Bestellungen</span><span class="fn"><span class="nb nb-neu" id="m-new-ord" hidden data-noi18n>Neu</span><small id="m-n-act"></small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></button>
+        <ul class="sub sub2" id="m-ordg" data-closed>
+          <li><a href="#dash" data-dash="open">Offene Bestellungen <span class="fn"><span class="nb nb-neu" id="m-new-open" hidden data-noi18n>Neu</span><small id="m-n-open"></small></span></a></li>
+          <li><a href="#dash" data-dash="asked">Bezahlung angefragt <small id="m-n-ask"></small></a></li>
+          <li><a href="#dash" data-dash="paid">Bezahlt <small id="m-n-paid"></small></a></li>
+          <li><a href="#dash" data-dash="cart">Im Warenkorb <small id="m-n-cart"></small></a></li>
+          <li><a href="#dash" data-dash="ordered">Bestellt <small id="m-n-ord"></small></a></li>
+          <li><a href="#dash" data-dash="done">Abgeschlossene Bestellungen <small id="m-n-done"></small></a></li>
+        </ul></li>
+        <li><a href="#dash" data-dash="cancelled">❌ Stornierte Bestellungen <small id="m-n-canc"></small></a></li>
         <li><a href="#dash" data-dash="income">Einnahmen</a></li>
         <li><a href="#dash" data-dash="sb">📦 Sammelbestellung</a></li>
         <li><a href="#dash" data-dash="refs">🎁 Gutschriften <small id="m-n-refs"></small></a></li>
@@ -2308,13 +2314,13 @@ const isPaid=o=>!!(o.paid||o.ordered||o.done);
 /* Neue Bestellungen: rote Markierung bei «Dashboard» und «Offene Bestellungen», bis «Offene Bestellungen» angetippt wird */
 function seenTs(){try{return +localStorage.getItem("novera-seen-open")||0}catch(e){return 0}}
 function updNew(){const seen=seenTs(),n=ORD.owner?ORD.list.filter(o=>stOf(o)==="open"&&(o.ts||0)>seen).length:0;
- const d=$("m-new-dash"),o=$("m-new-open");d.textContent=n;d.hidden=!n;o.hidden=!n;
+ const d=$("m-new-dash"),o=$("m-new-open");d.textContent=n;d.hidden=!n;o.hidden=!n;$("m-new-ord").hidden=!n;
  $("m-dash-li").querySelector(".grp").setAttribute("aria-label","Dashboard"+(n?`, ${n} neue Bestellung${n>1?"en":""}`:""))}
 function markOpenSeen(){const mx=ORD.list.reduce((m,o)=>Math.max(m,o.ts||0),seenTs());try{localStorage.setItem("novera-seen-open",String(mx))}catch(e){}updNew()}
 const ST_T={cart:"🛒 Im Warenkorb bei Chogan",cancelled:"Stornierte Bestellungen",open:"Offene Bestellungen",asked:"Bezahlung angefragt",paid:"Bezahlt",ordered:"Bestellt",done:"Abgeschlossene Bestellungen"};
 const ST_S={cart:" im Chogan-Warenkorb, noch nicht bezahlt (wartet auf die Sammelbestellung).",cancelled:" storniert (bezahlt, darum gespeichert).",open:" offen.",asked:" – Bezahlung angefragt, warten auf Zahlung.",paid:" bezahlt, noch nicht im Chogan-Warenkorb.",ordered:" bestellt, warten auf Lieferung.",done:" abgeschlossen."};
 const ST_E={cart:"Keine Bestellungen im Warenkorb. Tippe bei «Bezahlt» auf «Im Warenkorb», sobald du die Parfüms bei Chogan in den Warenkorb gelegt hast.",cancelled:"Keine stornierten Bestellungen. Hier landen bezahlte Bestellungen, die du stornierst. Unbezahlte löschst du einfach mit ×.",open:"Keine offenen Bestellungen.",asked:"Keine Bestellungen in «Bezahlung angefragt». Tippe bei einer offenen Bestellung auf «Bezahlung angefragt», sobald du die Zahlungsanfrage geschickt hast.",paid:"Keine Bestellungen in «Bezahlt». Tippe bei «Bezahlung angefragt» auf «Bezahlt», sobald das Geld da ist.",ordered:"Keine Bestellungen in «Bestellt». Tippe bei «Im Warenkorb» auf «Bestellt», sobald du bei Chogan bezahlt hast.",done:"Noch keine abgeschlossenen Bestellungen. Tippe bei einer bestellten Bestellung auf «Übergeben», sobald der Kunde sie hat."};
-function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,asked:0,paid:0,cart:0,ordered:0,done:0,cancelled:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ask").textContent=cnt.asked;$("m-n-paid").textContent=cnt.paid;$("m-n-cart").textContent=cnt.cart;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;$("m-n-canc").textContent=cnt.cancelled;updNew();
+function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,asked:0,paid:0,cart:0,ordered:0,done:0,cancelled:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ask").textContent=cnt.asked;$("m-n-paid").textContent=cnt.paid;$("m-n-cart").textContent=cnt.cart;$("m-n-act").textContent=cnt.open+cnt.asked+cnt.paid+cnt.cart+cnt.ordered;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;$("m-n-canc").textContent=cnt.cancelled;updNew();
  {const rk=new Set(all.filter(o=>o.refBy).map(o=>refKey(o.refBy)));$("m-n-refs").textContent=rk.size||"";}
  const incV=ORD.view==="income"||ORD.view==="refs"||ORD.view==="sb";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(ORD.view==="refs"){renderRefs();return}if(ORD.view==="sb"){renderSb();return}if(incV){renderIncome();return}
  const view=ST_T[ORD.view]?ORD.view:"open";$("dash-t").textContent=ST_T[view];
