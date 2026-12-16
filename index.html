@@ -2648,8 +2648,9 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-sb]"
  else{const v=$("sb-in").value;if(!v){toast("Bitte Datum und Uhrzeit wählen.");return}await sbSave(new Date(v).toISOString());toast("Gespeichert")}}catch(x){toast("Konnte nicht gespeichert werden.")}});
 function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnahmen";$("dash-sum").textContent="";
  const R=CONFIG.eurChf,toCHF=(v,c)=>c==="EUR"?v*R:v,FC=v=>esc(fmtC(r05(v,"CHF"),"CHF"));
- const paidAll=ORD.list.filter(isPaid).map(o=>({o,m:ordMoney(o),t:o.paidAt||o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
- if(!paidAll.length){box.innerHTML='<p class="dash-empty">Noch keine Einnahmen. Sobald du eine Bestellung auf «Bezahlt» setzt, erscheint sie hier.</p>';return}
+ /* Einnahmen zaehlen erst ab «Im Warenkorb» (Luca, 16.12.2026); stornierte bezahlte bleiben (CHF 5 Gebuehr) */
+ const paidAll=ORD.list.filter(o=>sbOf(o)>0||(o.cancelled&&isPaid(o))).map(o=>({o,m:ordMoney(o),t:o.incartAt||o.paidAt||o.orderedAt||o.ts||0})).sort((a,b)=>b.t-a.t);
+ if(!paidAll.length){box.innerHTML='<p class="dash-empty">Noch keine Einnahmen. Sobald du eine Bestellung auf «Im Warenkorb» setzt, erscheint sie hier.</p>';return}
  const sum=list=>list.reduce((a,{m})=>{for(const k of ["g","da","shipIn","post","fee","cost","rev","full","koll","profit","parf","etuis"])a[k]+=m[k];a.revC+=toCHF(m.rev,m.cur);a.profitC+=toCHF(m.profit,m.cur);a.kollC+=toCHF(m.koll,m.cur);a.n++;return a},{n:0,g:0,da:0,shipIn:0,post:0,fee:0,cost:0,rev:0,full:0,koll:0,profit:0,parf:0,etuis:0,revC:0,profitC:0,kollC:0});
  /* Zeitraum */
  const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),mStart=(y,m)=>new Date(y,m,1).getTime();
@@ -2667,7 +2668,7 @@ function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnah
  if(!ORD.sbb)sbbLoad();else{const nums=new Set([sbCur()]);ORD.list.forEach(o=>{const n=sbOf(o);if(n)nums.add(n)});
   h+=`<h4 class="inc-sbh">Pro Sammelbestellung</h4><div class="inc-sb">${[...nums].sort((a,b)=>b-a).map(n=>{const c=sbCalc(n);return `<a href="#dash" class="inc-sbr" data-incsb="${n}"><span><b>Sammelbestellung ${n}</b>${n===sbCur()?' <em class="sbb-run">läuft</em>':""}<small>${c.os.length} Best. · Einnahmen ${FC(c.rev)} · Kosten ${FC(c.cost)}${c.has?"":" (geschätzt)"}</small></span><b class="gold">${FC(c.mine)}</b></a>`}).join("")}</div>`}
  /* Noch offen (nicht bezahlt) */
- const op=ORD.list.filter(o=>!isPaid(o));if(op.length){const ov=op.reduce((a,o)=>{const m=ordMoney(o);return a+toCHF(m.rev,m.cur)},0);
+ const op=ORD.list.filter(o=>!isPaid(o)&&!o.cancelled);if(op.length){const ov=op.reduce((a,o)=>{const m=ordMoney(o);return a+toCHF(m.rev,m.cur)},0);
   h+=`<a href="#dash" class="inc-open" data-incgo="open"><span>Noch offen, nicht bezahlt</span><b>${op.length} Best. · ≈ ${FC(ov)}</b></a>`}
  /* Letzte 6 Monate */
  const MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],bars=[];
@@ -2694,7 +2695,7 @@ function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnah
   <div class="inc-row profit"><span>= Gewinn</span><b class="gold">${F(t.profit)}</b></div>
   ${c==="EUR"?`<div class="inc-row"><span>in Franken</span><span>≈ ${FC(t.profitC)}</span></div>`:""}`};
  h+=`<details class="inc-det"><summary>So setzt sich das zusammen</summary><div class="inc-box">${hasCHF?block("CHF"):""}${hasEUR?block("EUR"):""}</div>
-  <p class="hint inc-note">Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (verkauft für CHF 18 → Einkauf CHF 9). Die Lieferung (Post oder persönlich) zählt ganz als Gewinn. Abgezogen werden nur Einkauf und Rabatt.${hasEUR?` Euro: 1 EUR = ${R.toFixed(3)} CHF.`:""} Bei «🤝 Von Kollege» bekommt der Kollege: (was der Kunde bezahlt hat − halber Originalpreis der Produkte) ÷ 2. Versand und Zoll von Chogan zahlst du allein. Eine Bestellung zählt ab «Bezahlt».</p></details>`;
+  <p class="hint inc-note">Einkauf = ${Math.round(CONFIG.costRate*100)} % vom normalen Verkaufspreis (verkauft für CHF 18 → Einkauf CHF 9). Die Lieferung (Post oder persönlich) zählt ganz als Gewinn. Abgezogen werden nur Einkauf und Rabatt.${hasEUR?` Euro: 1 EUR = ${R.toFixed(3)} CHF.`:""} Bei «🤝 Von Kollege» bekommt der Kollege: (was der Kunde bezahlt hat − halber Originalpreis der Produkte) ÷ 2. Versand und Zoll von Chogan zahlst du allein. Eine Bestellung zählt ab «Im Warenkorb».</p></details>`;
  /* Einzelne Bestellungen */
  h+=`<h5 class="inc-h">Bestellungen · ${pl}</h5><ul class="inc-list">${paid.map(({o,m,t})=>{const eu=m.cur==="EUR";
   return `<li><div class="l"><b>${esc(((o.first||"")+" "+(o.last||"")).trim()||"Ohne Name")}</b><small>${esc(new Date(t).toLocaleDateString("de-CH",{day:"numeric",month:"short"}))} · ${[m.parf?`${m.parf} Parfüm${m.parf===1?"":"s"}`:"",m.etuis?`${m.etuis} Etui${m.etuis>1?"s":""}`:""].filter(Boolean).join(" + ")||"–"} · <span class="${o.cancelled?"wait":o.done?"ok":"wait"}">${o.cancelled?"storniert – Gebühr CHF "+STORNO_FEE:({paid:"bezahlt",cart:"im Warenkorb",ordered:"bestellt",done:"übergeben"})[stOf(o)]||"bezahlt"}</span>${m.koll?` · <span class="inc-koll">🤝 ${o.kollegeName?esc(o.kollegeName):"Kollege"} − ${esc(fmtC(m.koll,m.cur))}</span>`:""}</small></div>
