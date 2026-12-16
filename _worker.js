@@ -5,18 +5,20 @@ const OWN=/^orders\/[A-Za-z0-9_-]{20,64}$/;           // Kunden: nur eigene Best
 const ANY=/^[A-Za-z0-9_-]{1,40}\/[A-Za-z0-9_-]{1,64}$/;
 function isAdmin(req,env){const k=req.headers.get("x-admin-key")||"";const a=env.ADMIN_KEY||"";
   if(!a||k.length!==a.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^k.charCodeAt(i);return d===0}
-/* Rechnungsnummern: pro Jahr, vom Server vergeben. Neue Nummer = hoechste vorhandene Nummer + 1.
-   Wird die letzte Bestellung im Dashboard geloescht, wird ihre Nummer wieder frei (keine Luecke am Ende). */
+/* Rechnungsnummern: pro Jahr, vom Server vergeben. Neue Nummer = kleinste freie Nummer.
+   Wird eine (unbezahlte) Bestellung im Dashboard geloescht, wird ihre Nummer wieder frei und bei der naechsten Bestellung verwendet.
+   Bezahlte, stornierte Bestellungen bleiben gespeichert und behalten ihre Nummer. */
 let metaReady=false;
-async function maxNr(env,y,skip){const r=await env.DB.prepare("SELECT path,data FROM docs WHERE path LIKE 'orders/%'").all();
-  const re=new RegExp("^NP-"+y+"-(\\d+)$");let m=0;
+async function usedNrs(env,y,skip){const r=await env.DB.prepare("SELECT path,data FROM docs WHERE path LIKE 'orders/%'").all();
+  const re=new RegExp("^NP-"+y+"-(\\d+)$"),u=new Set();
   for(const x of r.results||[]){if(x.path===skip)continue;let l=[];try{l=JSON.parse(x.data).list||[]}catch(e){}
-    for(const o of l){const k=o&&typeof o.nr==="string"&&o.nr.match(re);if(k)m=Math.max(m,+k[1])}}
-  return m}
+    for(const o of l){const k=o&&typeof o.nr==="string"&&o.nr.match(re);if(k)u.add(+k[1])}}
+  return u}
 async function nextNr(env,ts,ctx={}){if(!metaReady){await env.DB.prepare("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,n INTEGER NOT NULL)").run();metaReady=true}
   const y=new Date(ts||Date.now()).getUTCFullYear(),re=new RegExp("^NP-"+y+"-(\\d+)$");
-  let m=await maxNr(env,y,ctx.skip);for(const u of ctx.used||[]){const k=String(u).match(re);if(k)m=Math.max(m,+k[1])}
-  const n=m+1;await env.DB.prepare("INSERT INTO meta(k,n) VALUES(?1,?2) ON CONFLICT(k) DO UPDATE SET n=?2").bind("nr-"+y,n).run();
+  const u=await usedNrs(env,y,ctx.skip);for(const v of ctx.used||[]){const k=String(v).match(re);if(k)u.add(+k[1])}
+  let n=1;while(u.has(n))n++;
+  await env.DB.prepare("INSERT INTO meta(k,n) VALUES(?1,?2) ON CONFLICT(k) DO UPDATE SET n=MAX(n,?2)").bind("nr-"+y,n).run();
   return "NP-"+y+"-"+String(n).padStart(4,"0")}
 const NR_RE=/^NP-\d{4}-\d{4,}$/;
 /* Nummern aus der gespeicherten Datei uebernehmen (per Zeitstempel), fehlende neu vergeben. Vom Browser gesendete Nummern zaehlen nie. */
