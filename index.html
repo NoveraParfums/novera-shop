@@ -2762,7 +2762,7 @@ $("dash-list").addEventListener("click",async e=>{if(ORD.view!=="refs")return;
  const sv=e.target.closest("[data-re-save]");if(!sv)return;const k=sv.dataset.reSave,box=sv.closest(".ref-ed");
  const nm=refShow(box.querySelector("[data-re-name]").value),amt=Math.max(0,Math.round((parseFloat(String(box.querySelector("[data-re-amt]").value).replace(",","."))||0)*20)/20);
  if(nm.split(" ").length<2){toast("Bitte Vor- und Nachnamen schreiben.");return}
- const nk=refKey(nm),list=ORD.list||[],n=list.filter(o=>o.refBy&&refKey(o.refBy)===k).length;ORD.refAdj=ORD.refAdj||{};
+ const nk=refKey(nm),list=ORD.list||[],n=list.filter(o=>o.refBy&&refKey(o.refBy)===k&&refStatus(o)==="ok").length;ORD.refAdj=ORD.refAdj||{};
  if(nk!==k)delete ORD.refAdj[k];if(amt!==n*REF_CHF)ORD.refAdj[nk]={amt};else delete ORD.refAdj[nk];
  try{await refAdjSave();if(nk!==k||list.some(o=>o.refBy&&refKey(o.refBy)===k&&o.refBy!==nm)){for(let i=0;i<list.length;i++){const o=list[i];if(o.refBy&&refKey(o.refBy)===k)await saveAdj(i,{refBy:nm},"Gespeichert")}}else toast("Gespeichert")}catch(x){toast("Konnte nicht gespeichert werden.")}
  ORD.refEd=null;renderDash()});
