@@ -496,6 +496,17 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .mail-btn svg{width:18px;height:18px;flex:0 0 auto}.mail-btn .ch{margin-left:auto;transition:transform .2s}.mail-btn.on .ch{transform:rotate(180deg)}.mail-btn.on{border-color:var(--gold)}
 .nr-tag{font-size:13px;color:var(--muted);margin:2px 0 6px}.nr-tag b{color:var(--gold);font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .mail-warn{margin:0 0 10px;font-size:13px;color:#ef8a7f}
+.rb{margin:12px 0 4px;border:1px solid var(--line);background:var(--bg)}
+.rb-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.rb-l{min-width:0}.rb-l b{display:inline;font-weight:600;font-size:15px;color:var(--fg)}.rb-l small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.rb-l .rc{margin-bottom:4px}.rb-l .dtag{display:table;margin:6px 0 0;font-style:normal}
+.rb-r{text-align:right;white-space:nowrap;flex:none}.rb-r b{display:block;font-weight:600;font-size:15px;color:var(--fg);font-variant-numeric:tabular-nums}.rb-r small{display:block;color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.rb-sums{padding:8px 14px 6px}
+.rb-s{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted);padding:2px 0;font-variant-numeric:tabular-nums}.rb-s.disc span:last-child{color:#9ccf8a}
+.rb-tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 14px;border-top:1px solid var(--gold-dim);background:rgba(196,152,108,.07)}
+.rb-tot>span:first-child{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}.rb-tot .gold{font-size:19px;font-variant-numeric:tabular-nums}
+.mo-o .rb-tot .gold{font-weight:700;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-o{min-width:0}.mail-p{min-width:0}.mail-prev{margin-top:12px;min-width:0;max-width:100%}.mail-prev>small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:6px}.mail-prev-b{background:#fff;border:1px solid var(--line);padding:clamp(8px,3vw,16px);max-height:520px;overflow:auto}
 .mail-p{border:1px solid var(--gold-dim);border-top:0;padding:12px 14px 14px;background:var(--surface2)}
 .mail-sal{display:flex;align-items:center;gap:6px;margin-bottom:10px}.mail-sal small{color:var(--muted);font-size:12.5px;margin-right:4px}.mail-sal button{border:1px solid var(--line);background:none;color:var(--muted);font:500 13px/1 var(--body);padding:7px 14px;cursor:pointer}.mail-sal button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
 .mail-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.mail-kinds button{border:1px solid var(--line);background:none;color:var(--muted);font:500 12.5px/1.2 var(--body);padding:8px 4px;cursor:pointer;min-height:40px}.mail-kinds button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
@@ -2203,6 +2214,18 @@ function rpUpd(){const ok=!!$("rp-text").value.trim()&&!!rpCat();const t=rpText(
  ["rp-wa","rp-mail"].forEach(id=>$(id).classList.toggle("off",!ok));$("rp-hint").hidden=!RP.imgs.length&&!ok?false:false}
 function rpThumbs(){$("rp-imgs").innerHTML=RP.imgs.map((u,i)=>`<div class="rp-th"><img src="${u}" alt=""><button type="button" data-rpdel="${i}" aria-label="Bild entfernen">×</button></div>`).join("");rpUpd()}
 function rpReset(){RP.imgs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});RP.imgs=[];$("rp-text").value="";$("rp-name").value="";$("rp-nr").value="";document.querySelectorAll("#rp-cats [data-rpc]").forEach(x=>x.setAttribute("aria-checked","false"));$("rp-err").hidden=true;rpThumbs()}
+/* Bestellung als Kassenbon: Parfüm links, Betrag rechts, Total gross (Dashboard + Meine Bestellungen) */
+function shipLV(o){const ov=o.shipOv||(o.noShip?"none":"");if(ov==="none")return["Lieferung","entfällt"];if(ov&&SHIP_OV[ov])return[SHIP_OV[ov][0],fmtC(shipOvCost(o),o.cur)];return[o.ship||"Lieferung",o.shipCost==null?"Preis folgt":money(+o.shipCost,o.shipCur)]}
+function rcptHtml(o,adm){const T=x=>adm?esc(x):esc(trS(x)),N=x=>`<span data-noi18n>${esc(x)}</span>`;
+ const rows=(o.items||[]).map(i=>{const q=+i.qty||0,p=+i.price||0,rc=itemCode(i);
+  const det=[i.ref?N(i.ref):"",i.size?T(i.size):""].filter(Boolean).join(" · ");
+  return `<div class="rb-row"><div class="rb-l">${adm?(rc?`<span class="rc">${esc(rc)}</span>`:`<span class="rc none">ohne Ref.</span>`):""}<b>${adm?esc(i.name):N(trS(i.name))}</b>${det?`<small>${det}</small>`:""}${o.disc?`<em class="dtag">${T(inDiscScope(o,i)?"mit Rabatt":"ohne Rabatt")}</em>`:""}</div><div class="rb-r"><b>${N(fmtC(p*q,o.cur))}</b><small>${N(q+" × "+fmtC(p,o.cur))}</small></div></div>`}).join("");
+ const [sl,sv]=shipLV(o),sum=[["Parfüms",fmtC(+o.goods||0,o.cur)]];
+ if(+o.discAmt)sum.push([adm?"Rabatt "+pctTxt(o.disc):"Rabatt","− "+fmtC(+o.discAmt,o.cur),1]);
+ if(adm&&+o.refCredit)sum.push(["Guthaben","− "+fmtC(+o.refCredit,o.cur),1]);
+ sum.push([sl,sv]);
+ const tot=adm?esc(o.total||""):esc(String(o.total||"").replace(" + Lieferung"," + "+trS("Lieferung")));
+ return `<div class="rb">${rows}<div class="rb-sums">${sum.map(([l,v,d])=>`<div class="rb-s${d?" disc":""}"><span>${T(l)}</span><span>${/^(CHF|EUR|− )/.test(v)?N(v):T(v)}</span></div>`).join("")}</div><div class="rb-tot"><span>${T("Gesamt")}</span><span class="gold" data-noi18n>${tot}</span></div></div>`}
 /* Meine Bestellungen (Verlauf dieses Geraets) */
 const MY_ST={open:["Eingegangen","Wir haben deine Bestellung erhalten."],asked:["Zahlung angefragt","Wir haben dir die Zahlungsanfrage geschickt."],paid:["Bezahlt","Danke! Deine Zahlung ist bei uns angekommen."],ordered:["Bestellt","Deine Parfüms sind bestellt und unterwegs zu uns."],done:["Abgeschlossen","Deine Bestellung ist abgeschlossen."]};
 const LOCALE={de:"de-CH",fr:"fr-CH",it:"it-CH",en:"en-GB"};
@@ -2213,8 +2236,7 @@ async function myOrdLoad(){const box=$("mo-list");box.innerHTML='<p class="dash-
  if(!list.length){box.innerHTML='<p class="dash-empty">Noch keine Bestellungen auf diesem Gerät.</p>';return}
  const loc=LOCALE[lang]||"de-CH";
  box.innerHTML=list.map(o=>{const st=stOf(o),[lab,note]=MY_ST[st];const d=new Date(o.ts||0);
-  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:""}<span data-noi18n>${esc(String(i.qty))} × ${esc(trS(i.name))}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(trS(i.size))}</span>${o.disc?`<small class="dtag">${inDiscScope(o,i)?"mit Rabatt":"ohne Rabatt"}</small>`:""}</li>`}).join("");
-  return `<div class="dash-o mo-o"><h4><span>${esc(d.toLocaleDateString(loc)+", "+d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}))}${o.nr?` · <span data-noi18n>${esc(o.nr)}</span>`:""}</span><span class="mo-st st-${st}">${esc(lab)}</span></h4><div class="mo-note">${esc(note)}</div><ul>${items}</ul>${o.disc?`<div>Rabatt: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div class="tot">Gesamt: <span class="gold" data-noi18n>${esc(String(o.total||"").replace(" + Lieferung"," + "+trS("Lieferung")))}</span></div></div>`}).join("")}
+  return `<div class="dash-o mo-o"><h4><span>${esc(d.toLocaleDateString(loc)+", "+d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}))}${o.nr?` · <span data-noi18n>${esc(o.nr)}</span>`:""}</span><span class="mo-st st-${st}">${esc(lab)}</span></h4><div class="mo-note">${esc(note)}</div>${rcptHtml(o,false)}</div>`}).join("")}
 $("m-myord").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");openLayer($("myord"));menuRet=true;myOrdLoad()},true);
 $("m-report").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeLayer(true);menuClosing=false;$("menu").classList.remove("out");rpUpd();openLayer($("report"),$("rp-text"));menuRet=true},true);
 $("rp-text").addEventListener("input",()=>{$("rp-err").hidden=true;rpUpd()});$("rp-name").addEventListener("input",rpUpd);$("rp-nr").addEventListener("input",rpUpd);
@@ -2264,12 +2286,10 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
  const dq=norm(($("dash-q").value||"").trim());const dHit=o=>!dq||norm([o.nr,(o.nr||"").replace(/-/g,""),o.first,o.last,o.first+" "+o.last,o.mail,o.phone,o.street,o.extra,o.zip,o.city,o.zip+" "+o.city,o.country,o.msg,...(o.items||[]).map(i=>i.name)].join(" | ")).includes(dq);
  const shown=all.map((o,k)=>[o,k]).filter(([o])=>stOf(o)===view).filter(([o])=>dHit(o));if(dq)$("dash-sum").textContent=`${shown.length} von ${n} gefunden.`;if(dq&&!shown.length){box.innerHTML='<p class="dash-empty">Keine Bestellung passt zu deiner Suche.</p>';return}
  box.innerHTML=shown.map(([o,k])=>{if(ORD.edit&&ORD.edit.key===edKey(o))return edCard();const d=new Date(o.ts||0);const when=d.toLocaleDateString("de-CH",{timeZone:"Europe/Zurich"})+", "+d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Zurich"})+" Uhr";
-  const items=(o.items||[]).map(i=>{const rc=itemCode(i);return `<li>${rc?`<span class="rc">${esc(rc)}</span>`:`<span class="rc none">ohne Ref.</span>`}${esc(String(i.qty))} × ${esc(i.name)}${i.ref?" ("+esc(i.ref)+")":""}, ${esc(i.size)}, <span class="pr">${esc(fmtC(+i.price||0,o.cur))}</span>${o.disc?`<small class="dtag">${inDiscScope(o,i)?"mit Rabatt":"ohne Rabatt"}</small>`:""}</li>`}).join("");
-  const ship=o.shipCost==null?"Preis folgt":money(+o.shipCost,o.shipCur);const nItems=(o.items||[]).reduce((n,i)=>n+(+i.qty||0),0);
   return `<div class="dash-o${o.done?" done":""}"><h4><span>${esc(o.first)} ${esc(o.last)}${o.source==="kopiert"?'<span class="src-mark">per Nachricht</span>':""}${o.kollege?`<span class="koll-mark">🤝 ${o.kollegeName?esc(o.kollegeName):"Kollege"}</span>`:""}</span><small>${esc(when)}</small></h4>${o.nr?`<div class="nr-tag">Rechnungsnr. <b data-noi18n>${esc(o.nr)}</b></div>`:""}
   ${o.edited?`<div class="meta ed-mark">Geändert am ${esc(fmtDT(o.edited))}</div>`:""}<div class="meta">${esc(o.mail)}${o.phone?" · "+esc(o.phone):""}${o.lang&&o.lang!=="de"?" · Sprache: "+esc(({fr:"Französisch",it:"Italienisch",en:"Englisch"})[o.lang]||o.lang):""}</div>
   <div>${esc(o.street)}${o.extra?"<br>"+esc(o.extra):""}<br>${esc(o.zip)} ${esc(o.city)}, ${esc(o.country)}</div>
-  <ul>${items}</ul><div>${nItems>1?"Parfüms":"Parfüm"}: <span class="pr">${esc(fmtC(+o.goods||0,o.cur))}</span></div>${o.disc?`<div>Rabatt ${esc(pctTxt(o.disc))}: <span class="pr">− ${esc(fmtC(+o.discAmt||0,o.cur))}</span></div>`:""}<div>${shipLine(o,ship)}</div><div class="tot">Gesamt: <span class="gold">${esc(o.total||"")}</span></div>
+  ${rcptHtml(o,true)}
   ${o.pay?`<div class="meta" style="margin-top:6px">Bezahlung: <b>${o.pay==="twint"?"TWINT"+(o.twint?" · "+esc(o.twint):""):"PayPal"}</b></div>`:""}
   ${o.msg?`<div class="meta" style="margin-top:6px">Mitteilung: ${esc(o.msg)}</div>`:""}
   ${o.refBy?`<div class="meta ref-line" style="margin-top:6px">🎁 Empfohlen von: <b>${esc(refShow(o.refBy))}</b></div>`:""}
@@ -2373,7 +2393,29 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
  return {to:o.mail||"",subj,body:L.join("\n")}}
 const MAIL_LOGO=(/^https?:/.test(location.origin)&&!/localhost|127\.0\.0\.1/.test(location.host)?location.origin:"https://noveraparfums.com")+"/assets/logo-full.png";
 const PP_PH="HIER DER PAYPAL LINK";
-function mailHtml(t){return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${esc(t).replace(/\n/g,"<br>").split(PP_PH).join(`<span style="background:#ffe600;color:#c00000;font-weight:bold;padding:2px 6px">${PP_PH}</span>`)}<br><br><img src="${MAIL_LOGO}" alt="Novera Parfums" width="140" style="display:block;width:140px;height:auto;border:0"></div>`}
+/* E-Mail als HTML: Bestellung als Tabelle (Artikel links, Betrag rechts, Total hervorgehoben). Text bleibt gleich. */
+const MH_IT=/^(\d+) × (.+?): ((?:CHF|EUR) -?[\d.]+)( \((?:mit|ohne) Rabatt\))?$/,MH_LI=/^(\d+) × (.+)$/,MH_SUM=/^([^:]+): (.+)$/,MH_SEP=/^—+$/;
+const MH_HEAD=new Set(["Bezahlung","Lieferung","Wie geht es weiter?","Im Paket:","Übergeben:","Betroffen:","Es geht an:","Sie haben zwei Möglichkeiten:"]);
+function mhName(n){const k=n.lastIndexOf(", ");return k>0&&/\d\s*ml$|^Etui|ml$/i.test(n.slice(k+2))?[n.slice(0,k),n.slice(k+2)]:[n,""]}
+function mhTable(rows,sums,total){const TD="padding:11px 14px;border-bottom:1px solid #eee5d8;vertical-align:top";
+ let h=`<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;max-width:540px;border-collapse:collapse;border:1px solid #e6dccf;margin:6px 0 4px;font-family:Arial,Helvetica,sans-serif"><tr><td colspan="2" style="padding:9px 14px;background:#faf6f0;border-bottom:1px solid #e6dccf;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a67c52;font-weight:bold">Ihre Bestellung</td></tr>`;
+ rows.forEach(m=>{const [nm,sz]=mhName(m[2]),q=+m[1],tot=m[3],cur=tot.slice(0,3),each=q>1?`${q} × ${cur} ${(parseFloat(tot.slice(4))/q).toFixed(2)}`:`${q} Stück`,tag=m[4]?m[4].trim().slice(1,-1):"";
+  h+=`<tr><td style="${TD}"><div style="font-size:15px;font-weight:bold;color:#222">${esc(nm)}</div><div style="font-size:12.5px;color:#888;margin-top:2px">${esc([sz,tag].filter(Boolean).join(" · "))}</div></td><td align="right" style="${TD};text-align:right;white-space:nowrap"><div style="font-size:15px;font-weight:bold;color:#222">${esc(tot)}</div><div style="font-size:12px;color:#888;margin-top:2px">${esc(each)}</div></td></tr>`});
+ sums.forEach((m,k)=>{const neg=/^−/.test(m[2]),pad=`padding:${k?3:10}px 14px ${k===sums.length-1?10:3}px`;
+  h+=`<tr><td style="${pad};font-size:13.5px;color:#666">${esc(m[1])}</td><td align="right" style="${pad};font-size:13.5px;text-align:right;white-space:nowrap;color:${neg?"#2e7d32":"#444"}">${esc(m[2])}</td></tr>`});
+ if(total)h+=`<tr><td style="padding:13px 14px;background:#17110c;color:#f3ece2;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold">Total</td><td align="right" style="padding:13px 14px;background:#17110c;color:#e2b04a;font-size:19px;font-weight:bold;text-align:right;white-space:nowrap">${esc(total)}</td></tr>`;
+ return h+"</table>"}
+function mhList(items){return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #e6dccf;margin:4px 0;min-width:260px;font-family:Arial,Helvetica,sans-serif">${items.map((m,k)=>{const [nm,sz]=mhName(m[2]);return `<tr><td style="padding:9px 14px;${k?"border-top:1px solid #eee5d8;":""}font-size:14px;color:#a67c52;font-weight:bold;white-space:nowrap">${esc(m[1])} ×</td><td style="padding:9px 14px 9px 0;${k?"border-top:1px solid #eee5d8;":""}font-size:14px;color:#222"><b>${esc(nm)}</b>${sz?`<span style="color:#888"> · ${esc(sz)}</span>`:""}</td></tr>`}).join("")}</table>`}
+function mailHtml(t){const L=String(t).split("\n"),out=[];let i=0;
+ while(i<L.length){const l=L[i];
+  if(MH_IT.test(l)){const rows=[],sums=[];let total="";while(i<L.length&&MH_IT.test(L[i]))rows.push(L[i++].match(MH_IT));
+   while(i<L.length&&!/^Total: /.test(L[i])&&(MH_SEP.test(L[i])||MH_SUM.test(L[i]))){if(!MH_SEP.test(L[i]))sums.push(L[i].match(MH_SUM));i++}
+   if(i<L.length&&/^Total: /.test(L[i]))total=L[i++].slice(7);out.push(mhTable(rows,sums,total));continue}
+  if(MH_LI.test(l)&&i>0&&/:$/.test(L[i-1])){const it=[];while(i<L.length&&MH_LI.test(L[i])&&!MH_IT.test(L[i]))it.push(L[i++].match(MH_LI));out.push(mhList(it));continue}
+  if(/^Bestellung vom /.test(l)){let m=esc(l);if(/^Rechnungsnummer: /.test(L[i+1]||"")){m+=` · Rechnungsnummer <b style="color:#a67c52;white-space:nowrap">${esc(L[i+1].slice(17))}</b>`;i++}out.push(`<div style="font-size:12.5px;color:#888">${m}</div>`);i++;continue}
+  if(MH_HEAD.has(l.trim())){out.push(`<div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#a67c52;font-weight:bold;margin:2px 0 4px">${esc(l.replace(/:$/,""))}</div>`);i++;continue}
+  out.push(l.trim()?`<div>${esc(l)}</div>`:`<div style="height:12px;line-height:12px;font-size:12px">&nbsp;</div>`);i++}
+ return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${out.join("").split(PP_PH).join(`<span style="background:#ffe600;color:#c00000;font-weight:bold;padding:2px 6px">${PP_PH}</span>`)}<br><img src="${MAIL_LOGO}" alt="Novera Parfums" width="140" style="display:block;width:140px;height:auto;border:0"></div>`}
 function copyRich(t){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){return navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([mailHtml(t)],{type:"text/html"}),"text/plain":new Blob([t],{type:"text/plain"})})]).then(()=>true,()=>copyPlain(t))}}catch(e){}return copyPlain(t)}
 function mailTags(o){const ov=o.shipOv||(o.noShip?"none":""),k=ov||(o.ship==="Per Post"?"post":"personal");
  return [o.pay==="paypal"?"PayPal":o.pay==="twint"?"TWINT":"Zahlung offen",({post:"Post",postdisc:"Post",personal:"Persönlich",underway:"Unterwegs",friend:"Persönlich",none:"Ohne Lieferung"})[k],o.country==="Deutschland"?"Deutschland · Euro":""].filter(Boolean)}
@@ -2382,13 +2424,13 @@ function mailPanel(o,k){const m=confMail(o),kd=mailKind(o),key=edKey(o)+"|"+kd,b
  <div class="mail-f"><small>An</small><b>${esc(m.to)||"– keine E-Mail –"}</b>${m.to?`<button type="button" data-mcp="to" data-mk="${k}">Kopieren</button>`:""}</div>
  <div class="mail-f"><small>Betreff</small><b>${esc(m.subj)}</b><button type="button" data-mcp="subj" data-mk="${k}">Kopieren</button></div>
  ${body.includes(PP_PH)?`<p class="mail-pp">⚠️ Vor dem Senden: <b>${PP_PH}</b> durch deinen PayPal-Link ersetzen.</p>`:""}<textarea class="mail-t" data-mtx="${k}" rows="14" aria-label="Text der E-Mail">${esc(body)}</textarea>
- <div class="mail-logo"><img src="assets/logo-full.png" alt="Novera Parfums" width="90"><small>Das Logo kommt beim «Text kopieren» unten mit. Beim Öffnen in der Mail-App fehlt es.</small></div>
+ <div class="mail-prev"><small>Vorschau – so sieht die Mail nach «Text kopieren» aus (mit Logo). Beim Öffnen in der Mail-App kommt nur der reine Text.</small><div class="mail-prev-b" data-mprev="${k}">${mailHtml(body)}</div></div>
  <div class="mail-act"><button class="st-btn" type="button" data-mcp="body" data-mk="${k}">Text kopieren</button>${m.to?`<button class="st-back" type="button" data-mopen="${k}">In Mail-App öffnen</button>`:""}</div>
  ${ORD.mailEdit[key]!=null?`<button class="mail-reset" type="button" data-mreset="${k}">Änderungen verwerfen</button>`:""}</div>`}
 function copyPlain(t){return new Promise(res=>{const fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();res(ok)};
  try{navigator.clipboard.writeText(t).then(()=>res(true),fb)}catch(e){fb()}})}
 const mKey=o=>edKey(o)+"|"+mailKind(o);
-$("dash-list").addEventListener("input",e=>{const t=e.target.closest("[data-mtx]");if(!t)return;ORD.mailEdit[mKey(ORD.list[+t.dataset.mtx])]=t.value});
+$("dash-list").addEventListener("input",e=>{const t=e.target.closest("[data-mtx]");if(!t)return;ORD.mailEdit[mKey(ORD.list[+t.dataset.mtx])]=t.value;const pv=document.querySelector(`[data-mprev="${t.dataset.mtx}"]`);if(pv)pv.innerHTML=mailHtml(t.value)});
 $("dash-list").addEventListener("click",async e=>{
  const tg=e.target.closest("[data-mail]");if(tg){const key=edKey(ORD.list[+tg.dataset.mail]);ORD.mailOpen.has(key)?ORD.mailOpen.delete(key):ORD.mailOpen.add(key);renderDash();return}
  const sb=e.target.closest("[data-msal]");if(sb){saveAdj(+sb.dataset.mk,{sal:sb.dataset.msal},"Anrede: "+sb.dataset.msal);return}
