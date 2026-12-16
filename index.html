@@ -347,7 +347,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .drawer .grp[aria-expanded="false"] svg{transform:rotate(-90deg)}
 .drawer .sub{overflow:hidden;transition:max-height .3s ease;max-height:1200px}
 .drawer .sub[data-closed]{max-height:0}
-.drawer .sub a{padding-left:20px;font-size:20px;min-height:46px}
+.drawer .sub a{padding-left:20px;font-size:20px;min-height:46px;line-height:1.25;padding-top:6px;padding-bottom:6px;box-sizing:border-box}.drawer .sub li{flex-shrink:0}
 .one-size{font-size:18px;color:var(--fg);padding:10px 0 4px;border-bottom:1px solid var(--line);margin-bottom:6px}
 
 .sim-t{margin-top:26px}
@@ -2116,7 +2116,10 @@ function applyDock(){const m=$("menu"),on=DOCK.matches;document.documentElement.
  if(on){if(openEl===m){openEl=null;scrim.hidden=true;document.body.style.overflow=""}m.classList.remove("out");m.hidden=false}
  else if(openEl!==m)m.hidden=true}
 applyDock();DOCK.addEventListener?DOCK.addEventListener("change",applyDock):DOCK.addListener(applyDock);
-document.querySelectorAll("#menu .grp").forEach(g=>g.onclick=e=>{const b=e.currentTarget,s=$(b.getAttribute("aria-controls")),o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);if(o)s.setAttribute("data-closed","");else s.removeAttribute("data-closed")});
+/* Untermenues: Hoehe aus dem Inhalt messen; offen = keine Hoehenbegrenzung (nichts wird abgeschnitten, auch auf iPhone/Safari) */
+function subOpen(s){s.removeAttribute("data-closed");s.style.maxHeight=s.scrollHeight+"px";clearTimeout(s._st);s._st=setTimeout(()=>{if(!s.hasAttribute("data-closed")){s.style.maxHeight="none";s.style.overflow="visible"}},320)}
+function subClose(s){clearTimeout(s._st);s.style.overflow="";s.style.maxHeight=s.scrollHeight+"px";void s.offsetHeight;s.setAttribute("data-closed","");s.style.maxHeight="0px"}
+document.querySelectorAll("#menu .grp").forEach(g=>g.onclick=e=>{const b=e.currentTarget,s=$(b.getAttribute("aria-controls")),o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);if(o)subClose(s);else subOpen(s)});
 $("menu").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a||a.dataset.open)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));closeLayer();setTimeout(()=>t&&t.scrollIntoView({behavior:"smooth",block:"start"}),260)});
 /* ===== Adresse: PLZ / Ort / Strasse ===== */
 const AD={pl:{},plP:{},st:{},stP:{}};
