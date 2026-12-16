@@ -475,11 +475,11 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .dash-o h4 small{color:var(--muted);font-weight:400}
 .dash-o .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
 .dash-o ul{margin:8px 0;padding-left:18px}
-.dash-o .rc{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.04em;color:#2a1d05;background:linear-gradient(100deg,#c9952f 0%,#f6d77c 50%,#e2b04a 100%);box-shadow:0 0 8px rgba(240,195,90,.45);border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap}
-.dash-o .rc.none{background:#3a3a3a;color:#bbb;font-weight:500}
+.dash-o .rc,.sbb .rc{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.04em;color:#2a1d05;background:linear-gradient(100deg,#c9952f 0%,#f6d77c 50%,#e2b04a 100%);box-shadow:0 0 8px rgba(240,195,90,.45);border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.dash-o .rc.none,.sbb .rc.none{background:#3a3a3a;color:#bbb;font-weight:500}
 .dash-o .pr{color:var(--gold);text-shadow:0 0 10px rgba(201,169,110,.55)}
 .dash-o .tot{color:var(--gold);font-weight:600;margin-top:2px}
-.dash-o .gold{font-weight:700;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(240,195,90,.45))}
+.dash-o .gold,.sbb .gold{font-weight:700;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(240,195,90,.45))}
 .dash-o label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;cursor:pointer}
 .dash-empty{color:var(--muted);margin-top:18px}
 .mail-pp{background:#ffe600;color:#7a0000;padding:8px 12px;margin:8px 0;font-size:14px}
@@ -506,6 +506,9 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .inc-sbh{font-family:var(--body);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:20px 0 8px}
 .inc-sb{border:1px solid var(--line)}.inc-sbr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}.inc-sbr:last-child{border-bottom:0}.inc-sbr:hover{background:rgba(196,152,108,.05)}
 .inc-sbr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.inc-sbr>b{white-space:nowrap;font-size:17px}
+.sbb-l li.sbb-o{display:block;padding:0}.sbb-ot{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;background:none;border:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}.sbb-ot small{display:block;color:var(--muted);font-size:12.5px}
+.sbb-ot .sbb-amt{display:flex;align-items:center;gap:8px}.sbb-ot .ch{width:18px;height:18px;color:var(--gold);transition:transform .2s}.sbb-o.open .sbb-ot .ch{transform:rotate(180deg)}
+.sbb-od{padding:0 0 12px}.sbb-oc{font-size:13.5px;color:var(--fg);line-height:1.5}.sbb-oc .do-msg{color:#e6c77a;font-size:13px;margin-top:6px;padding:5px 8px;border-left:2px solid var(--gold);background:rgba(196,152,108,.08)}.sbb-os{margin-top:8px}
 .sbb-h{font-family:var(--display);font-size:26px;font-weight:500;margin:22px 0 4px}
 .sbb{border:1px solid var(--line);background:var(--surface2);margin-top:10px}.sbb.run{border-color:var(--gold-dim)}
 .sbb-top{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;background:none;border:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
@@ -2524,7 +2527,7 @@ function renderSb(){const box=$("dash-list");$("dash-t").textContent="📦 Samme
  <div class="row"><button class="btn" type="button" data-sb="save">Speichern</button></div></div>
  ${sbBookHtml()}`}
 /* ---- Sammelbestellungen nummeriert (nur Dashboard): settings/sbbook {cur, list:[{nr,start,end,prod,ship,zoll}]} ---- */
-ORD.sbb=null;ORD.sbOpen=new Set();
+ORD.sbb=null;ORD.sbOpen=new Set();ORD.sbOrdOpen=new Set();
 async function sbbLoad(){if(!ORD.db||ORD.sbb)return;try{const d=await ORD.db.doc("settings/sbbook").get();const x=(d.exists&&d.data())||{};ORD.sbb={cur:+x.cur||1,list:Array.isArray(x.list)?x.list:[]}}catch(e){ORD.sbb={cur:1,list:[]}}renderDash()}
 async function sbbSave(){await ORD.db.doc("settings/sbbook").set({cur:ORD.sbb.cur,list:ORD.sbb.list})}
 const sbTot=r=>Math.max(0,(+r.prod||0)+(+r.ship||0)+(+r.zoll||0)-(+r.self||0))*(r.cur==="EUR"?(+r.rate||CONFIG.eurChf):1);
@@ -2542,7 +2545,7 @@ function sbBookHtml(){if(!ORD.sbb){sbbLoad();return '<p class="hint">Sammelbeste
  const paidWait=ORD.list.filter(o=>stOf(o)==="paid");
  return `<h3 class="sbb-h">Sammelbestellungen</h3><p class="hint">Sobald du eine Bestellung auf «Bestellt» setzt, kommt sie in die laufende Sammelbestellung. Trag danach ein, was dich die Bestellung bei Chogan gekostet hat – in Euro wie auf der Chogan-Seite (mit Kurs) oder in Franken wie auf deiner Kartenabrechnung. Die Kunden sehen diese Nummern nicht.</p>`+
  [...nums].sort((a,b)=>b-a).map(n=>{const c=sbCalc(n),run=n===cur,op=run||ORD.sbOpen.has(n),r=c.r,v=k=>r[k]==null?"":esc(String(r[k]));
-  const list=c.rows.length?c.rows.map(x=>`<li><span><b>${esc(x.o.first)} ${esc(x.o.last)}</b>${x.o.kollege?` <em class="sbb-k">🤝 ${esc(x.o.kollegeName||"Kollege")}</em>`:""}<small>${esc(x.o.nr||"")} · ${(x.o.items||[]).reduce((a,i)=>a+(+i.qty||0),0)} Artikel${x.o.done?" · übergeben":""}</small></span><span class="sbb-amt">${F(x.rev)}</span></li>`).join(""):`<li class="sbb-none">Noch keine Bestellung auf «Bestellt» gesetzt.</li>`;
+  const list=c.rows.length?c.rows.map(x=>{const o=x.o,key=edKey(o),oo=ORD.sbOrdOpen.has(key);return `<li class="sbb-o${oo?" open":""}"><button class="sbb-ot" type="button" data-sbo="${esc(key)}" aria-expanded="${oo}"><span><b>${esc(o.first)} ${esc(o.last)}</b>${o.kollege?` <em class="sbb-k">🤝 ${esc(o.kollegeName||"Kollege")}</em>`:""}<small>${esc(o.nr||"")} · ${(o.items||[]).reduce((a,i)=>a+(+i.qty||0),0)} Artikel${o.done?" · übergeben":""}</small></span><span class="sbb-amt">${F(x.rev)}<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></button>${oo?`<div class="sbb-od"><div class="sbb-oc">${esc([o.street,o.extra,[o.zip,o.city].filter(Boolean).join(" ")].filter(Boolean).join(", "))}${o.country&&o.country!=="Schweiz"?", "+esc(o.country):""}<br>${esc(o.mail||"")}${o.phone?" · Tel. "+esc(o.phone):""}${o.msg?`<div class="do-msg">Notiz: ${esc(o.msg)}</div>`:""}</div>${rcptHtml(o,true)}<div class="sbb-sum sbb-os"><div><span>Kostenanteil${c.has?"":" (geschätzt)"}</span><span>− ${F(x.cost)}</span></div><div class="t"><span>Gewinn dieser Bestellung</span><span>${F(x.profit)}</span></div>${o.kollege&&x.profit>0?`<div><span>davon ${esc(o.kollegeName||"Kollege")}</span><span>− ${F(x.profit/2)}</span></div>`:""}</div></div>`:""}</li>`}).join(""):`<li class="sbb-none">Noch keine Bestellung auf «Bestellt» gesetzt.</li>`;
   return `<div class="sbb${run?" run":""}"><button class="sbb-top" type="button" data-sbt="${n}" aria-expanded="${op}"><span><b>Sammelbestellung ${n}</b> ${run?'<em class="sbb-run">läuft</em>':""}<small>${c.os.length} ${c.os.length===1?"Bestellung":"Bestellungen"} · Einnahmen ${F(c.rev)}${c.has?" · Gewinn "+F(c.mine):""}</small></span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
   ${op?`<div class="sbb-b"><ul class="sbb-l">${list}</ul>
   ${run&&paidWait.length?`<p class="hint sbb-wait">Bezahlt, aber noch nicht auf «Bestellt»: ${paidWait.map(o=>esc(o.first+" "+o.last)).join(", ")}</p>`:""}
@@ -2551,6 +2554,7 @@ function sbBookHtml(){if(!ORD.sbb){sbbLoad();return '<p class="hint">Sammelbeste
   ${run?`<button class="btn sbb-next" type="button" data-sbnext="${n}">Sammelbestellung ${n} abschliessen – ${n+1} starten</button>`:""}</div>`:""}</div>`}).join("")}
 document.addEventListener("click",async e=>{if(!$("dash").contains(e.target))return;
  const g=e.target.closest("[data-incsb]");if(g){e.preventDefault();ORD.sbOpen.add(+g.dataset.incsb);ORD.view="sb";renderDash();setTimeout(()=>{const x=document.querySelector(`[data-sbt="${g.dataset.incsb}"]`);x&&x.scrollIntoView({block:"start",behavior:"smooth"})},50);return}
+ const so=e.target.closest("[data-sbo]");if(so){const k=so.dataset.sbo;if(ORD.sbOrdOpen.has(k))ORD.sbOrdOpen.delete(k);else ORD.sbOrdOpen.add(k);renderDash();return}
  const t=e.target.closest("[data-sbt]");if(t){const n=+t.dataset.sbt;if(ORD.sbOpen.has(n))ORD.sbOpen.delete(n);else ORD.sbOpen.add(n);renderDash();return}
  const sv=e.target.closest("[data-sbsave]");if(sv){const n=+sv.dataset.sbsave,r=sbRec(n);document.querySelectorAll(`[data-sbn="${n}"]`).forEach(i=>{const v=String(i.value).trim().replace(",",".");r[i.dataset.sbc]=i.dataset.sbc==="cur"?i.value:(v===""?null:Math.max(0,parseFloat(v)||0))});
   try{await sbbSave();toast("Kosten gespeichert");renderDash()}catch(x){toast("Konnte nicht gespeichert werden.")}return}
