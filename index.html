@@ -508,6 +508,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .sb-mark{font-size:11.5px;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold-dim);padding:1px 7px;white-space:nowrap}
 .inc-sbh{font-family:var(--body);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:20px 0 8px}
 .sbb-nx{padding:0 16px 16px}.sbb:not(:has(.sbb-b)) .sbb-nx{padding-top:4px}
+.puse{margin:4px 0 14px}.puse .lab{display:block;margin-bottom:4px}.puse .pdesc{margin:0}
 .inc-sb{border:1px solid var(--line)}.inc-sbr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}.inc-sbr:last-child{border-bottom:0}.inc-sbr:hover{background:rgba(196,152,108,.05)}
 .inc-sbr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.inc-sbr>b{white-space:nowrap;font-size:17px}
 .sbb-l li.sbb-o{display:block;padding:0}.sbb-ot{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;background:none;border:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}.sbb-ot small{display:block;color:var(--muted);font-size:12.5px}
@@ -878,6 +879,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
 <p class="pcode" id="p-code"></p>
   <p class="pfam" id="p-fam"></p>
   <p class="pdesc" id="p-desc"></p>
+  <div class="puse" id="p-use" hidden><span class="lab">Anwendung</span><p class="pdesc" id="p-use-txt"></p></div>
   <p class="pqual" id="p-qual" hidden>Ohne Wasser – nur Duft und Bio-Alkohol. Darum riecht das Parfüm intensiver und hält länger.</p>
   <p class="hint" id="p-note">Abgebildet ist der olfazeta-Flakon.</p>
   <div id="p-size-wrap"><label class="lab" for="p-size">Flakongrösse</label><select class="input" id="p-size"></select></div>
@@ -1251,7 +1253,9 @@ const I18N={
 "Etui Bronze":["Étui bronze","Astuccio bronzo","Bronze case"],
 "Etui Rosé":["Étui rosé","Astuccio rosa cipria","Blush pink case"],
 "Etui Taupe":["Étui taupe","Astuccio tortora","Taupe case"],
-"Etui und 15-ml-Flakon gehören zusammen: Du steckst den Flakon ins Etui und setzt den Deckel oben drauf. Nur so kannst du ihn sprühen. Ist der Flakon leer, entsorgst du ihn richtig und steckst einfach einen neuen hinein. Das Etui ist klein und handlich, passt in jede Tasche und ist überall dabei, wenn du unterwegs deinen Duft brauchst.":["L’étui et le flacon de 15 ml vont ensemble : tu glisses le flacon dans l’étui et tu poses le capuchon dessus. C’est seulement ainsi que tu peux le vaporiser. Quand le flacon est vide, tu le jettes correctement et tu en glisses simplement un nouveau. Petit et pratique, l’étui tient dans n’importe quel sac et t’accompagne partout quand tu as besoin de ton parfum en déplacement.","Astuccio e flacone da 15 ml vanno insieme: infili il flacone nell’astuccio e metti il tappo sopra. Solo così puoi spruzzarlo. Quando il flacone è vuoto, lo smaltisci correttamente e ne infili semplicemente uno nuovo. L’astuccio è piccolo e pratico, sta in ogni borsa e ti accompagna ovunque quando ti serve il tuo profumo fuori casa.","The case and the 15 ml bottle belong together: you slide the bottle into the case and put the cap on top. That’s the only way to spray it. When the bottle is empty, dispose of it properly and simply slide in a new one. The case is small and handy, fits in any bag and goes everywhere with you when you need your fragrance on the go."],
+"Das Etui ist klein und handlich, passt in jede Tasche und ist überall dabei, wenn du unterwegs deinen Duft brauchst.":["Petit et pratique, l’étui tient dans n’importe quel sac et t’accompagne partout quand tu as besoin de ton parfum en déplacement.","L’astuccio è piccolo e pratico, sta in ogni borsa e ti accompagna ovunque quando ti serve il tuo profumo fuori casa.","The case is small and handy, fits in any bag and goes everywhere with you when you need your fragrance on the go."],
+"Etui und 15-ml-Flakon gehören zusammen. Du steckst den Flakon ins Etui und setzt den Deckel oben drauf. Nur so kannst du ihn sprühen. Ist der Flakon leer, entsorgst du ihn richtig und ersetzt ihn durch einen neuen: einfach hineinlegen, Deckel wieder drauf, und du kannst ihn wieder benutzen.":["L’étui et le flacon de 15 ml vont ensemble. Tu glisses le flacon dans l’étui et tu poses le capuchon dessus. C’est seulement ainsi que tu peux le vaporiser. Quand le flacon est vide, tu le jettes correctement et tu le remplaces par un nouveau : il suffit de le glisser dedans, de remettre le capuchon, et tu peux l’utiliser à nouveau.","Astuccio e flacone da 15 ml vanno insieme. Infili il flacone nell’astuccio e metti il tappo sopra. Solo così puoi spruzzarlo. Quando il flacone è vuoto, lo smaltisci correttamente e lo sostituisci con uno nuovo: basta infilarlo, rimettere il tappo e puoi usarlo di nuovo.","The case and the 15 ml bottle belong together. You slide the bottle into the case and put the cap on top. That’s the only way to spray it. When the bottle is empty, dispose of it properly and replace it with a new one: just slide it in, put the cap back on, and you can use it again."],
+"Anwendung":["Utilisation","Utilizzo","How to use"],
 "Etui Nachtblau":["Étui bleu nuit","Astuccio blu notte","Midnight blue case"],
 "Etui Rosa-Braun":["Étui rose-brun","Astuccio rosa-marrone","Pink-brown case"],
 "Etui Rot-Pink":["Étui rouge-rose","Astuccio rosso-rosa","Red-pink case"],
@@ -1731,7 +1735,7 @@ const RES=new Set(Object.values(NEWIDX));let k=0;
 const NOIMG=new Set(["damen:Flourish","luxury:Sirocco"]);
 P.forEach(p=>{const key=p.cat+":"+p.name;if(NEWIDX[key]!=null)p.img=NEWIDX[key]+"-scene";else if(NOIMG.has(key))p.img="";else{while(RES.has(k))k++;p.img=(k++)+"-scene";}});
 const ETUIS=[["Etui Rot",10.5,"#8e2433","004"],["Etui Türkis",10.5,"#2a7f80","005"],["Etui Schwarz",10.5,"#2a2624","006"],["Etui Rosé",13,"#e3b8ae","014"],["Etui Creme",13,"#e6dccb","010"],["Etui Hellgrün",13,"#a9c7a0","012"],["Etui Lavendel",13,"#b1a3cf","011"],["Etui Taupe",13,"#9c8574","015"],["Etui Schwarz in Lederoptik",15,"#1d1b1a","009"],["Etui Bordeaux in Lederoptik",15,"#5e1a28","008"],["Etui Nachtblau",13,"#2a2f66","016"],["Etui Rosa-Braun",13,"#b77a6b","017"],["Etui Rot-Pink",13,"#d22a55","018"]];
-const ETUI_DESC="Etui und 15-ml-Flakon gehören zusammen: Du steckst den Flakon ins Etui und setzt den Deckel oben drauf. Nur so kannst du ihn sprühen. Ist der Flakon leer, entsorgst du ihn richtig und steckst einfach einen neuen hinein. Das Etui ist klein und handlich, passt in jede Tasche und ist überall dabei, wenn du unterwegs deinen Duft brauchst.";
+const ETUI_DESC="Das Etui ist klein und handlich, passt in jede Tasche und ist überall dabei, wenn du unterwegs deinen Duft brauchst.",ETUI_USE="Etui und 15-ml-Flakon gehören zusammen. Du steckst den Flakon ins Etui und setzt den Deckel oben drauf. Nur so kannst du ihn sprühen. Ist der Flakon leer, entsorgst du ihn richtig und ersetzt ihn durch einen neuen: einfach hineinlegen, Deckel wieder drauf, und du kannst ihn wieder benutzen.";
 const NEW_ETUIS=["Etui Nachtblau","Etui Rosa-Braun","Etui Rot-Pink","Etui Rosé","Etui Taupe"];
 ETUIS.forEach(([n,p,t,c])=>P.push({id:P.length,cat:"etuis",name:n,ref:"",sizes:[["Stück",p]],isNew:NEW_ETUIS.includes(n),tone:t,img:"etui-"+c+"-scene"}));
 [["Baby Boy","#5f7894","045"],["Baby Girl","#a3707e","058"],["Baby Joy","#9c8648","059"]].forEach(([n,t,c])=>P.push({id:P.length,cat:"baby",name:n,ref:"",sizes:[["30 ml",29]],tone:t,img:"baby-"+c+"-scene"}));
@@ -1923,6 +1927,7 @@ function openPick(id){
   if(cur.main){$("p-fam").className="pfam fam-"+cur.main;$("p-fam").textContent=FAMTXT[cur.main][0];$("p-desc").textContent=FAMTXT[cur.main][1];}
   $("p-fam").hidden=$("p-desc").hidden=!cur.main;
   if(cur.cat==="etuis"){$("p-desc").textContent=ETUI_DESC;$("p-desc").hidden=false}
+  $("p-use").hidden=cur.cat!=="etuis";if(cur.cat==="etuis")$("p-use-txt").textContent=ETUI_USE;
   $("p-note").hidden=!cur.perfume;$("p-qual").hidden=!cur.perfume;$("p-note").textContent=(IMG[cur.img]||"").includes("olfazeta")?"Abgebildet ist der olfazeta-Flakon. Die Bildwelt zeigt den Charakter des Dufts.":(IMG[cur.img]?"Die Abbildung zeigt vorläufig die Duftreferenz, nicht den gelieferten Flakon.":"Das Produktbild für diesen Duft folgt.");
   $("p-size").innerHTML=cur.sizes.map(([s,v],i)=>`<option value="${i}">${s==="Stück"?"Stückpreis":s} · ${chf(saleP(cur,v))}${saleOn(cur)?" (−"+SALE.pct+" %)":""}</option>`).join("");
   $("p-size-wrap").hidden=cur.sizes.length<2;
