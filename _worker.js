@@ -31,7 +31,7 @@ async function numberList(env,list,stored,skip){const byTs=new Map();(stored||[]
 let FX=null;
 function parseEcb(xml){const d=(xml.match(/time=['"](\d{4}-\d{2}-\d{2})['"]/)||[])[1],r=(xml.match(/currency=['"]CHF['"]\s+rate=['"]([\d.]+)['"]/)||[])[1];return r?{rate:+r,date:d||null,src:"EZB"}:null}
 async function getFx(){if(FX&&Date.now()-FX.at<6*3600e3)return FX.v;
-  try{const r=await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",{cf:{cacheTtl:3600}});const v=parseEcb(await r.text());if(v){FX={at:Date.now(),v};return v}}catch(e){}
+  try{const r=await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",{cf:{cacheTtl:3600}});const v=parseEcb(await r.text());if(v){v.fetchedAt=Date.now();FX={at:Date.now(),v};return v}}catch(e){}
   return FX?FX.v:null}
 async function api(req,env,url){
   if(url.pathname==="/api/fx"){const v=await getFx();return v?J(v):J({error:"fx_unavailable"},503)}
