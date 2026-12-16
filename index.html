@@ -2365,7 +2365,8 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
  const payVia=o.pay==="paypal"?" über PayPal":o.pay==="twint"?" per TWINT":"";
  let subj;
  if(kind==="ordered"){subj="Zahlung erhalten – Bestellung Novera Parfums"+nrT;
-  head(`Ihre Zahlung von ${totT} ist angekommen. Vielen Dank! Wir haben Ihre Düfte jetzt bei unserem Lieferanten bestellt.`);items();
+  const sbn=(()=>{const d=typeof sbNext==="function"?sbNext():null;return d&&d>new Date()?d:sbFor(o)})(),done0=!!(o.ordered||o.done);
+  head(done0?`Ihre Zahlung von ${totT} ist angekommen. Vielen Dank! Wir haben Ihre Düfte bei unserem Lieferanten bestellt.`:`Ihre Zahlung von ${totT} ist angekommen. Vielen Dank! Ihre Düfte bestellen wir mit unserer nächsten Sammelbestellung${sbn?" am "+dLong(sbn)+",":""} bei unserem Lieferanten.`);items();
   L.push("","Wie geht es weiter?");
   if(sk==="post")L.push(`Die Lieferzeit beträgt ca. ${lz} ab unserer Bestellung beim Lieferanten (ohne Gewähr). Sobald die Ware bei uns ist, schicken wir Ihr Paket per Post an:`,...addr(),"","Wir geben Ihnen Bescheid, sobald es unterwegs ist.");
   else if(sk==="personal")L.push(`Die Lieferzeit beträgt ca. ${lz} ab unserer Bestellung beim Lieferanten (ohne Gewähr). Sobald die Ware bei uns ist, melden wir uns und bringen Ihnen Ihr Paket persönlich vorbei.`);
