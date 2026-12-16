@@ -509,6 +509,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .inc-sbh{font-family:var(--body);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:20px 0 8px}
 .sbb-nx{padding:0 16px 16px}.sbb:not(:has(.sbb-b)) .sbb-nx{padding-top:4px}
 .puse{margin:4px 0 14px}.puse .lab{display:block;margin-bottom:4px}.puse .pdesc{margin:0}
+.card{position:relative}.popb{position:absolute;left:10px;top:10px;z-index:2;background:linear-gradient(135deg,#e7c27a,#b8873f);color:#1a1612;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
 .inc-sb{border:1px solid var(--line)}.inc-sbr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}.inc-sbr:last-child{border-bottom:0}.inc-sbr:hover{background:rgba(196,152,108,.05)}
 .inc-sbr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.inc-sbr>b{white-space:nowrap;font-size:17px}
 .sbb-l li.sbb-o{display:block;padding:0}.sbb-ot{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;background:none;border:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}.sbb-ot small{display:block;color:var(--muted);font-size:12.5px}
@@ -1256,6 +1257,7 @@ const I18N={
 "Das Etui ist klein und handlich, passt in jede Tasche und ist überall dabei, wenn du unterwegs deinen Duft brauchst.":["Petit et pratique, l’étui tient dans n’importe quel sac et t’accompagne partout quand tu as besoin de ton parfum en déplacement.","L’astuccio è piccolo e pratico, sta in ogni borsa e ti accompagna ovunque quando ti serve il tuo profumo fuori casa.","The case is small and handy, fits in any bag and goes everywhere with you when you need your fragrance on the go."],
 "Etui und 15-ml-Flakon gehören zusammen. Du steckst den Flakon ins Etui und setzt den Deckel oben drauf. Nur so kannst du ihn sprühen. Ist der Flakon leer, entsorgst du ihn richtig und ersetzt ihn durch einen neuen: einfach hineinlegen, Deckel wieder drauf, und du kannst ihn wieder benutzen.":["L’étui et le flacon de 15 ml vont ensemble. Tu glisses le flacon dans l’étui et tu poses le capuchon dessus. C’est seulement ainsi que tu peux le vaporiser. Quand le flacon est vide, tu le jettes correctement et tu le remplaces par un nouveau : il suffit de le glisser dedans, de remettre le capuchon, et tu peux l’utiliser à nouveau.","Astuccio e flacone da 15 ml vanno insieme. Infili il flacone nell’astuccio e metti il tappo sopra. Solo così puoi spruzzarlo. Quando il flacone è vuoto, lo smaltisci correttamente e lo sostituisci con uno nuovo: basta infilarlo, rimettere il tappo e puoi usarlo di nuovo.","The case and the 15 ml bottle belong together. You slide the bottle into the case and put the cap on top. That’s the only way to spray it. When the bottle is empty, dispose of it properly and replace it with a new one: just slide it in, put the cap back on, and you can use it again."],
 "Anwendung":["Utilisation","Utilizzo","How to use"],
+"★ Beliebt":["★ Populaire","★ Popolare","★ Popular"],
 "Etui Nachtblau":["Étui bleu nuit","Astuccio blu notte","Midnight blue case"],
 "Etui Rosa-Braun":["Étui rose-brun","Astuccio rosa-marrone","Pink-brown case"],
 "Etui Rot-Pink":["Étui rouge-rose","Astuccio rosso-rosa","Red-pink case"],
@@ -1784,7 +1786,7 @@ function card(p,compact){
   let info;
   if(compact) info=p.ref?`<div class="ref">${esc(p.ref)}</div>`:p.notes?`<div class="ref">${esc(p.notes)}</div>`:(p.sizes.length===1?`<div class="ref">${priceH(p,p.sizes[0][1])}</div>`:"");
   else info=(p.ref?`<div class="ref">${esc(p.ref)}</div>`:"")+(p.main?famHTML(p,"fam"):"")+priceTable(p);
-  return `<article class="card" data-card="${p.id}" data-pid="${p.id}">${p.perfume||p.cat==="baby"||p.cat==="etuis"?`<button class="fav" type="button" data-fav="${p.id}" aria-pressed="false" aria-label="Auf die Merkliste"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`:""}${visual(p)}<div class="body"><div class="meta">${meta}</div><h3>${esc(p.name)}</h3>${info}<button class="pick" type="button" data-pid="${p.id}">${btn}</button></div></article>`;
+  return `<article class="card" data-card="${p.id}" data-pid="${p.id}">${p.perfume||p.cat==="baby"||p.cat==="etuis"?`<button class="fav" type="button" data-fav="${p.id}" aria-pressed="false" aria-label="Auf die Merkliste"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`:""}${visual(p)}${typeof POP!=="undefined"&&POP.has(p.name)?'<span class="popb">★ Beliebt</span>':""}<div class="body"><div class="meta">${meta}</div><h3>${esc(p.name)}</h3>${info}<button class="pick" type="button" data-pid="${p.id}">${btn}</button></div></article>`;
 }
 const order=["Unfold","Blooming Skin","Scarlet Flame"];
 const news=[...order.map(n=>P.find(p=>p.isNew&&p.name===n)),...NEW_ETUIS.map(n=>P.find(p=>p.name===n))];
@@ -2351,7 +2353,7 @@ function markOpenSeen(){const mx=ORD.list.reduce((m,o)=>Math.max(m,o.ts||0),seen
 const ST_T={cart:"🛒 Im Warenkorb bei Chogan",cancelled:"Stornierte Bestellungen",open:"Offene Bestellungen",asked:"Bezahlung angefragt",paid:"Bezahlt",ordered:"Bestellt",done:"Abgeschlossene Bestellungen"};
 const ST_S={cart:" im Chogan-Warenkorb, noch nicht bezahlt (wartet auf die Sammelbestellung).",cancelled:" storniert (bezahlt, darum gespeichert).",open:" offen.",asked:" – Bezahlung angefragt, warten auf Zahlung.",paid:" bezahlt, noch nicht im Chogan-Warenkorb.",ordered:" bestellt, warten auf Lieferung.",done:" abgeschlossen."};
 const ST_E={cart:"Keine Bestellungen im Warenkorb. Tippe bei «Bezahlt» auf «Im Warenkorb», sobald du die Parfüms bei Chogan in den Warenkorb gelegt hast.",cancelled:"Keine stornierten Bestellungen. Hier landen bezahlte Bestellungen, die du stornierst. Unbezahlte löschst du einfach mit ×.",open:"Keine offenen Bestellungen.",asked:"Keine Bestellungen in «Bezahlung angefragt». Tippe bei einer offenen Bestellung auf «Bezahlung angefragt», sobald du die Zahlungsanfrage geschickt hast.",paid:"Keine Bestellungen in «Bezahlt». Tippe bei «Bezahlung angefragt» auf «Bezahlt», sobald das Geld da ist.",ordered:"Keine Bestellungen in «Bestellt». Tippe bei «Im Warenkorb» auf «Bestellt», sobald du bei Chogan bezahlt hast.",done:"Noch keine abgeschlossenen Bestellungen. Tippe bei einer bestellten Bestellung auf «Übergeben», sobald der Kunde sie hat."};
-function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const all=ORD.list,cnt={open:0,asked:0,paid:0,cart:0,ordered:0,done:0,cancelled:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ask").textContent=cnt.asked;$("m-n-paid").textContent=cnt.paid;$("m-n-cart").textContent=cnt.cart;$("m-n-act").textContent=cnt.open+cnt.asked+cnt.paid+cnt.cart+cnt.ordered;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;$("m-n-canc").textContent=cnt.cancelled;updNew();
+function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}setTimeout(()=>{try{popSync()}catch(e){}},0);const all=ORD.list,cnt={open:0,asked:0,paid:0,cart:0,ordered:0,done:0,cancelled:0};all.forEach(o=>cnt[stOf(o)]++);$("m-n-open").textContent=cnt.open;$("m-n-ask").textContent=cnt.asked;$("m-n-paid").textContent=cnt.paid;$("m-n-cart").textContent=cnt.cart;$("m-n-act").textContent=cnt.open+cnt.asked+cnt.paid+cnt.cart+cnt.ordered;$("m-n-ord").textContent=cnt.ordered;$("m-n-done").textContent=cnt.done;$("m-n-canc").textContent=cnt.cancelled;updNew();
  {const rk=new Set(all.filter(o=>o.refBy).map(o=>refKey(o.refBy)));$("m-n-refs").textContent=rk.size||"";}
  const incV=ORD.view==="income"||ORD.view==="refs"||ORD.view==="sb"||ORD.view==="backup";document.querySelector("#dash .dash-search").hidden=incV;$("dash-imp-open").hidden=ORD.view!=="open";if(ORD.view!=="open")$("dash-imp").hidden=true;if(ORD.view==="refs"){renderRefs();return}if(ORD.view==="backup"){renderBackup();return}if(ORD.view==="sb"){renderSb();return}if(incV){renderIncome();return}
  const view=ST_T[ORD.view]?ORD.view:"open";$("dash-t").textContent=ST_T[view];
@@ -2584,6 +2586,13 @@ function renderRefs(){const box=$("dash-list"),all=ORD.list||[];$("dash-t").text
 document.addEventListener("input",e=>{if(e.target.id!=="ref-q")return;ORD.refQ=e.target.value;renderDash()});
 /* ---- Sammelbestellung: Frist (settings/public, oeffentlich lesbar) ---- */
 let SB_NEXT=null,SB_OFF=false;
+/* Bestseller-Abzeichen «★ Beliebt» (Luca, 16.12.2026): Top 3 Duefte (mind. 2 verkauft), berechnet im Dashboard, gespeichert in settings/public.pop */
+var POP=new Set();
+function popMark(){document.querySelectorAll("[data-card]").forEach(c=>{const p=P[+c.dataset.card],has=c.querySelector(":scope>.popb");if(p&&POP.has(p.name)){if(!has){const v=c.querySelector(":scope>.visual");if(v){const b=document.createElement("span");b.className="popb";b.textContent="★ Beliebt";v.after(b)}}}else if(has)has.remove()})}
+function popCalc(){const q={};(ORD.list||[]).filter(o=>isPaid(o)&&!o.cancelled).forEach(o=>(o.items||[]).forEach(i=>{const p=P.find(x=>x.name===i.name&&x.cat!=="etuis");if(p)q[p.name]=(q[p.name]||0)+(+i.qty||0)}));
+ return Object.entries(q).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,3).map(([n])=>n)}
+async function popSync(){if(!ORD.owner||!ORD.list||!ORD.list.length||ORD.popBusy||!ORD.sbPubLoaded)return;const t=popCalc(),sig=JSON.stringify(t);if(sig===JSON.stringify([...POP]))return;
+ ORD.popBusy=true;try{await WEBDB.doc("settings/public").set({list:[],next:SB_NEXT||null,off:!!SB_OFF,pop:t});POP=new Set(t);popMark()}catch(e){}ORD.popBusy=false}
 /* Automatische Termine (Luca, 15.12.2026): heute 15.12., Ausnahme 31.12., danach immer am 25. des Monats – jeweils bis 23:59 */
 const SB_SPECIAL=[[2026,11,15],[2026,11,31]];
 function sbAuto(now){now=now||new Date();const c=SB_SPECIAL.map(([y,m,d])=>new Date(y,m,d,23,59));
@@ -2601,7 +2610,7 @@ function sbFmt(){const d=sbNext();if(!d)return null;const now=new Date(),ms=d-no
  return {head:`${T.t}: ${day}, ${tm}`,left:(T.left?T.left+" ":"")+left,del:`${T.del} ${f(a)} – ${f(b)} (${T.ng}).`,late:T.late}}
 function sbRender(){const x=sbFmt(),bar=$("sb-bar"),h=$("sb-hint");if(!bar)return;bar.hidden=!x;h.hidden=!x;if(!x)return;
  bar.innerHTML=`<b>${esc(x.head)} · <span class="sb-left" style="display:inline-block;white-space:nowrap">${esc(x.left)}</span></b><span>${esc(x.del)}</span><span class="sb-late">${esc(x.late)}</span>`;h.textContent=x.head+" ("+x.left+"). "+x.del+" "+x.late}
-async function sbLoad(){try{const d=await WEBDB.doc("settings/public").get();const x=(d.exists&&d.data())||{};SB_NEXT=x.next||null;SB_OFF=!!x.off}catch(e){}sbRender()}
+async function sbLoad(){try{const d=await WEBDB.doc("settings/public").get();const x=(d.exists&&d.data())||{};SB_NEXT=x.next||null;SB_OFF=!!x.off;POP=new Set(Array.isArray(x.pop)?x.pop:[]);ORD.sbPubLoaded=true}catch(e){}sbRender();popMark()}
 setInterval(sbRender,30000);window.addEventListener("load",()=>{try{if(typeof WEBDB!=="undefined")sbLoad()}catch(e){}});
 function renderSb(){const box=$("dash-list");$("dash-t").textContent="📦 Sammelbestellung";$("dash-sum").textContent="Kunden sehen auf der Website und beim Bestellen, bis wann die nächste Sammelbestellung läuft.";
  const v=sbNext(),loc=v?new Date(v-v.getTimezoneOffset()*6e4).toISOString().slice(0,16):"",x=sbFmt(),man=!!(SB_NEXT&&new Date(SB_NEXT)>new Date())||SB_OFF;
@@ -2649,7 +2658,7 @@ document.addEventListener("click",async e=>{if(!$("dash").contains(e.target))ret
  const nx=e.target.closest("[data-sbnext]");if(nx){const n=+nx.dataset.sbnext;if(!nx.dataset.sure){nx.dataset.sure=1;nx.textContent="Sicher? Nochmals tippen zum Abschliessen";setTimeout(()=>{if(nx.isConnected){delete nx.dataset.sure;nx.textContent=`Sammelbestellung ${n} abschliessen – ${n+1} starten`}},4000);return}
   const r=sbRec(n);r.end=Date.now();if(!r.rateMan){r.rate=sbRate(r);r.rateFix=true}ORD.sbb.cur=n+1;const r2=sbRec(n+1);r2.start=Date.now();
   try{await sbbSave();ORD.sbOpen.delete(n);toast(`Sammelbestellung ${n+1} gestartet`);renderDash()}catch(x){ORD.sbb.cur=n;toast("Konnte nicht gespeichert werden.")}}});
-async function sbSave(iso,off){await WEBDB.doc("settings/public").set({list:[],next:iso||null,off:!!off});SB_NEXT=iso||null;SB_OFF=!!off;sbRender();renderDash()}
+async function sbSave(iso,off){await WEBDB.doc("settings/public").set({list:[],next:iso||null,off:!!off,pop:[...POP]});SB_NEXT=iso||null;SB_OFF=!!off;sbRender();renderDash()}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-sb]");if(!b||!$("dash").contains(b))return;const k=b.dataset.sb;
  try{if(k==="today"){const d=new Date();d.setHours(23,59,0,0);await sbSave(d.toISOString());toast("Frist: heute 23:59")}
  else if(k==="off"){await sbSave(null,true);toast("Hinweis ausgeblendet")}
