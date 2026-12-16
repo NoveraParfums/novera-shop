@@ -21,6 +21,15 @@ async function nextNr(env,ts,ctx={}){if(!metaReady){await env.DB.prepare("CREATE
   await env.DB.prepare("INSERT INTO meta(k,n) VALUES(?1,?2) ON CONFLICT(k) DO UPDATE SET n=MAX(n,?2)").bind("nr-"+y,n).run();
   return "NP-"+y+"-"+String(n).padStart(4,"0")}
 const NR_RE=/^NP-\d{4}-\d{4,}$/;
+/* Kunden duerfen nur NEUE Bestellungen anhaengen. Bestehende Eintraege kommen immer aus der gespeicherten Datei
+   (Status, Preise, Guthaben usw. kann nur der Inhaber aendern). Felder, die nur der Inhaber setzt, werden entfernt. */
+const ADMIN_F=["nr","asked","askedAt","paid","paidAt","incart","incartAt","ordered","orderedAt","done","doneAt","cancelled","cancelledAt","refCredit","kollege","kollegeName","sb","shipOv","noShip","edited","discOn","source"];
+function custMerge(prev,incoming){const have=new Set(prev.map(x=>String(x&&x.ts)));
+  const add=(incoming||[]).filter(x=>x&&typeof x==="object"&&!have.has(String(x.ts)));
+  if(add.length>3)return {error:"too_many_new"};
+  const now=Date.now();
+  for(const x of add){ADMIN_F.forEach(k=>delete x[k]);if(x.disc&&(!x.sale||!(+x.disc>0&&+x.disc<=50))){delete x.disc;delete x.discAmt;delete x.sale}if(!(typeof x.ts==="number"&&Math.abs(x.ts-now)<864e5)||have.has(String(x.ts)))x.ts=now+Math.floor(Math.random()*1000);have.add(String(x.ts))}
+  return {list:prev.concat(add)}}
 /* Nummern aus der gespeicherten Datei uebernehmen (per Zeitstempel), fehlende neu vergeben. Vom Browser gesendete Nummern zaehlen nie. */
 async function numberList(env,list,stored,skip){const byTs=new Map();(stored||[]).forEach(o=>{if(o&&o.nr&&NR_RE.test(o.nr))byTs.set(String(o.ts),o.nr)});
   const used=new Set();let changed=false;
@@ -56,7 +65,9 @@ async function api(req,env,url){
       let o;try{o=JSON.parse(t)}catch(e){return J({error:"bad_json"},400)}
       if(!o||typeof o!=="object"||!Array.isArray(o.list)||o.list.length>200)return J({error:"bad_data"},400);
       if(path.startsWith("orders/")){const old=await env.DB.prepare("SELECT data FROM docs WHERE path=?1").bind(path).first();
-        let prev=[];try{prev=old?(JSON.parse(old.data).list||[]):[]}catch(e){}await numberList(env,o.list,prev,path)}
+        let prev=[];try{prev=old?(JSON.parse(old.data).list||[]):[]}catch(e){}
+        if(!admin){const r=custMerge(prev,o.list);if(r.error)return J({error:r.error},400);o.list=r.list}
+        await numberList(env,o.list,prev,path)}
       await env.DB.prepare("INSERT INTO docs(path,data,updated) VALUES(?1,?2,?3) ON CONFLICT(path) DO UPDATE SET data=excluded.data,updated=excluded.updated").bind(path,JSON.stringify(o),Date.now()).run();
       return J({ok:true,nrs:path.startsWith("orders/")?o.list.map(x=>x&&x.nr||""):undefined})}
     if(req.method==="DELETE"){if(!admin)return J({error:"forbidden"},403);

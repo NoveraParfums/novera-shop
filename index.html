@@ -528,6 +528,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .canc-info{margin:0 0 6px}.mo-o .mo-st.st-cancelled{color:#e07a6a;border-color:currentColor}
 .cred-box{margin-top:18px;padding:14px;border:1px solid var(--gold-dim);background:rgba(196,152,108,.05)}.cred-box .sal-row{flex-wrap:wrap}.cred-info{color:#e6c77a;margin-top:8px}
 .cred-mark{font-size:11.5px;color:#1a1208;background:#e2b04a;padding:1px 7px;white-space:nowrap}.cred-note{margin-top:8px;padding:8px 10px;border-left:2px solid #e2b04a;background:rgba(226,176,74,.08);font-size:13.5px;color:var(--fg)}
+.pi-mark{font-size:11.5px;color:#fff;background:#b3412f;padding:1px 7px;white-space:nowrap}.pi-note{margin:10px 0;padding:10px 12px;border:1px solid #b3412f;background:rgba(179,65,47,.12);font-size:13.5px}.pi-note ul{margin:6px 0 4px 18px;padding:0}.pi-note small{color:var(--muted)}
 .do-tot{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none}.do-tot .gold{font-size:17px;font-weight:700;background:linear-gradient(100deg,#b8862b 0%,#f6d77c 45%,#e2b04a 60%,#fff1b8 75%,#c9952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .do-tot .ch{width:20px;height:20px;color:var(--gold);transition:transform .2s}.do-card.open .do-tot .ch{transform:rotate(180deg)}
 .do-card>.do-body{padding-top:12px}
@@ -2341,8 +2342,9 @@ function renderDash(){if(!ORD.owner){$("dash-list").innerHTML="";return}const al
  const shown=all.map((o,k)=>[o,k]).filter(([o])=>stOf(o)===view).filter(([o])=>dHit(o));if(dq)$("dash-sum").textContent=`${shown.length} von ${n} gefunden.`;if(dq&&!shown.length){box.innerHTML='<p class="dash-empty">Keine Bestellung passt zu deiner Suche.</p>';return}
  box.innerHTML=shown.map(([o,k])=>{if(ORD.edit&&ORD.edit.key===edKey(o))return edCard();const d=new Date(o.ts||0);const when=d.toLocaleDateString("de-CH",{timeZone:"Europe/Zurich"})+", "+d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Zurich"})+" Uhr";
   const op=ORD.cardOpen.has(edKey(o)),nIt=(o.items||[]).reduce((n,i)=>n+(+i.qty||0),0);
-  return `<div class="dash-o do-card${o.done?" done":""}${op?" open":""}"><button class="do-head" type="button" data-tog="${k}" aria-expanded="${op}"><span class="do-who"><b>${esc(o.first)} ${esc(o.last)}</b>${o.source==="kopiert"?'<span class="src-mark">per Nachricht</span>':""}${o.kollege?`<span class="koll-mark">🤝 ${o.kollegeName?esc(o.kollegeName):"Kollege"}</span>`:""}${sbOf(o)?`<span class="sb-mark">📦 SB ${sbOf(o)}</span>`:""}${o.cancelled?`<span class="canc-mark">Storniert</span>`:""}${o.wantCredit&&!+o.refCredit?`<span class="cred-mark">🎁 will Guthaben</span>`:""}<small>${o.nr?`<span class="do-nr" data-noi18n>${esc(o.nr)}</span> · `:""}${esc(when)}</small><small class="do-adr">${esc([o.street,o.extra,[o.zip,o.city].filter(Boolean).join(" ")].filter(Boolean).join(", "))}${o.country&&o.country!=="Schweiz"?", "+esc(o.country):""}</small>${o.mail?`<small class="do-tel" data-noi18n>${esc(o.mail)}</small>`:""}${o.phone?`<small class="do-tel">Tel. ${esc(o.phone)}</small>`:""}${o.msg?`<small class="do-msg">Notiz: ${esc(o.msg)}</small>`:""}<small>${nIt} Artikel${o.pay?" · "+(o.pay==="twint"?"TWINT":"PayPal"):""}</small></span><span class="do-tot"><span class="gold">${esc(o.total||"")}</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="do-body"${op?"":" hidden"}>
+  return `<div class="dash-o do-card${o.done?" done":""}${op?" open":""}"><button class="do-head" type="button" data-tog="${k}" aria-expanded="${op}"><span class="do-who"><b>${esc(o.first)} ${esc(o.last)}</b>${o.source==="kopiert"?'<span class="src-mark">per Nachricht</span>':""}${o.kollege?`<span class="koll-mark">🤝 ${o.kollegeName?esc(o.kollegeName):"Kollege"}</span>`:""}${sbOf(o)?`<span class="sb-mark">📦 SB ${sbOf(o)}</span>`:""}${o.cancelled?`<span class="canc-mark">Storniert</span>`:""}${o.wantCredit&&!+o.refCredit?`<span class="cred-mark">🎁 will Guthaben</span>`:""}${["open","asked"].includes(stOf(o))&&priceIssues(o).length?`<span class="pi-mark">⚠ Preis prüfen</span>`:""}<small>${o.nr?`<span class="do-nr" data-noi18n>${esc(o.nr)}</span> · `:""}${esc(when)}</small><small class="do-adr">${esc([o.street,o.extra,[o.zip,o.city].filter(Boolean).join(" ")].filter(Boolean).join(", "))}${o.country&&o.country!=="Schweiz"?", "+esc(o.country):""}</small>${o.mail?`<small class="do-tel" data-noi18n>${esc(o.mail)}</small>`:""}${o.phone?`<small class="do-tel">Tel. ${esc(o.phone)}</small>`:""}${o.msg?`<small class="do-msg">Notiz: ${esc(o.msg)}</small>`:""}<small>${nIt} Artikel${o.pay?" · "+(o.pay==="twint"?"TWINT":"PayPal"):""}</small></span><span class="do-tot"><span class="gold">${esc(o.total||"")}</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="do-body"${op?"":" hidden"}>
   ${o.edited?`<div class="meta ed-mark">Geändert am ${esc(fmtDT(o.edited))}</div>`:""}${o.lang&&o.lang!=="de"?`<div class="meta">${o.lang&&o.lang!=="de"?"Sprache: "+esc(({fr:"Französisch",it:"Italienisch",en:"Englisch"})[o.lang]||o.lang):""}</div>`:""}
+  ${["open","asked"].includes(stOf(o))?(pi=>pi.length?`<div class="pi-note"><b>⚠ Diese Bestellung passt nicht zur Preisliste.</b> Bitte prüfen, bevor du die Zahlung anfragst:<ul>${pi.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><small>Kann auch passieren, wenn sich die Preisliste nach der Bestellung geändert hat.</small></div>`:"")(priceIssues(o)):""}
   ${rcptHtml(o,true)}
   ${o.pay?`<div class="meta" style="margin-top:6px">Bezahlung: <b>${o.pay==="twint"?"TWINT"+(o.twint?" · "+esc(o.twint):""):"PayPal"}</b></div>`:""}
   ${o.refBy?`<div class="meta ref-line" style="margin-top:6px">🎁 Empfohlen von: <b>${esc(refShow(o.refBy))}</b></div>`:""}
@@ -2635,7 +2637,7 @@ function renderIncome(){const box=$("dash-list");$("dash-t").textContent="Einnah
   <p class="inc-leg"><i class="pro"></i>Gewinn (Zahl oben, CHF) <i class="rev"></i>Einnahmen</p>`;
  if(!paid.length){h+=`<p class="dash-empty">Im Zeitraum «${pl}» gibt es noch keine bezahlten Bestellungen.</p>`;box.innerHTML=h;return}
  /* Bestseller */
- const best={};paid.forEach(({o})=>(o.items||[]).forEach(i=>{const k=i.name||i.code||"?";best[k]=(best[k]||0)+(+i.qty||0)}));
+ const best={};paid.filter(({o})=>!o.cancelled).forEach(({o})=>(o.items||[]).forEach(i=>{const k=i.name||i.code||"?";best[k]=(best[k]||0)+(+i.qty||0)}));
  const top=Object.entries(best).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=top.length?top[0][1]:1;
  h+=`<h5 class="inc-h">Am meisten verkauft</h5><ol class="inc-top">${top.map(([n,q])=>`<li><span>${esc(n)}</span><i style="width:${q/tm*100}%"></i><b>${q}×</b></li>`).join("")}</ol>`;
  /* Zusammensetzung (aufklappbar) */
@@ -2678,6 +2680,17 @@ function discBase(o,g){const sc=o.discOn||"parf";if(sc==="all"||!Array.isArray(o
  const et=o.items.filter(isEtuiItem).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0),0);return sc==="etui"?Math.min(g,et):Math.max(0,g-et)}
 function ordCalc(o){const cur=o.cur||"CHF",g=+o.goods||0,cr=+o.refCredit||0,da=(o.disc?r05(discBase(o,g)*o.disc/100,cur):0)+cr,ov=shipOvCost(o),s=ov!=null?ov:(o.shipCost==null?null:+o.shipCost);
  return {da,total:s==null?fmtC(g-da,cur)+" + Lieferung":fmtC(g-da+(ov!=null||(o.shipCur||cur)===cur?s:0),cur)}}
+/* Preis-Kontrolle: Bestellung mit der aktuellen Preisliste vergleichen (Schutz vor manipulierten Bestellungen) */
+function priceIssues(o){if(o.source==="kopiert"||o.cancelled)return [];const out=[];let g=0;
+ (o.items||[]).forEach(i=>{const q=+i.qty||0,pr=+i.price||0;g+=pr*q;if(!(q>=1&&q<=99&&Number.isInteger(q)))out.push(`${i.name}: Menge ${q}`);
+  let cat=null;for(const p of P){const k=(p.sizes||[]).findIndex((z,ix)=>i.code&&codeOf(p,ix)===i.code);if(k>=0){cat=p.sizes[k][1];break}}
+  if(cat==null){const p=P.find(p=>p.name===i.name);const z=p&&p.sizes.find(z=>z[0]===i.size);if(z)cat=z[1]}
+  if(cat==null)out.push(`${i.name}: nicht in der Preisliste`);else if(Math.abs(cat-pr)>0.009)out.push(`${i.name}${i.size?" "+i.size:""}: CHF ${pr.toFixed(2)} statt CHF ${cat.toFixed(2)}`)});
+ if(Math.abs(g-(+o.goods||0))>0.009)out.push(`Warenwert CHF ${(+o.goods||0).toFixed(2)} statt CHF ${g.toFixed(2)}`);
+ if(o.shipCost!=null&&!o.shipOv&&![0,5,10,15].includes(+o.shipCost))out.push(`Lieferkosten CHF ${(+o.shipCost).toFixed(2)}`);
+ const sp=(typeof SALE!=="undefined"&&SALE)?SALE.pct:25;if(+o.disc>sp)out.push(`Rabatt ${pctTxt(o.disc)} (höher als die Aktion – selbst gegeben?)`);
+ if(o.total&&o.total!==ordCalc(o).total)out.push(`Total «${o.total}» passt nicht (richtig: ${ordCalc(o).total})`);
+ return out}
 function adjPanel(o,k){const d=+o.disc||0,isT=Math.abs(d-100/3)<0.01,isH=Math.abs(d-50)<0.01,isQ=Math.abs(d-25)<0.01,own=d&&!isT&&!isH&&!isQ;const c=ordCalc(o);
  return `<div class="adj"><div class="adj-l">Rabatt gilt für <small style="opacity:.7">(Lieferung nie)</small></div><div class="adj-chips">${Object.entries(DSCOPE).map(([v,[l]])=>`<button type="button" data-dscope="${v}" data-dsk="${k}"${(o.discOn||"parf")===v?' class="on"':""}>${l}</button>`).join("")}</div>
  <div class="adj-l" style="margin-top:12px">Rabatt</div><div class="adj-chips">
@@ -2767,7 +2780,7 @@ $("c-lines").addEventListener("click",e=>{const t=e.target.closest(".line .th,.l
 $("dash-list").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b||!ORD.db)return;
  if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Löschen?";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("sure");b.textContent="×"},3000);return}
  const o=ORD.list[+b.dataset.del];const ref=ORD.db.doc("orders/"+o._doc);b.disabled=true;
- try{const cur=await ref.get();const list=(cur.data().list||[]).slice();list.splice(o._i,1);if(list.length)await ref.set({list});else await ref.delete();toast("Bestellung gelöscht")}catch(err){b.disabled=false;toast("Konnte nicht gelöscht werden.")}});
+ try{const cur=await ref.get();const list=(cur.data().list||[]).slice();const ix=list.findIndex(x=>x.ts===o.ts);if(ix<0)throw 0;list.splice(ix,1);if(list.length)await ref.set({list});else await ref.delete();toast("Bestellung gelöscht")}catch(err){b.disabled=false;toast("Konnte nicht gelöscht werden.")}});
 $("dash-list").addEventListener("click",async e=>{const b=e.target.closest("[data-canc]");if(!b||!ORD.db)return;const o=ORD.list[+b.dataset.canc];if(!o)return;const on=b.dataset.to==="1";
  if(on&&!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Sicher? Nochmals tippen";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("sure");b.textContent="Stornieren"},3500);return}
  const ref=ORD.db.doc("orders/"+o._doc);b.disabled=true;
