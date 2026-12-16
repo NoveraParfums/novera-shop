@@ -2368,7 +2368,7 @@ function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(
   if(+o.discAmt)L.push(o.sale?`${o.sale} −${o.disc} % (auf Düfte): − ${F(+o.discAmt)}`:`Rabatt${o.disc?" "+pctTxt(o.disc):""}${(DSCOPE[o.discOn]||DSCOPE.parf)[1]}: − ${F(+o.discAmt)}`);
   if(sk!=="none")L.push(`${({post:"Versand per Post",personal:"Persönliche Lieferung",underway:"Übergabe unterwegs",friend:"Übergabe unterwegs"})[sk]}: ${shipCost==null?"Preis folgt":shipCost===0?"gratis":F(shipCost)}`);
   L.push("—————————————",`Total: ${totT}`);
-  if(+o.refCredit&&typeof refCred==="function"){const rc=refCred(o);if(rc.rest>0)L.push("",`Ihr restliches Guthaben von ${F(rc.rest)} ziehen wir bei Ihrer nächsten Bestellung ab.`)}};
+  if(+o.refCredit&&typeof refCred==="function"){const rc=refCred(o);if(rc.rest>0)L.push("",`Ihr restliches Guthaben von ${F(rc.rest)} ziehen wir bei Ihrer nächsten Bestellung vom Preis der Produkte ab. Für die Lieferkosten gilt das Guthaben nicht.`)}};
  const head=t=>{L.push(greet,"",t,"",`Bestellung vom ${d}`);if(o.nr)L.push(`Rechnungsnummer: ${o.nr}`);L.push("")};
  const payVia=o.pay==="paypal"?" über PayPal":o.pay==="twint"?" per TWINT":"";
  let subj;
