@@ -510,6 +510,7 @@ section.block,#neuheiten{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 7
 .sbb-nx{padding:0 16px 16px}.sbb:not(:has(.sbb-b)) .sbb-nx{padding-top:4px}
 .puse{margin:4px 0 14px}.puse .lab{display:block;margin-bottom:4px}.puse .pdesc{margin:0}
 .card{position:relative}.popb{position:absolute;left:10px;top:10px;z-index:2;background:linear-gradient(135deg,#e7c27a,#b8873f);color:#1a1612;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+.pop-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 18px;padding:12px 14px;border:1px solid rgba(231,194,122,.35);border-radius:12px;background:rgba(231,194,122,.07)}.popb2{color:#e7c27a;font-weight:700;letter-spacing:.04em}.pop-bar .btn-line{margin:0}
 .inc-sb{border:1px solid var(--line)}.inc-sbr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}.inc-sbr:last-child{border-bottom:0}.inc-sbr:hover{background:rgba(196,152,108,.05)}
 .inc-sbr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.inc-sbr>b{white-space:nowrap;font-size:17px}
 .sbb-l li.sbb-o{display:block;padding:0}.sbb-ot{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;background:none;border:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}.sbb-ot small{display:block;color:var(--muted);font-size:12.5px}
@@ -811,6 +812,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   </div>
   <div class="catgrid" id="catgrid" hidden></div>
 
+  <div class="pop-bar" id="pop-bar" hidden><span class="popb2">★ Beliebt</span><button class="btn-line" type="button" id="pop-off">Alle Parfüme anzeigen</button></div>
   <div id="sections"></div>
 </main>
 
@@ -848,6 +850,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
         <li><a href="#dash" data-dash="backup">💾 Datensicherung</a></li>
       </ul></li>
     <li><a href="#neuheiten">Neuheiten</a></li>
+    <li id="m-pop-li" hidden><a href="#sections" id="m-pop">★ Beliebt <small id="m-n-pop"></small></a></li>
     <li><button class="grp" type="button" aria-expanded="false" aria-controls="m-parf">Parfüms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
       <ul class="sub" id="m-parf" data-closed>
         <li><a href="#herren">Herren <small id="m-n-herren"></small></a></li>
@@ -1843,12 +1846,13 @@ $("sections").innerHTML=SEC.map(([c,t,s])=>{
 
 /* ===== Filter ===== */
 const FAM=[["","Alle Düfte",""],["f","Frisch","var(--c-f)"],["s","Süss","var(--c-s)"],["h","Holzig","var(--c-h)"],["b","Blumig","var(--c-b)"],["w","Würzig","var(--c-w)"]];
-let fFam="",fSeason="",fText="",fCat="";
+let fFam="",fSeason="",fText="",fCat="",fPop=false;
 $("chips").innerHTML=FAM.map(([k,l,c])=>`<button type="button" data-fam="${k}" aria-pressed="${k===""}" ${c?`style="--chip:${c}"`:""}>${l}</button>`).join("");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const ALIAS=[[/Rabanne/,"paco rabanne"],[/\(Dior\)/,"christian dior"],[/Ferragamo/,"salvatore ferragamo"],[/Mugler/,"thierry mugler"],[/Dolce&Gabbana/,"dolce & gabbana dolce gabbana d&g"],[/Profvmvm/,"profumum acqua di sale"],[/Bulgari/,"bvlgari"],[/Giorgio Armani/,"armani"],[/Kilian/,"by kilian"]];
 const hay=p=>norm(p.name+" "+p.ref+" "+(p.notes||"")+" "+ALIAS.filter(([r])=>r.test(p.ref)).map(x=>x[1]).join(" "));
 function match(p){
+  if(fPop&&!POP.has(p.name))return false;
   if(fFam&&p.main!==fFam)return false;
   if(fSeason&&!p.season.includes(fSeason))return false;
   if(fText&&!hay(p).includes(fText)&&!codeHit(p,fText))return false;
@@ -1859,13 +1863,15 @@ function applyFilter(){
   for(const c of PCATS){
     let n=0;
     const off=!!fCat&&c!==fCat;P.filter(p=>p.cat===c).forEach(p=>{const ok=!off&&match(p);n+=ok;document.querySelector(`#${c} [data-card="${p.id}"]`).hidden=!ok;});
-    $("n-"+c).textContent="/ "+n;$("e-"+c).hidden=n>0;document.getElementById(c).hidden=off;per[c]=n;total+=n;
+    $("n-"+c).textContent="/ "+n;$("e-"+c).hidden=n>0;document.getElementById(c).hidden=off||(fPop&&!n);per[c]=n;total+=n;
   }
+  ["baby","etuis"].forEach(c=>{const sec=document.getElementById(c);if(!sec)return;let n=0;sec.querySelectorAll("[data-card]").forEach(e=>{const ok=!fPop||POP.has((P[+e.dataset.card]||{}).name);e.hidden=!ok;n+=ok});sec.hidden=fPop&&!n});
+  {const pb=$("pop-bar");if(pb)pb.hidden=!fPop}
   const word=total===1?"Parfüm":"Parfüme";
   $("count").textContent=total+" "+word+(fSeason==="S"?" für den Sommer":fSeason==="W"?" für den Winter":"");
   $("nothing").hidden=total>0;
   $("catgrid").innerHTML=PCATS.map(c=>`<a href="#${c}"><b>${LABEL[c]}</b><span>${per[c]}</span></a>`).join("");
-  $("fbtns").hidden=!(fFam||fSeason||fText||fCat);$("fgo").hidden=!total;
+  $("fbtns").hidden=!(fFam||fSeason||fText||fCat||fPop);$("fgo").hidden=!total;
   $("qgo").hidden=!fText;$("qcount").hidden=!fText||!$("fopts").hidden;$("qcount").textContent=$("count").textContent;$("fgo").dataset.to=PCATS.find(c=>per[c]>0)||"";
 }
 function goResults(){const c=$("fgo").dataset.to;if(!c)return;if(document.activeElement)document.activeElement.blur();
@@ -1873,13 +1879,14 @@ function goResults(){const c=$("fgo").dataset.to;if(!c)return;if(document.active
 $("fgo").onclick=goResults;
 $("qgo").onclick=goResults;
 $("fclr").onclick=()=>$("reset").click();
+$("pop-off").onclick=()=>{$("reset").click();scrollTo({top:$("sections").getBoundingClientRect().top+scrollY-64,behavior:"smooth"})};
 $("ftog").onclick=()=>{const o=$("fopts").hidden;$("fopts").hidden=!o;$("ftog").setAttribute("aria-expanded",String(o));applyFilter()};
 $("finder-q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilter();goResults()}});
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;fFam=b.dataset.fam;document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));applyFilter();};
 document.querySelectorAll(".season button").forEach(b=>b.onclick=()=>{const v=b.dataset.season;fSeason=fSeason===v?"":v;document.querySelectorAll(".season button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.season===fSeason));applyFilter();});
 $("finder-q").oninput=e=>{fText=norm(e.target.value.trim());applyFilter();};
 $("finder-q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}};
-$("reset").onclick=()=>{fFam="";fSeason="";fText="";fCat="";document.querySelectorAll("#cchips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===""));$("finder-q").value="";document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fam===""));document.querySelectorAll(".season button").forEach(x=>x.setAttribute("aria-pressed","false"));applyFilter();};
+$("reset").onclick=()=>{fFam="";fSeason="";fText="";fCat="";fPop=false;document.querySelectorAll("#cchips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===""));$("finder-q").value="";document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fam===""));document.querySelectorAll(".season button").forEach(x=>x.setAttribute("aria-pressed","false"));applyFilter();};
 applyFilter();
 
 /* ===== Fenster ===== */
@@ -2160,7 +2167,7 @@ applyDock();DOCK.addEventListener?DOCK.addEventListener("change",applyDock):DOCK
 function subOpen(s){s.removeAttribute("data-closed");s.style.maxHeight=s.scrollHeight+"px";clearTimeout(s._st);s._st=setTimeout(()=>{if(!s.hasAttribute("data-closed")){s.style.maxHeight="none";s.style.overflow="visible"}},320)}
 function subClose(s){clearTimeout(s._st);s.style.overflow="";s.style.maxHeight=s.scrollHeight+"px";void s.offsetHeight;s.setAttribute("data-closed","");s.style.maxHeight="0px"}
 document.querySelectorAll("#menu .grp").forEach(g=>g.onclick=e=>{const b=e.currentTarget,s=$(b.getAttribute("aria-controls")),o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);if(o)subClose(s);else subOpen(s)});
-$("menu").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a||a.dataset.open)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));closeLayer();setTimeout(()=>t&&t.scrollIntoView({behavior:"smooth",block:"start"}),260)});
+$("menu").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a||a.dataset.open)return;e.preventDefault();if(a.id==="m-pop"){fPop=true;applyFilter();closeLayer();setTimeout(()=>scrollTo({top:$("pop-bar").getBoundingClientRect().top+scrollY-90,behavior:"smooth"}),260);return}const t=document.getElementById(a.getAttribute("href").slice(1));closeLayer();setTimeout(()=>t&&t.scrollIntoView({behavior:"smooth",block:"start"}),260)});
 /* ===== Adresse: PLZ / Ort / Strasse ===== */
 const AD={pl:{},plP:{},st:{},stP:{}};
 const adC=()=>({Schweiz:"ch",Deutschland:"de",Liechtenstein:"li"})[$("o-country").value]||"ch";
@@ -2588,7 +2595,7 @@ document.addEventListener("input",e=>{if(e.target.id!=="ref-q")return;ORD.refQ=e
 let SB_NEXT=null,SB_OFF=false;
 /* Bestseller-Abzeichen «★ Beliebt» (Luca, 16.12.2026): Top-3-Plaetze, gleiche Anzahl = gleicher Platz (mind. 2 verkauft), berechnet im Dashboard, gespeichert in settings/public.pop */
 var POP=new Set();
-function popMark(){document.querySelectorAll("[data-card]").forEach(c=>{const p=P[+c.dataset.card],has=c.querySelector(":scope>.popb");if(p&&POP.has(p.name)){if(!has){const v=c.querySelector(":scope>.visual");if(v){const b=document.createElement("span");b.className="popb";b.textContent="★ Beliebt";v.after(b)}}}else if(has)has.remove()})}
+function popMark(){const li=$("m-pop-li");if(li){li.hidden=!POP.size;$("m-n-pop").textContent=POP.size}if(fPop)applyFilter();document.querySelectorAll("[data-card]").forEach(c=>{const p=P[+c.dataset.card],has=c.querySelector(":scope>.popb");if(p&&POP.has(p.name)){if(!has){const v=c.querySelector(":scope>.visual");if(v){const b=document.createElement("span");b.className="popb";b.textContent="★ Beliebt";v.after(b)}}}else if(has)has.remove()})}
 function popCalc(){const q={};(ORD.list||[]).filter(o=>isPaid(o)&&!o.cancelled).forEach(o=>(o.items||[]).forEach(i=>{const p=P.find(x=>x.name===i.name&&x.cat!=="etuis");if(p)q[p.name]=(q[p.name]||0)+(+i.qty||0)}));
  /* Top 3 Plaetze: gleiche Anzahl = gleicher Platz (Luca, 18.12.2026) */
  const e=Object.entries(q).filter(([,n])=>n>=2),top=[...new Set(e.map(([,n])=>n))].sort((a,b)=>b-a).slice(0,3);
