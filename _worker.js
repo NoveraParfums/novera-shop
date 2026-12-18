@@ -42,6 +42,16 @@ function parseEcb(xml){const d=(xml.match(/time=['"](\d{4}-\d{2}-\d{2})['"]/)||[
 async function getFx(){if(FX&&Date.now()-FX.at<6*3600e3)return FX.v;
   try{const r=await fetch("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",{cf:{cacheTtl:3600}});const v=parseEcb(await r.text());if(v){v.fetchedAt=Date.now();FX={at:Date.now(),v};return v}}catch(e){}
   return FX?FX.v:null}
+/* «★ Beliebt» automatisch (Luca, 18.12.2026): Top-3-Plaetze der meistverkauften Duefte, gleiche Anzahl = gleicher Platz,
+   mind. 2 Stueck, nur bezahlte und nicht stornierte Bestellungen, ohne Etuis. 5 Minuten zwischengespeichert. */
+let POP_C={t:0,v:[]};
+async function popList(env){if(Date.now()-POP_C.t<300000)return POP_C.v;
+ const {results}=await env.DB.prepare("SELECT data FROM docs WHERE path LIKE 'orders/%'").all();const q={};
+ for(const r of results||[]){let d;try{d=JSON.parse(r.data)}catch(e){continue}
+  for(const o of (d&&Array.isArray(d.list)?d.list:[])){if(!o||o.cancelled||!(o.paid||o.incart||o.ordered||o.done))continue;
+   for(const i of (Array.isArray(o.items)?o.items:[])){const n=String(i&&i.name||"");if(!n||/^Etui\b/i.test(n))continue;q[n]=(q[n]||0)+(+i.qty||0)}}}
+ const e=Object.entries(q).filter(([,n])=>n>=2),top=[...new Set(e.map(([,n])=>n))].sort((a,b)=>b-a).slice(0,3);
+ const v=e.filter(([,n])=>top.includes(n)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([n])=>n);POP_C={t:Date.now(),v};return v}
 async function api(req,env,url){
   if(url.pathname==="/api/fx"){const v=await getFx();return v?J(v):J({error:"fx_unavailable"},503)}
   if(!env.DB)return J({error:"db_missing"},500);
@@ -60,11 +70,12 @@ async function api(req,env,url){
     if(!ANY.test(path))return J({error:"bad_path"},400);
     if(!admin&&!OWN.test(path)&&!(req.method==="GET"&&path==="settings/public"))return J({error:"forbidden"},403); // settings/public: Sammelbestellungs-Frist, fuer alle lesbar
     if(req.method==="GET"){const r=await env.DB.prepare("SELECT data FROM docs WHERE path=?1").bind(path).first();
+      if(path==="settings/public"){const d=r?JSON.parse(r.data):{list:[]};try{d.pop=await popList(env)}catch(e){}return J({exists:true,data:d})}
       return J(r?{exists:true,data:JSON.parse(r.data)}:{exists:false})}
     if(req.method==="PUT"){const t=await req.text();if(t.length>200000)return J({error:"too_large"},413);
       let o;try{o=JSON.parse(t)}catch(e){return J({error:"bad_json"},400)}
       if(!o||typeof o!=="object"||!Array.isArray(o.list)||o.list.length>200)return J({error:"bad_data"},400);
-      if(path.startsWith("orders/")){const old=await env.DB.prepare("SELECT data FROM docs WHERE path=?1").bind(path).first();
+      if(path.startsWith("orders/")){POP_C.t=0;const old=await env.DB.prepare("SELECT data FROM docs WHERE path=?1").bind(path).first();
         let prev=[];try{prev=old?(JSON.parse(old.data).list||[]):[]}catch(e){}
         if(!admin){const r=custMerge(prev,o.list);if(r.error)return J({error:r.error},400);o.list=r.list}
         await numberList(env,o.list,prev,path)}
