@@ -2650,8 +2650,8 @@ function popCalc(){const q={};(ORD.list||[]).filter(o=>isPaid(o)&&!o.cancelled).
  return e.filter(([,n])=>top.includes(n)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([n])=>n)}
 async function popSync(){if(!ORD.owner||!ORD.list||!ORD.list.length||ORD.popBusy||!ORD.sbPubLoaded)return;const t=popCalc(),sig=JSON.stringify(t);if(sig===JSON.stringify([...POP]))return;
  ORD.popBusy=true;try{await WEBDB.doc("settings/public").set({list:[],next:SB_NEXT||null,off:!!SB_OFF,pop:t});POP=new Set(t);popMark()}catch(e){}ORD.popBusy=false}
-/* Automatische Termine (Luca): 15.12. und 31.12.2026, danach ab Februar 2027 immer am ersten Freitag des Monats (18.12.2026) – jeweils bis 23:59 */
-const SB_SPECIAL=[[2026,11,15],[2026,11,31]];
+/* Automatische Termine (Luca, 18.12.2026): ab Februar 2027 immer am ersten Freitag des Monats bis 23:59 (kein 31.12.; 3.1. 22:00 stellt Luca von Hand) */
+const SB_SPECIAL=[[2026,11,15]];
 function sbAuto(now){now=now||new Date();const c=SB_SPECIAL.map(([y,m,d])=>new Date(y,m,d,23,59));
  for(let i=1;i<37;i++){const d=new Date(2027,i,1,23,59);d.setDate(1+((5-d.getDay()+7)%7));c.push(d)}return c.find(d=>d>now)||null}
 function sbNext(){const now=new Date();if(SB_OFF)return null;if(SB_NEXT&&new Date(SB_NEXT)>now)return new Date(SB_NEXT);return sbAuto(now)}
