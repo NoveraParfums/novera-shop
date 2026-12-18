@@ -4,44 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<!-- FEST-SWITCH --><script>/* Festtage (Luca, 18.12.2026): ab 26.12.2026 00:00 (Schweizer Zeit) automatisch Neujahrs-Look + Neujahrsaktion,
+/* ab 03.01.2027 22:00 alles vorbei: kein Festtags-Look, keine 25-%-Aktion */
+window.FEST_END=Date.now()>=Date.parse("2027-01-03T22:00:00+01:00");
+window.FEST_NY=!window.FEST_END&&Date.now()>=Date.parse("2026-12-26T00:00:00+01:00");document.documentElement.classList.add(window.FEST_END?"fend":window.FEST_NY?"ny":"xmas");</script>
 <!-- XMAS-START css -->
 <style id="xmas-css">
-.xmas-band{position:relative;margin:6px auto 26px;max-width:720px;text-align:center;padding:14px 18px 15px;border:1px solid rgba(196,152,108,.55);background:linear-gradient(135deg,rgba(122,20,30,.55),rgba(23,21,19,.9) 55%,rgba(28,60,40,.45));overflow:hidden}
-.xmas-band::before,.xmas-band::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#b3202f 0 8px,#f3ede4 8px 16px)}
-.xmas-band::before{left:0}.xmas-band::after{right:0}
-.xmas-band b{display:block;font-family:var(--display);font-size:clamp(22px,4.5vw,30px);font-weight:600;color:#f3ede4;line-height:1.15}
-.xmas-band span{display:block;margin-top:4px;color:var(--gold);font-size:14px;letter-spacing:.04em}
-.xmas-band i{font-style:normal;color:#e0b46a}
-.hero h1::after{content:" ✦";color:#d4a64a;font-size:.6em;vertical-align:.35em}
-main>.tag::before{content:"❄ ";color:#c9dceb}main>.tag::after{content:" ❄";color:#c9dceb}
-#xmas-snow{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:5;overflow:hidden;contain:strict}
-#xmas-snow i{position:absolute;top:-12px;animation:xs-fall linear infinite;will-change:transform}
-#xmas-snow b{display:block;border-radius:50%;background:#f3ede4;animation:xs-sway ease-in-out infinite alternate;will-change:transform}
+html.xmas .xmas-band{position:relative;margin:6px auto 26px;max-width:720px;text-align:center;padding:14px 18px 15px;border:1px solid rgba(196,152,108,.55);background:linear-gradient(135deg,rgba(122,20,30,.55),rgba(23,21,19,.9) 55%,rgba(28,60,40,.45));overflow:hidden}
+html.xmas .xmas-band::before, html.xmas .xmas-band::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#b3202f 0 8px,#f3ede4 8px 16px)}
+html.xmas .xmas-band::before{left:0}html.xmas .xmas-band::after{right:0}
+html.xmas .xmas-band b{display:block;font-family:var(--display);font-size:clamp(22px,4.5vw,30px);font-weight:600;color:#f3ede4;line-height:1.15}
+html.xmas .xmas-band span{display:block;margin-top:4px;color:var(--gold);font-size:14px;letter-spacing:.04em}
+html.xmas .xmas-band i{font-style:normal;color:#e0b46a}
+html.xmas .hero h1::after{content:" ✦";color:#d4a64a;font-size:.6em;vertical-align:.35em}
+html.xmas main>.tag::before{content:"❄ ";color:#c9dceb}html.xmas main>.tag::after{content:" ❄";color:#c9dceb}
+html.xmas #xmas-snow{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:5;overflow:hidden;contain:strict}
+html.xmas #xmas-snow i{position:absolute;top:-12px;animation:xs-fall linear infinite;will-change:transform}
+html.xmas #xmas-snow b{display:block;border-radius:50%;background:#f3ede4;animation:xs-sway ease-in-out infinite alternate;will-change:transform}
 @keyframes xs-fall{to{transform:translate3d(0,calc(100vh + 24px),0);transform:translate3d(0,calc(100lvh + 24px),0)}}
 @keyframes xs-sway{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(14px,0,0)}}
 </style>
 <style id="xmas-css2">
-.xmas-lights{position:relative;height:30px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 6px;overflow:hidden;pointer-events:none}
-.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:14px;border-bottom:1.5px solid rgba(196,152,108,.45);border-radius:0 0 50% 50%/0 0 100% 100%}
-.xmas-lights span{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 6px}
-.xmas-lights i{width:8px;height:12px;border-radius:50% 50% 45% 45%;margin-top:12px;position:relative;animation:xl-tw 2.4s ease-in-out infinite;will-change:opacity}
-.xmas-lights i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#5b4a38;border-radius:1px}
-.xmas-lights i:nth-child(4n+1){background:#e8414f;box-shadow:0 0 10px 2px rgba(232,65,79,.7)}
-.xmas-lights i:nth-child(4n+2){background:#f2c65a;box-shadow:0 0 10px 2px rgba(242,198,90,.7);animation-delay:.6s}
-.xmas-lights i:nth-child(4n+3){background:#4cc47a;box-shadow:0 0 10px 2px rgba(76,196,122,.7);animation-delay:1.2s}
-.xmas-lights i:nth-child(4n){background:#6fb4ff;box-shadow:0 0 10px 2px rgba(111,180,255,.7);animation-delay:1.8s}
-.xmas-lights i:nth-child(odd){margin-top:15px}
+html.xmas .xmas-lights{position:relative;height:30px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 6px;overflow:hidden;pointer-events:none}
+html.xmas .xmas-lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:14px;border-bottom:1.5px solid rgba(196,152,108,.45);border-radius:0 0 50% 50%/0 0 100% 100%}
+html.xmas .xmas-lights span{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 6px}
+html.xmas .xmas-lights i{width:8px;height:12px;border-radius:50% 50% 45% 45%;margin-top:12px;position:relative;animation:xl-tw 2.4s ease-in-out infinite;will-change:opacity}
+html.xmas .xmas-lights i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#5b4a38;border-radius:1px}
+html.xmas .xmas-lights i:nth-child(4n+1){background:#e8414f;box-shadow:0 0 10px 2px rgba(232,65,79,.7)}
+html.xmas .xmas-lights i:nth-child(4n+2){background:#f2c65a;box-shadow:0 0 10px 2px rgba(242,198,90,.7);animation-delay:.6s}
+html.xmas .xmas-lights i:nth-child(4n+3){background:#4cc47a;box-shadow:0 0 10px 2px rgba(76,196,122,.7);animation-delay:1.2s}
+html.xmas .xmas-lights i:nth-child(4n){background:#6fb4ff;box-shadow:0 0 10px 2px rgba(111,180,255,.7);animation-delay:1.8s}
+html.xmas .xmas-lights i:nth-child(odd){margin-top:15px}
 @keyframes xl-tw{0%,100%{opacity:1}50%{opacity:.35}}
-#thanks.thanks .tk-ic{background:linear-gradient(135deg,#b3202f,#7a141e);color:#f3ede4;box-shadow:0 0 0 3px rgba(212,166,74,.5)}
-.xmas-tk{margin:-4px 0 18px;color:#e0b46a;font-size:15px}
-#thanks.thanks{border-color:#b3202f;box-shadow:0 0 0 1px rgba(212,166,74,.35),0 0 40px rgba(179,32,47,.25)}
-#thanks.thanks .ea-t{color:#f3ede4}
-.xmas-foot{text-align:center;color:var(--gold);font-family:var(--display);font-size:22px;margin:28px 0 6px}
-main h2::before{content:"❄ ";color:#c9dceb;font-size:.6em;vertical-align:.25em}
-#cart .xmas-hat{display:inline-block;margin-left:6px}
+html.xmas #thanks.thanks .tk-ic{background:linear-gradient(135deg,#b3202f,#7a141e);color:#f3ede4;box-shadow:0 0 0 3px rgba(212,166,74,.5)}
+html.xmas .xmas-tk{margin:-4px 0 18px;color:#e0b46a;font-size:15px}
+html.xmas #thanks.thanks{border-color:#b3202f;box-shadow:0 0 0 1px rgba(212,166,74,.35),0 0 40px rgba(179,32,47,.25)}
+html.xmas #thanks.thanks .ea-t{color:#f3ede4}
+html.xmas .xmas-foot{text-align:center;color:var(--gold);font-family:var(--display);font-size:22px;margin:28px 0 6px}
+html.xmas main h2::before{content:"❄ ";color:#c9dceb;font-size:.6em;vertical-align:.25em}
+html.xmas #cart .xmas-hat{display:inline-block;margin-left:6px}
 </style>
 <!-- XMAS-END css -->
-<!-- SALE-START config --><script>window.SALE={pct:25,name:"Weihnachtsaktion"};</script>
+<!-- NEWYEAR-START css -->
+<style id="ny-css">
+html.ny .ny-band{position:relative;margin:6px auto 26px;max-width:720px;text-align:center;padding:14px 18px 15px;border:1px solid rgba(212,175,110,.7);background:linear-gradient(135deg,rgba(212,175,110,.28),rgba(23,21,19,.92) 50%,rgba(230,215,185,.18));overflow:hidden}
+html.ny .ny-band::before, html.ny .ny-band::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#f6e3b4,#b8893e,#f6e3b4)}
+html.ny .ny-band::before{left:0}html.ny .ny-band::after{right:0}
+html.ny .ny-band b{display:block;font-family:var(--display);font-size:clamp(22px,4.5vw,30px);font-weight:600;line-height:1.15;background:linear-gradient(90deg,#c9a45c,#f6e3b4 45%,#c9a45c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html.ny .ny-band span{display:block;margin-top:4px;color:#e9dcc3;font-size:14px;letter-spacing:.04em}
+html.ny .hero h1::after{content:" ✦";color:#e6c77a;font-size:.6em;vertical-align:.35em}
+html.ny main>.tag::before{content:"✦ ";color:#e6c77a}html.ny main>.tag::after{content:" ✦";color:#e6c77a}
+html.ny main h2::before{content:"✦ ";color:#e6c77a;font-size:.6em;vertical-align:.25em}
+html.ny #ny-glitter{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:5;overflow:hidden;contain:strict}
+html.ny #ny-glitter i{position:absolute;top:-14px;animation:ny-fall linear infinite;will-change:transform}
+html.ny #ny-glitter b{display:block;animation:ny-spin ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes ny-fall{to{transform:translate3d(0,calc(100vh + 28px),0);transform:translate3d(0,calc(100lvh + 28px),0)}}
+@keyframes ny-spin{from{transform:translate3d(-10px,0,0) rotate(0);opacity:1}to{transform:translate3d(10px,0,0) rotate(200deg);opacity:.45}}
+html.ny .ny-fw{position:relative;height:74px;margin:0 0 4px;overflow:hidden;pointer-events:none}
+html.ny .ny-fw>span{position:absolute;width:0;height:0}
+html.ny .ny-fw>span>i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 0 6px 1px currentColor;opacity:0;animation:ny-burst 3.2s ease-out infinite}
+html.ny .ny-fw>span:nth-child(1){left:12%;top:34px;color:#f2d38a}
+html.ny .ny-fw>span:nth-child(2){left:32%;top:26px;color:#e9e4da}
+html.ny .ny-fw>span:nth-child(3){left:52%;top:38px;color:#e6b98f}
+html.ny .ny-fw>span:nth-child(4){left:72%;top:28px;color:#f2d38a}
+html.ny .ny-fw>span:nth-child(5){left:90%;top:36px;color:#e9e4da}
+html.ny .ny-fw>span:nth-child(2)>i{animation-delay:.9s}html.ny .ny-fw>span:nth-child(3)>i{animation-delay:1.7s}html.ny .ny-fw>span:nth-child(4)>i{animation-delay:.4s}html.ny .ny-fw>span:nth-child(5)>i{animation-delay:2.3s}
+@keyframes ny-burst{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.6)}8%{opacity:1}55%{opacity:.9;transform:rotate(var(--a)) translateY(-26px) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-32px) scale(.4)}}
+@media (prefers-reduced-motion:reduce){html.ny .ny-fw>span>i, html.ny #ny-glitter b, html.ny #ny-glitter i{animation:none}#ny-glitter{display:none}}
+html.ny #thanks.thanks .tk-ic{background:linear-gradient(135deg,#f2d38a,#b8893e);color:#171513;box-shadow:0 0 0 3px rgba(242,211,138,.35)}
+html.ny #thanks.thanks{border-color:#c9a45c;box-shadow:0 0 0 1px rgba(242,211,138,.35),0 0 40px rgba(201,164,92,.25)}
+html.ny #thanks.thanks .ea-t{color:#f3ede4}
+html.ny .ny-tk{margin:-4px 0 18px;color:#e6c77a;font-size:15px}
+html.ny .ny-foot{text-align:center;color:var(--gold);font-family:var(--display);font-size:22px;margin:28px 0 6px}
+</style>
+<style>html.ny .xmas-lights,html.ny .xmas-band,html.ny .xmas-foot,html.ny .xmas-tk,html.ny #xmas-snow,html.ny .sale-x,html.xmas .ny-fw,html.xmas .ny-band,html.xmas .ny-foot,html.xmas .ny-tk,html.xmas #ny-glitter,html.xmas .sale-n{display:none!important}html.fend .xmas-lights,html.fend .xmas-band,html.fend .xmas-foot,html.fend .xmas-tk,html.fend #xmas-snow,html.fend .ny-fw,html.fend .ny-band,html.fend .ny-foot,html.fend .ny-tk,html.fend #ny-glitter,html.fend .sale-band{display:none!important}
+html.ny .sale-band.sale-n{border-color:rgba(212,175,110,.7);background:linear-gradient(135deg,rgba(212,175,110,.22),rgba(23,21,19,.92) 55%,rgba(230,215,185,.14))}html.ny .sale-band.sale-n b{color:#f2d38a}</style>
+<!-- NEWYEAR-END css -->
+<!-- SALE-START config --><script>if(!window.FEST_END)window.SALE={pct:25,name:window.FEST_NY?"Neujahrsaktion":"Weihnachtsaktion"};</script>
 <style>.sale-band{margin:-12px auto 26px;max-width:720px;text-align:center;padding:12px 16px;border:1px solid #c9a45c;background:linear-gradient(135deg,rgba(176,38,38,.35),rgba(23,21,19,.9));}.sale-band b{display:block;font-size:clamp(18px,4vw,22px);color:#f6e3b4}.sale-band span{display:block;font-size:13.5px;color:#e9dcc3;margin-top:3px}
 .old-p{opacity:.55;font-size:.88em;font-weight:400}.sale-p{color:#ff8a7a;font-weight:600}</style><!-- SALE-END config -->
 <style>.refby-box{margin-top:18px;padding:14px;border:1px dashed var(--gold,#c9a45c)}.refby-box .hint{margin:2px 0 8px}.dash-o .ref-line,.ref-row{padding:14px 16px;margin-bottom:10px;border:1px solid #c9a45c;background:rgba(201,164,92,.06)}.ref-top{display:flex;justify-content:space-between;gap:10px;color:#e6c77a;font-size:16.5px;font-weight:600}.ref-top b{font-weight:700}.ref-amt{white-space:nowrap;font-size:18px}.ref-sub{margin-top:6px;font-size:14px;color:var(--muted)}.ref-sub b{color:var(--muted);font-weight:600}.ref-sub b.ref-open{color:#e6c77a}.ref-sub small{opacity:.75}
@@ -771,12 +810,14 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
 
 <main class="wrap" id="top">
 <!-- XMAS-START lights --><div class="xmas-lights" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><!-- XMAS-END lights -->
+<!-- NEWYEAR-START lights --><div class="ny-fw" aria-hidden="true"><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span><span><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></span></div><!-- NEWYEAR-END lights -->
   <div class="tag">Die Duftkollektion</div>
   <div class="brand">
     <a class="logo-img" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409"></a>
   </div>
+<!-- NEWYEAR-START band --><div class="ny-band"><b>Frohes neues Jahr 2027</b><span>Starte mit einem neuen Duft ins neue Jahr</span></div><!-- NEWYEAR-END band -->
 <!-- XMAS-START band --><div class="xmas-band"><b>Frohe Weihnachten</b><span>Verschenke einen Duft – das perfekte Geschenk</span></div><!-- XMAS-END band -->
-<!-- SALE-START banner --><div class="sale-band"><b>🎁 Weihnachtsaktion: 25 % auf alle Düfte</b><span>Gilt bis Neujahr – Etuis ausgenommen</span></div><!-- SALE-END banner -->
+<!-- SALE-START banner --><div class="sale-band sale-x"><b>🎁 Weihnachtsaktion: 25 % auf alle Düfte</b><span>Gilt bis Neujahr – Etuis ausgenommen</span></div><div class="sale-band sale-n"><b>🥂 Neujahrsaktion: 25 % auf alle Düfte</b><span>Nur für kurze Zeit – Etuis ausgenommen</span></div><!-- SALE-END banner -->
 <div class="sb-bar" id="sb-bar" data-noi18n hidden></div>
 
   <section class="hero" id="neuheiten">
@@ -820,7 +861,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="wrap">
     <p class="fine"><strong style="color:var(--fg)">Hinweis zu den Duftreferenzen</strong><br>Alle Preise in CHF. Die genannten Markennamen zeigen nur, an welchen bekannten Duft unser Parfüm erinnert. Es sind keine Originalprodukte dieser Marken, und Novera steht in keiner Verbindung zu ihnen.<br><br><strong style="color:var(--fg)">Herkunft unserer Produkte</strong><br>Novera Parfums verkauft ausschliesslich Originalprodukte von Chogan (Parfüms der Marke Olfazeta).</p>
     <nav class="legal-nav" aria-label="Rechtliches"><a href="#" data-legal="imp">Impressum</a><a href="#" data-legal="ds">Datenschutz</a><a href="#" data-legal="agb">AGB</a></nav>
-    <!-- XMAS-START foot --><p class="xmas-foot">Novera Parfums wünscht dir frohe Festtage ✦</p><!-- XMAS-END foot -->
+    <!-- XMAS-START foot --><p class="xmas-foot">Novera Parfums wünscht dir frohe Festtage ✦</p><!-- XMAS-END foot --><!-- NEWYEAR-START foot --><p class="ny-foot">Novera Parfums wünscht dir ein gutes neues Jahr ✦</p><!-- NEWYEAR-END foot -->
     <div class="foot"><a class="logo-img foot-logo" href="#top"><img src="assets/logo-full.png" alt="Novera Parfums" width="640" height="409" loading="lazy"></a><span class="fine">Die Duftkollektion · Dezember 2026</span></div>
   </div>
 </footer>
@@ -1014,7 +1055,7 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
   <div class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2 class="ea-t" id="thanks-t">Bestellung erfolgreich!</h2>
   <p class="ea-p" id="thanks-p">Danke! Deine Bestellung ist bei uns angekommen. Wir melden uns per E-Mail.</p>
-  <!-- XMAS-START thanks --><p class="xmas-tk">🎄 Frohe Weihnachten und viel Freude mit deinem Duft!</p><!-- XMAS-END thanks -->
+  <!-- XMAS-START thanks --><p class="xmas-tk">🎄 Frohe Weihnachten und viel Freude mit deinem Duft!</p><!-- XMAS-END thanks --><!-- NEWYEAR-START thanks --><p class="ny-tk">🥂 Ein gutes neues Jahr und viel Freude mit deinem Duft!</p><!-- NEWYEAR-END thanks -->
   <button class="btn" type="button" data-close id="thanks-ok">Weiter einkaufen</button>
   <button class="btn2" type="button" id="thanks-hist">Mein Bestellverlauf</button>
   <button class="btn2" type="button" id="thanks-copy">Bestellung kopieren</button>
@@ -1144,6 +1185,12 @@ const I18N={
 "Warenkorb":["Panier","Carrello","Cart"],
 "Die Duftkollektion":["La collection de parfums","La collezione di profumi","The fragrance collection"],
 "Die Duftkollektion · Dezember 2026":["La collection de parfums · décembre 2026","La collezione di profumi · dicembre 2026","The fragrance collection · December 2026"],
+"Frohes neues Jahr 2027":["Bonne année 2027","Buon anno 2027","Happy New Year 2027"],
+"Starte mit einem neuen Duft ins neue Jahr":["Commence la nouvelle année avec un nouveau parfum","Inizia il nuovo anno con un nuovo profumo","Start the new year with a new fragrance"],
+"🥂 Ein gutes neues Jahr und viel Freude mit deinem Duft!":["🥂 Bonne année et profite bien de ton parfum !","🥂 Buon anno e goditi il tuo profumo!","🥂 Happy New Year – enjoy your fragrance!"],
+"Novera Parfums wünscht dir ein gutes neues Jahr ✦":["Novera Parfums te souhaite une bonne année ✦","Novera Parfums ti augura un felice anno nuovo ✦","Happy New Year from Novera Parfums ✦"],
+"🥂 Neujahrsaktion: 25 % auf alle Düfte":["🥂 Promo du Nouvel An : −25 % sur tous les parfums","🥂 Promo di Capodanno: −25% su tutti i profumi","🥂 New Year sale: 25% off all fragrances"],
+"Nur für kurze Zeit – Etuis ausgenommen":["Pour une durée limitée – étuis exclus","Solo per poco tempo – astucci esclusi","For a limited time – cases excluded"],
 "🎁 Weihnachtsaktion: 25 % auf alle Düfte":["🎁 Promo de Noël : −25 % sur tous les parfums","🎁 Promo di Natale: −25% su tutti i profumi","🎁 Christmas sale: 25% off all fragrances"],
 "Gilt bis Neujahr – Etuis ausgenommen":["Valable jusqu'au Nouvel An – étuis exclus","Valida fino a Capodanno – astucci esclusi","Valid until New Year – cases excluded"],
 "🎁 Freund bringt Freund – Empfohlen von (optional)":["🎁 Un ami amène un ami – Recommandé par (facultatif)","🎁 Porta un amico – Consigliato da (facoltativo)","🎁 Bring a friend – Referred by (optional)"],
@@ -1479,6 +1526,7 @@ const I18P=[
  (m,n,s)=>n+(n==="1"?" profumo":" profumi")+(s?(s.includes("Sommer")?" per l'estate":" per l'inverno"):""),
  (m,n,s)=>n+(n==="1"?" perfume":" perfumes")+(s?(s.includes("Sommer")?" for summer":" for winter"):"")]],
 [/^Weihnachtsaktion −(\d+) %: − (.+)$/,["Promo de Noël −$1 % : − $2","Promo di Natale −$1%: − $2","Christmas sale −$1%: − $2"]],
+[/^Neujahrsaktion −(\d+) %: − (.+)$/,["Promo du Nouvel An −$1 % : − $2","Promo di Capodanno −$1%: − $2","New Year sale −$1%: − $2"]],
 [/^Warenwert: (.+)$/,["Valeur des articles : $1","Valore della merce: $1","Subtotal: $1"]],
 [/^Lieferkosten: Preis folgt$/,["Frais de livraison : prix à venir","Spese di consegna: prezzo in arrivo","Delivery: price to follow"]],
 [/^Lieferkosten: (.+)$/,["Frais de livraison : $1","Spese di consegna: $1","Delivery: $1"]],
@@ -3097,9 +3145,14 @@ $("cb-ok").onclick=()=>{const p={...SEL.pend},o=SEL.orig;SEL.done=true;
 </script>
 
 <!-- XMAS-START js --><div id="xmas-snow" aria-hidden="true"></div>
-<script>(function(){var c=document.getElementById('xmas-snow');if(!c)return;var n=innerWidth<700?55:95,h='';
+<script>(function(){var c=document.getElementById('xmas-snow');if(!c||!document.documentElement.classList.contains('xmas'))return;var n=innerWidth<700?55:95,h='';
 for(var i=0;i<n;i++){var r=(1.5+Math.random()*3.5).toFixed(1),d=(9+Math.random()*12).toFixed(1),dl=(-Math.random()*20).toFixed(1),sw=(2.5+Math.random()*3).toFixed(1),o=(.45+Math.random()*.5).toFixed(2);
 h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+d+'s;animation-delay:'+dl+'s"><b style="width:'+r+'px;height:'+r+'px;opacity:'+o+';animation-duration:'+sw+'s"></b></i>'}
 c.innerHTML=h})();</script><!-- XMAS-END js -->
+<!-- NEWYEAR-START js --><div id="ny-glitter" aria-hidden="true"></div>
+<script>(function(){var c=document.getElementById('ny-glitter');if(!c||!window.FEST_NY)return;var n=innerWidth<700?40:70,h='',col=['#f2d38a','#e6c77a','#f6e3b4','#e9e4da','#d9a66b'];
+for(var i=0;i<n;i++){var r=(2+Math.random()*3).toFixed(1),q=Math.random()<.45,d=(10+Math.random()*12).toFixed(1),dl=(-Math.random()*22).toFixed(1),sw=(1.8+Math.random()*2.5).toFixed(1),o=(.55+Math.random()*.45).toFixed(2);
+h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+d+'s;animation-delay:'+dl+'s"><b style="width:'+(q?r*0.7:r)+'px;height:'+(q?r*1.8:r)+'px;border-radius:'+(q?'1px':'50%')+';background:'+col[i%5]+';opacity:'+o+';animation-duration:'+sw+'s"></b></i>'}
+c.innerHTML=h})();</script><!-- NEWYEAR-END js -->
 </body>
 </html>
