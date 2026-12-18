@@ -23,7 +23,7 @@ async function nextNr(env,ts,ctx={}){if(!metaReady){await env.DB.prepare("CREATE
 const NR_RE=/^NP-\d{4}-\d{4,}$/;
 /* Kunden duerfen nur NEUE Bestellungen anhaengen. Bestehende Eintraege kommen immer aus der gespeicherten Datei
    (Status, Preise, Guthaben usw. kann nur der Inhaber aendern). Felder, die nur der Inhaber setzt, werden entfernt. */
-const ADMIN_F=["nr","asked","askedAt","paid","paidAt","incart","incartAt","ordered","orderedAt","done","doneAt","cancelled","cancelledAt","refCredit","kollege","kollegeName","sb","shipOv","noShip","edited","discOn","source"];
+const ADMIN_F=["discChf","nr","asked","askedAt","paid","paidAt","incart","incartAt","ordered","orderedAt","done","doneAt","cancelled","cancelledAt","refCredit","kollege","kollegeName","sb","shipOv","noShip","edited","discOn","source"];
 function custMerge(prev,incoming){const have=new Set(prev.map(x=>String(x&&x.ts)));
   const add=(incoming||[]).filter(x=>x&&typeof x==="object"&&!have.has(String(x.ts)));
   if(add.length>3)return {error:"too_many_new"};
