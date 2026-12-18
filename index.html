@@ -1001,8 +1001,8 @@ select.input.ok,select.input.bad{background-image:none;padding-right:14px}
 
       <h3>Wie möchtest du deine Bestellung erhalten?</h3>
       <div class="opts">
-        <label class="opt"><input type="radio" name="ship" value="post" checked><span><b>Per Post</b><small id="post-price"></small></span></label>
-        <label class="opt" hidden><input type="radio" name="ship" value="personal"><span><b>Persönliche Lieferung</b><small id="pers-price"></small><small id="pers-note"></small><small class="pers-how">Wir bringen dein Paket selbst vorbei und legen es in deinen Briefkasten.</small></span></label>
+        <label class="opt"><input type="radio" name="ship" value="post" checked><span><b>Per Post</b><small id="post-price"></small><small id="post-gef" hidden>Parfüm ist Gefahrgut. Darum übergibt die Post das Paket oft persönlich, das ist aber nicht garantiert. Ist niemand da, gibt es einen Abholschein.</small></span></label>
+        <label class="opt" hidden><input type="radio" name="ship" value="personal"><span><b>Persönliche Lieferung</b><small id="pers-price"></small><small id="pers-note"></small><small class="pers-how">Wir bringen dein Paket selbst vorbei und legen es in deinen Briefkasten – schneller als per Post.</small></span></label>
       </div>
       <p class="hint sb-hint" id="sb-hint" data-noi18n hidden></p>
       <p class="hint" id="o-lieferzeit">Lieferzeit: ca. 1–3 Wochen nach unserer Sammelbestellung (ohne Gewähr).</p>
@@ -1381,7 +1381,8 @@ const I18N={
 "Wie möchtest du deine Bestellung erhalten?":["Comment souhaites-tu recevoir ta commande ?","Come vuoi ricevere il tuo ordine?","How would you like to receive your order?"],
 "Per Post":["Par la poste","Per posta","By post"],
 "Persönliche Lieferung":["Livraison en personne","Consegna di persona","Personal delivery"],
-"Wir bringen dein Paket selbst vorbei und legen es in deinen Briefkasten.":["Nous apportons nous-mêmes ton colis et le déposons dans ta boîte aux lettres.","Portiamo noi il tuo pacco e lo mettiamo nella tua buca delle lettere.","We bring your parcel ourselves and put it in your letterbox."],
+"Wir bringen dein Paket selbst vorbei und legen es in deinen Briefkasten – schneller als per Post.":["Nous apportons nous-mêmes ton colis et le déposons dans ta boîte aux lettres – plus rapide que par la poste.","Portiamo noi il tuo pacco e lo mettiamo nella tua buca delle lettere – più veloce che per posta.","We bring your parcel ourselves and put it in your letterbox – faster than by post."],
+"Parfüm ist Gefahrgut. Darum übergibt die Post das Paket oft persönlich, das ist aber nicht garantiert. Ist niemand da, gibt es einen Abholschein.":["Le parfum est une marchandise dangereuse. C’est pourquoi la poste remet souvent le colis en main propre, mais ce n’est pas garanti. Si personne n’est là, tu reçois un avis de retrait.","Il profumo è merce pericolosa. Per questo la posta consegna spesso il pacco di persona, ma non è garantito. Se non c’è nessuno, ricevi un avviso di ritiro.","Perfume counts as dangerous goods. That’s why the post often hands the parcel over in person, but this isn’t guaranteed. If nobody is home, you get a pick-up slip."],
 "Nur in Baden, Wettingen, Neuenhof und Würenlos.":["Uniquement à Baden, Wettingen, Neuenhof et Würenlos.","Solo a Baden, Wettingen, Neuenhof e Würenlos.","Only in Baden, Wettingen, Neuenhof and Würenlos."],
 "Bezahlung":["Paiement","Pagamento","Payment"],
 "Du bekommst nach der Bestellung eine Zahlungsanfrage aufs Handy.":["Après la commande, tu reçois une demande de paiement sur ton portable.","Dopo l'ordine ricevi una richiesta di pagamento sul cellulare.","After ordering you will receive a payment request on your phone."],
@@ -1604,7 +1605,7 @@ function setLang(l,save){lang=LANGS.some(x=>x[0]===l)?l:"de";document.documentEl
 /* ===== Einstellungen: hier später eintragen ===== */
 const CONFIG={
   orderEmail:"",          /* E-Mail-Adresse für Bestellungen, z. B. "bestellung@novera.ch" */
-  postPrice:{Schweiz:10,Liechtenstein:15,Deutschland:20}, /* Versand per Post je Land */
+  postPrice:{Schweiz:15,Liechtenstein:20,Deutschland:20}, /* Versand per Post je Land */
   postCur:{Schweiz:"CHF",Liechtenstein:"CHF",Deutschland:"EUR"},
   underwayPrice:5,
   friendPrice:2.5,   /* Persönlich mit Rabatt – nur im Dashboard waehlbar */
@@ -1614,7 +1615,7 @@ const CONFIG={
   /* Euro-Preise für Deutschland (noch nicht angezeigt, bis alle Parfümpreise da sind) */
   eurEtui:{"TCOV004":10.5,"TCOV005":10.5,"TCOV006":10.5,"TCOV010":13,"TCOV011":13,"TCOV012":13,"TCOV013":13,"TCOV008":15,"TCOV009":15},
   eurBaby:{"045":29,"058":29,"059":29},  /* Baby Boy, Baby Girl, Baby Joy – 30 ml */
-  personalPrice:5,      /* Persönliche Lieferung in CHF (nur Baden, Wettingen, Neuenhof, Würenlos) */
+  personalPrice:10,      /* Persönliche Lieferung in CHF (nur Baden, Wettingen, Neuenhof, Würenlos) */
   useFormSubmit:true      /* auf der eigenen Website: Bestellung über formsubmit.co senden */
 };
 
@@ -2280,7 +2281,7 @@ const PERS_ORTE=["5400|Baden","5404|Baden","5430|Wettingen","5432|Neuenhof","543
 function persInfo(){if($("o-country").value!=="Schweiz")return null;const P2=AD.pl.ch;if(!P2)return null;
  const z=$("o-zip").value.trim(),k=an($("o-city").value),k0=an0($("o-city").value);const p=P2.find(x=>x.z===z&&(pm(x,k)||pm(x,k0)));
  if(!p||!PERS_ORTE.includes(p.z+"|"+p.n))return null;return {price:CONFIG.personalPrice}}
-function updPers(){const i=persInfo(),lab=document.querySelector('input[name="ship"][value="personal"]').closest("label");lab.hidden=!i;
+function updPers(){const i=persInfo(),lab=document.querySelector('input[name="ship"][value="personal"]').closest("label");lab.hidden=!i;$("post-gef").hidden=!i;
  if(!i){document.querySelector('input[name="ship"][value="post"]').checked=true;return}
  $("pers-price").textContent=chf(i.price);$("pers-note").textContent="Nur in Baden, Wettingen, Neuenhof und Würenlos.";}
 /* ===== Bestellungen speichern + Dashboard (nur Inhaber) ===== */
@@ -2805,7 +2806,7 @@ function priceIssues(o){if(o.source==="kopiert"||o.cancelled)return [];const out
   if(cat==null){const p=P.find(p=>p.name===i.name);const z=p&&p.sizes.find(z=>z[0]===i.size);if(z)cat=z[1]}
   if(cat==null)out.push(`${i.name}: nicht in der Preisliste`);else if(Math.abs(cat-pr)>0.009)out.push(`${i.name}${i.size?" "+i.size:""}: CHF ${pr.toFixed(2)} statt CHF ${cat.toFixed(2)}`)});
  if(Math.abs(g-(+o.goods||0))>0.009)out.push(`Warenwert CHF ${(+o.goods||0).toFixed(2)} statt CHF ${g.toFixed(2)}`);
- if(o.shipCost!=null&&!o.shipOv&&![0,5,10,15].includes(+o.shipCost))out.push(`Lieferkosten CHF ${(+o.shipCost).toFixed(2)}`);
+ if(o.shipCost!=null&&!o.shipOv&&![0,2.5,5,10,15,20].includes(+o.shipCost))out.push(`Lieferkosten CHF ${(+o.shipCost).toFixed(2)}`);
  const sp=(typeof SALE!=="undefined"&&SALE)?SALE.pct:25;if(+o.disc>sp&&!+o.discChf)out.push(`Rabatt ${pctTxt(o.disc)} (höher als die Aktion – selbst gegeben?)`);
  if(o.total&&o.total!==ordCalc(o).total)out.push(`Total «${o.total}» passt nicht (richtig: ${ordCalc(o).total})`);
  return out}
@@ -3055,7 +3056,7 @@ agb:["Allgemeine Geschäftsbedingungen (AGB)",()=>`
 <p><b>Guthaben «Freund bringt Freund»:</b> Wer uns weiterempfiehlt, erhält pro neuem Kunden, der ihn/sie bei der Bestellung als Empfehler/in angibt, CHF 5 Guthaben. Voraussetzungen: Der/die Empfehler/in hat selbst schon bei uns bestellt (vor dem neuen Kunden) und diese Bestellung bezahlt; Vor- und Nachname des/der Empfehlers/in sind richtig geschrieben, so wie bei seiner/ihrer eigenen Bestellung (falsch geschriebene oder unbekannte Namen werden nicht angenommen); der neue Kunde hat seine/ihre Bestellung bezahlt und nicht storniert. Das Guthaben wird bei der nächsten Bestellung vom Preis der Produkte abgezogen, nicht von den Lieferkosten. Ist das Guthaben höher als der Preis der Produkte, bleibt der Rest für die folgenden Bestellungen bestehen. Das Guthaben wird nicht bar ausbezahlt und ist nicht übertragbar. Wer sich selbst empfiehlt, erhält kein Guthaben.</p>
 <h4>5. Zahlung</h4><p>Du kannst mit TWINT oder PayPal bezahlen. Nach deiner Bestellung senden wir dir die Zahlungsanfrage (TWINT aufs Handy, PayPal per E-Mail). Bitte bezahle innert 7 Tagen. Geht die Zahlung nicht ein, dürfen wir vom Vertrag zurücktreten.</p>
 <h4>6. Lieferung und Lieferzeit</h4><p>Wir bestellen die Ware nach Eingang deiner Zahlung im Rahmen einer Sammelbestellung bei unserem Lieferanten. Sobald die Ware bei uns eingetroffen ist, versenden wir sie umgehend an dich. Die Lieferzeit beträgt deshalb in der Regel ${esc(LEGAL_INFO.lieferzeit)} ab unserer Bestellung beim Lieferanten. Diese Angabe ist unverbindlich und ohne Gewähr, da sie von unserem Lieferanten abhängt. Fällt eine Sammelbestellung ausnahmsweise aus, verschiebt sie sich auf den nächsten Termin; wir informieren dich darüber. Du kannst dann auf den nächsten Termin warten oder kostenlos stornieren (per E-Mail an ${esc(LEGAL_INFO.mail)}); bereits Bezahltes erstatten wir dir vollständig zurück. Ist deine Bestellung bis zum Termin der Sammelbestellung nicht bezahlt, kommt sie in die nächste Sammelbestellung. Eine noch nicht bezahlte Bestellung kannst du jederzeit kostenlos stornieren. Stornierst du aus eigenem Wunsch eine bereits bezahlte Bestellung in derselben Sammelbestellung, erstatten wir dir den bezahlten Betrag abzüglich einer Bearbeitungsgebühr von CHF 5. Verzögert sich die Lieferung, informieren wir dich per E-Mail. Bei persönlicher Lieferung vereinbaren wir den Termin mit dir.</p>
-<h4>7. Rückgabe</h4><p>Du kannst Produkte innert 14 Tagen ab dem Tag, an dem du die Ware erhalten hast, zurückgeben, wenn sie unbenutzt sind (nicht gesprüht) und vollständig in der unbeschädigten Originalschachtel zurückkommen. Melde die Rückgabe vorher per E-Mail an ${lgV("mail")}. Die Kosten der Rücksendung trägst du. Sind diese Bedingungen erfüllt, zahlen wir dir den Kaufpreis nach Erhalt und Prüfung der Ware innert 14 Tagen zurück (über TWINT bzw. PayPal). Die Lieferkosten deiner Bestellung (z. B. CHF 10 für die Post) bekommst du nicht zurück.</p>
+<h4>7. Rückgabe</h4><p>Du kannst Produkte innert 14 Tagen ab dem Tag, an dem du die Ware erhalten hast, zurückgeben, wenn sie unbenutzt sind (nicht gesprüht) und vollständig in der unbeschädigten Originalschachtel zurückkommen. Melde die Rückgabe vorher per E-Mail an ${lgV("mail")}. Die Kosten der Rücksendung trägst du. Sind diese Bedingungen erfüllt, zahlen wir dir den Kaufpreis nach Erhalt und Prüfung der Ware innert 14 Tagen zurück (über TWINT bzw. PayPal). Die Lieferkosten deiner Bestellung (z. B. CHF 15 für die Post) bekommst du nicht zurück.</p>
 <h4>8. Beschädigte, fehlerhafte oder falsche Ware</h4><p>Ist ein Flakon bei der Lieferung beschädigt oder zerbrochen (zum Beispiel durch den Transport), hat ein Produkt einen Herstellungsfehler oder hast du ein falsches Produkt erhalten, melde uns dies bitte <b>innert 14 Tagen ab Erhalt der Ware</b> per E-Mail an ${lgV("mail")}.</p><p>Bitte schick uns in der E-Mail:</p><ul><li><b>ein Foto</b> des Schadens bzw. des Problems,</li><li><b>eine kurze Beschreibung</b>, was nicht stimmt,</li><li>deine <b>Rechnungsnummer</b> (z. B. NP-2026-0001, steht in deiner Bestätigungs-E-Mail und unter «Meine Bestellungen»).</li></ul><p>Sind diese Bedingungen erfüllt, zahlen wir dir den Kaufpreis innert 14 Tagen zurück (über TWINT bzw. PayPal). Möchtest du dein Parfüm trotzdem noch bekommen, zahlen wir nicht zurück. Dann klären wir den Schaden selbst mit unserem Lieferanten und informieren dich, wie es weitergeht.</p><p>Die 14-tägige Frist beginnt an dem Tag, an dem du die Ware erhalten hast, nicht am Tag der Bestellung. Deine gesetzlichen Gewährleistungsrechte bleiben in jedem Fall unberührt.</p>
 <h4>9. Haftung</h4><p>Wir haften nach den gesetzlichen Bestimmungen. Für leichte Fahrlässigkeit haften wir nur, soweit dies gesetzlich nicht ausgeschlossen werden kann.</p>
 <h4>10. Datenschutz</h4><p>Wie wir mit deinen Daten umgehen, steht in der <a href="#" data-legal="ds">Datenschutzerklärung</a>.</p>
