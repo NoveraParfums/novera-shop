@@ -2650,10 +2650,10 @@ function popCalc(){const q={};(ORD.list||[]).filter(o=>isPaid(o)&&!o.cancelled).
  return e.filter(([,n])=>top.includes(n)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([n])=>n)}
 async function popSync(){if(!ORD.owner||!ORD.list||!ORD.list.length||ORD.popBusy||!ORD.sbPubLoaded)return;const t=popCalc(),sig=JSON.stringify(t);if(sig===JSON.stringify([...POP]))return;
  ORD.popBusy=true;try{await WEBDB.doc("settings/public").set({list:[],next:SB_NEXT||null,off:!!SB_OFF,pop:t});POP=new Set(t);popMark()}catch(e){}ORD.popBusy=false}
-/* Automatische Termine (Luca, 15.12.2026): heute 15.12., Ausnahme 31.12., danach immer am 25. des Monats – jeweils bis 23:59 */
+/* Automatische Termine (Luca): 15.12. und 31.12.2026, danach ab Februar 2027 immer am ersten Freitag des Monats (18.12.2026) – jeweils bis 23:59 */
 const SB_SPECIAL=[[2026,11,15],[2026,11,31]];
 function sbAuto(now){now=now||new Date();const c=SB_SPECIAL.map(([y,m,d])=>new Date(y,m,d,23,59));
- for(let i=0;i<36;i++){const d=new Date(2027,i,25,23,59);c.push(d)}return c.find(d=>d>now)||null}
+ for(let i=1;i<37;i++){const d=new Date(2027,i,1,23,59);d.setDate(1+((5-d.getDay()+7)%7));c.push(d)}return c.find(d=>d>now)||null}
 function sbNext(){const now=new Date();if(SB_OFF)return null;if(SB_NEXT&&new Date(SB_NEXT)>now)return new Date(SB_NEXT);return sbAuto(now)}
 const SB_T={de:{t:"📦 Nächste Sammelbestellung",until:"Bestell bis",today:"heute",tomorrow:"morgen",left:"noch",d1:"Tag",d:"Tage",h:"Std.",m:"Min.",clock:"Uhr",del:"Lieferung ca. 1–3 Wochen danach, voraussichtlich",ng:"ohne Gewähr",late:"Die Sammelbestellung kann sich auch um ein paar Stunden nach hinten verschieben."},
  fr:{t:"📦 Prochaine commande groupée",until:"Commande jusqu'à",today:"aujourd'hui",tomorrow:"demain",left:"encore",d1:"jour",d:"jours",h:"h",m:"min",clock:"",del:"Livraison env. 1 à 3 semaines après, prévue",ng:"sans garantie",late:"La commande groupée peut aussi être décalée de quelques heures."},
