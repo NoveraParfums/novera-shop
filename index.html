@@ -2586,11 +2586,13 @@ function renderRefs(){const box=$("dash-list"),all=ORD.list||[];$("dash-t").text
 document.addEventListener("input",e=>{if(e.target.id!=="ref-q")return;ORD.refQ=e.target.value;renderDash()});
 /* ---- Sammelbestellung: Frist (settings/public, oeffentlich lesbar) ---- */
 let SB_NEXT=null,SB_OFF=false;
-/* Bestseller-Abzeichen «★ Beliebt» (Luca, 16.12.2026): Top 3 Duefte (mind. 2 verkauft), berechnet im Dashboard, gespeichert in settings/public.pop */
+/* Bestseller-Abzeichen «★ Beliebt» (Luca, 16.12.2026): Top-3-Plaetze, gleiche Anzahl = gleicher Platz (mind. 2 verkauft), berechnet im Dashboard, gespeichert in settings/public.pop */
 var POP=new Set();
 function popMark(){document.querySelectorAll("[data-card]").forEach(c=>{const p=P[+c.dataset.card],has=c.querySelector(":scope>.popb");if(p&&POP.has(p.name)){if(!has){const v=c.querySelector(":scope>.visual");if(v){const b=document.createElement("span");b.className="popb";b.textContent="★ Beliebt";v.after(b)}}}else if(has)has.remove()})}
 function popCalc(){const q={};(ORD.list||[]).filter(o=>isPaid(o)&&!o.cancelled).forEach(o=>(o.items||[]).forEach(i=>{const p=P.find(x=>x.name===i.name&&x.cat!=="etuis");if(p)q[p.name]=(q[p.name]||0)+(+i.qty||0)}));
- return Object.entries(q).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,3).map(([n])=>n)}
+ /* Top 3 Plaetze: gleiche Anzahl = gleicher Platz (Luca, 18.12.2026) */
+ const e=Object.entries(q).filter(([,n])=>n>=2),top=[...new Set(e.map(([,n])=>n))].sort((a,b)=>b-a).slice(0,3);
+ return e.filter(([,n])=>top.includes(n)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([n])=>n)}
 async function popSync(){if(!ORD.owner||!ORD.list||!ORD.list.length||ORD.popBusy||!ORD.sbPubLoaded)return;const t=popCalc(),sig=JSON.stringify(t);if(sig===JSON.stringify([...POP]))return;
  ORD.popBusy=true;try{await WEBDB.doc("settings/public").set({list:[],next:SB_NEXT||null,off:!!SB_OFF,pop:t});POP=new Set(t);popMark()}catch(e){}ORD.popBusy=false}
 /* Automatische Termine (Luca, 15.12.2026): heute 15.12., Ausnahme 31.12., danach immer am 25. des Monats – jeweils bis 23:59 */
