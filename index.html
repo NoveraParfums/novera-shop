@@ -1608,8 +1608,8 @@ const CONFIG={
   postPrice:{Schweiz:15,Liechtenstein:20,Deutschland:20}, /* Versand per Post je Land */
   postCur:{Schweiz:"CHF",Liechtenstein:"CHF",Deutschland:"EUR"},
   underwayPrice:5,
-  friendPrice:5,   /* Persönlich mit Rabatt – nur im Dashboard waehlbar */
-  postDiscPrice:10,   /* Post mit Rabatt – nur im Dashboard waehlbar */
+  friendPrice:2.5,   /* Persönlich mit Rabatt – nur im Dashboard waehlbar */
+  postDiscPrice:5,   /* Post mit Rabatt – nur im Dashboard waehlbar */
   eurChf:0.925,      /* Wechselkurs fuer die Einnahmenliste: 1 EUR = 0.925 CHF (Stand 7.12.2026) */
   costRate:0.5,      /* Einkauf beim Lieferanten = 50 % vom Verkaufspreis (fuer die Einnahmenliste) */   /* Uebergabe unterwegs (man sieht sich sowieso) – nur im Dashboard waehlbar */
   /* Euro-Preise für Deutschland (noch nicht angezeigt, bis alle Parfümpreise da sind) */
@@ -2449,7 +2449,7 @@ function salGuess(fn){const n=String(fn||"").trim().split(/[\s-]+/)[0].toLowerCa
 const salOf=o=>o.sal||salGuess(o.first);
 function confMail(o,kind){kind=kind||mailKind(o);const c=o.cur||"CHF",F=v=>fmtC(v,c),L=[],lz=(typeof LEGAL_INFO!=="undefined"&&LEGAL_INFO.lieferzeit)||"1 bis 3 Wochen";
  const d=new Date(o.ts||Date.now()).toLocaleDateString("de-CH",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Zurich"});
- const ov=o.shipOv||(o.noShip?"none":""),sk=(x=>x==="postdisc"?"post":x==="friend"?"personal":x)(ov||(o.ship==="Per Post"?"post":/Pers/.test(o.ship||"")?"personal":"post")),unterwegs=sk==="underway";
+ const ov=o.shipOv||(o.noShip?"none":""),sk=(x=>x==="postdisc"||x==="postd"?"post":x==="friend"||x==="persd"?"personal":x)(ov||(o.ship==="Per Post"?"post":/Pers/.test(o.ship||"")?"personal":"post")),unterwegs=sk==="underway";
  const shipCost=ov?shipOvCost(o):(o.shipCost==null?null:+o.shipCost);
  const tot=(+o.goods||0)-(+o.discAmt||0)-(+o.refCredit||0)+(shipCost||0),totT=shipCost==null&&sk!=="none"?(o.total||F(tot)):F(tot);
  const sal=salOf(o),ln=(o.last||"").trim(),fn=(o.first||"").trim(),nrT=o.nr?" – Nr. "+o.nr:"";
@@ -2785,7 +2785,10 @@ ORD.adjOpen=new Set();
 function r05(v,c){return c==="EUR"?Math.round(v*100)/100:Math.round(v*20)/20}
 function discTxt(o){return +o.discChf?fmtC(+o.discChf,o.cur):pctTxt(o.disc)}
 function pctTxt(v){v=+v;if(Math.abs(v-100/3)<0.01)return "⅓ (33⅓ %)";if(Math.abs(v-50)<0.01)return "½ (50 %)";if(Math.abs(v-25)<0.01)return "¼ (25 %)";return (Math.round(v*100)/100)+" %"}
-const SHIP_OV={post:["Per Post",o=>CONFIG.postPrice[o.country]??10],personal:["Persönlich geliefert",()=>CONFIG.personalPrice],postdisc:["Post mit Rabatt",()=>CONFIG.postDiscPrice],underway:["Unterwegs übergeben",()=>CONFIG.underwayPrice],friend:["Persönlich mit Rabatt",()=>CONFIG.friendPrice],none:["Ohne Lieferung",()=>0]};
+const SHIP_OV={post:["Per Post",o=>CONFIG.postPrice[o.country]??10],personal:["Persönlich geliefert",()=>CONFIG.personalPrice],postd:["Post",()=>10],persd:["Persönlich",()=>5],postdisc:["Post mit Rabatt",()=>CONFIG.postDiscPrice],underway:["Unterwegs übergeben",()=>CONFIG.underwayPrice],friend:["Persönlich mit Rabatt",()=>CONFIG.friendPrice],none:["Ohne Lieferung",()=>0]};
+/* Liefer-Rabatte im Dashboard (Luca, 18.12.2026): Liechtenstein keine; Schweiz Post 10 / Post mit Rabatt 5; in Baden, Wettingen, Neuenhof, Wuerenlos zusaetzlich Persoenlich 5 / Persoenlich mit Rabatt 2.50 */
+function ordInPers(o){const z=String(o.zip||"").trim();return (o.country||"Schweiz")==="Schweiz"&&PERS_ORTE.some(x=>x.split("|")[0]===z)}
+function shipDiscOpts(o){if((o.country||"Schweiz")!=="Schweiz")return [];return ordInPers(o)||/Pers/.test(o.ship||"")?["postd","postdisc","persd","friend"]:["postd","postdisc"]}
 function shipOvCost(o){if(o.shipOv&&SHIP_OV[o.shipOv])return SHIP_OV[o.shipOv][1](o);if(o.noShip)return 0;return null}
 function shipLine(o,ship){const ov=o.shipOv||(o.noShip?"none":"");if(!ov)return `${esc(o.ship)}: <span class="pr">${esc(ship)}</span>`;
  if(ov==="none")return `Lieferung: <span class="pr">entfällt – persönlich übergeben</span>`;return `${SHIP_OV[ov][0]}: <span class="pr">${esc(fmtC(shipOvCost(o),o.cur))}</span>`}
@@ -2816,9 +2819,7 @@ function adjPanel(o,k){const ch=+o.discChf>0,d=+o.disc||0,isT=!ch&&Math.abs(d-10
  <button type="button" data-dk="${k}" data-dv="0"${!d?' class="on"':""}>Kein</button><button type="button" data-dk="${k}" data-dv="25"${isQ?' class="on"':""}>¼</button><button type="button" data-dk="${k}" data-dv="${100/3}"${isT?' class="on"':""}>⅓</button><button type="button" data-dk="${k}" data-dv="50"${isH?' class="on"':""}>½</button>
  <span class="adj-own${own?" on":""}"><input class="input" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="eigene" value="${own&&!+o.discChf?esc(String(Math.round(d*100)/100)):""}" data-dk-in="${k}"><span>%</span><button type="button" data-dk-ok="${k}">OK</button></span></div>
  <div class="adj-l" style="margin-top:12px">oder Betrag in Franken <small style="opacity:.7">(auf alle Produkte)</small></div><div class="adj-chips"><span class="adj-own${+o.discChf?" on":""}"><span>− CHF</span><input class="input" type="number" min="0" step="0.05" inputmode="decimal" placeholder="z. B. 10" value="${+o.discChf?esc(String(+o.discChf)):""}" data-dc-in="${k}"><button type="button" data-dc-ok="${k}">OK</button></span></div>
- <div class="adj-l" style="margin-top:16px">Lieferung</div><div class="adj-chips adj-ship">${(()=>{const cur=o.shipOv||(o.noShip?"none":"post");const pc=o.shipCost==null?"–":fmtC(+o.shipCost,o.shipCur||o.cur);
-  const post=o.ship==="Per Post"?pc:fmtC(CONFIG.postPrice[o.country]??10,CONFIG.postCur[o.country]||o.cur);const sel=o.shipOv||(o.ship==="Per Post"?"post":"personal");
-  return [["post","Post",post],["personal","Persönlich",fmtC(CONFIG.personalPrice,o.cur)],["postdisc","Post mit Rabatt",fmtC(CONFIG.postDiscPrice,o.cur)],["friend","Persönlich mit Rabatt",fmtC(CONFIG.friendPrice,o.cur)]].map(([v,l,p])=>[v,l,p,sel]).map(([v,l,p,sel])=>`<button type="button" data-sk="${k}" data-sm="${v}"${sel===v?' class="on"':""}><b>${l}</b><small>${esc(p)}</small></button>`).join("")})()}</div>
+ ${shipDiscOpts(o).length?`<div class="adj-l" style="margin-top:16px">Lieferung mit Rabatt <small style="opacity:.7">(nochmals tippen = normaler Preis)</small></div><div class="adj-chips adj-ship">${shipDiscOpts(o).map(v=>`<button type="button" data-sk="${k}" data-sm="${v}"${o.shipOv===v?' class="on"':""}><b>${SHIP_OV[v][0]}</b><small>${esc(fmtC(SHIP_OV[v][1](o),o.cur))}</small></button>`).join("")}</div>`:""}
  <div class="adj-sum">Zu bezahlen: <span class="gold">${esc(c.total)}</span>${c.da?` <small>(Rabatt − ${esc(fmtC(c.da,o.cur))})</small>`:""}</div></div>`}
 async function saveAdj(k,patch,msg){const o=ORD.list[k];if(!o||!ORD.db)return;const ref=ORD.db.doc("orders/"+o._doc);
  try{const cur=await ref.get();const list=(cur.data().list||[]).slice();const ix=list.findIndex(x=>x.ts===o.ts);if(ix<0)throw 0;const x={...list[ix],...patch};
@@ -2879,8 +2880,8 @@ $("dash-list").addEventListener("keydown",e=>{const i=e.target.closest("[data-kn
 $("dash-list").addEventListener("keydown",e=>{const ic=e.target.closest("[data-dc-in]");if(ic&&e.key==="Enter"){e.preventDefault();document.querySelector(`[data-dc-ok="${ic.dataset.dcIn}"]`).click()}});
 $("dash-list").addEventListener("keydown",e=>{const inp=e.target.closest("[data-dk-in]");if(inp&&e.key==="Enter"){e.preventDefault();document.querySelector(`[data-dk-ok="${inp.dataset.dkIn}"]`).click()}});
 $("dash-list").addEventListener("click",e=>{const b=e.target.closest("[data-sk]");if(!b)return;const m=b.dataset.sm;
- const o=ORD.list[+b.dataset.sk];const orig=o&&o.ship==="Per Post"?"post":"personal";
- saveAdj(+b.dataset.sk,m===orig?{shipOv:null,noShip:false}:{shipOv:m,noShip:false},SHIP_OV[m][0]+" gespeichert")});
+ const o=ORD.list[+b.dataset.sk];const same=o&&o.shipOv===m;
+ saveAdj(+b.dataset.sk,same?{shipOv:null,noShip:false}:{shipOv:m,noShip:false},same?"Normale Lieferkosten":SHIP_OV[m][0]+" "+fmtC(SHIP_OV[m][1](o),o.cur)+" gespeichert")});
 $("dash-list").addEventListener("click",async e=>{const b=e.target.closest("[data-st]");if(!b||!ORD.db)return;const o=ORD.list[+b.dataset.st];if(!o)return;const to=b.dataset.to;
  const ref=ORD.db.doc("orders/"+o._doc);b.disabled=true;
  try{const cur=await ref.get();const list=(cur.data().list||[]).slice();const ix=list.findIndex(x=>x.ts===o.ts);if(ix<0)throw 0;const x={...list[ix]};
